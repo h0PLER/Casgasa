@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>💎 3D Кликер — 2.5.0</title>
+<title>💎 3D Кликер — 2.8.0</title>
 <style>
 :root{
 --bg-deep:#0a0a1a;--bg-mid:#12122a;
@@ -994,6 +994,16 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
  .more-upgrades-btn span{font-size:22px!important}
 }
 
+
+/* ===== CRYSTAL REPAIR + BOSS IDENTITY / v2.7 ===== */
+.crystal-integrity{pointer-events:auto!important}
+.crystal-repair-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:34px;margin-top:8px;padding:7px 10px;border:1px solid rgba(74,222,128,.42);border-radius:10px;background:linear-gradient(100deg,rgba(22,101,52,.35),rgba(8,145,178,.24));color:#d9ffe9;font-size:9px;font-weight:900;letter-spacing:.55px;text-shadow:0 1px 5px rgba(0,0,0,.4);cursor:pointer;transition:filter .15s,transform .15s,border-color .15s}
+.crystal-repair-btn span{margin-left:auto;color:#fde68a;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.crystal-repair-btn:active:not(:disabled){transform:scale(.985);filter:brightness(1.2)}
+.crystal-repair-btn:disabled{opacity:.42;cursor:not-allowed;filter:saturate(.45)}
+.crystal-repair-btn:focus-visible{outline:2px solid #86efac;outline-offset:2px}
+@media(max-width:520px){.crystal-repair-btn{min-height:32px;margin-top:6px;padding:6px 8px;font-size:8px}.crystal-repair-btn span{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -1025,7 +1035,7 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 <button class="menu-item" data-panel="statsPanel"><span class="mi-icon">📊</span>Статистика</button>
 <button class="menu-item" data-panel="exportPanel"><span class="mi-icon">💾</span>Сохранение</button>
 <button class="menu-item" id="soundMenuItem"><span class="mi-icon">🔊</span><span id="soundMenuText">Звук вкл</span></button>
-<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#a855f7">2.5</span></button>
+<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#06b6d4">2.8</span></button>
 <button class="menu-item" data-panel="settingsPanel"><span class="mi-icon">⚙️</span>Настройки</button>
 </div>
 
@@ -1040,6 +1050,7 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
     <span class="crystal-health-values"><b id="crystalHpText">100 / 100</b><em id="crystalHpPercent">100%</em></span>
   </div>
   <div class="crystal-integrity-bg"><div class="crystal-integrity-fill" id="crystalHpFill"></div></div>
+  <button class="crystal-repair-btn" id="crystalRepairBtn" type="button" onclick="repairCrystal()" aria-label="Восстановить здоровье кристалла">✚ ВОССТАНОВИТЬ ЗДОРОВЬЕ <span id="crystalRepairCost">25 💎</span></button>
 </div>
 
 <div class="hint" id="hint">Тапай по кристаллу 👆</div>
@@ -1075,6 +1086,9 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 <article class="devlog-entry"><div class="devlog-date">ЭТАП 06 · УПРАВЛЕНИЕ 2.3</div><h4>Клавиатура и оптимизация</h4><ul><li>Убран индикатор количества нажатий до следующего босса.</li><li>Добавлены клавиши: пробел — удар, 1–4 — основные улучшения, Esc — закрытие окон.</li><li>Снижена нагрузка от размытия интерфейса и повторных вычислений частиц.</li><li>Графика 3D-кристалла и качество рендера не упрощались.</li></ul></article>
 <article class="devlog-entry"><div class="devlog-date">ЭТАП 07 · ВЕРСИЯ 2.4</div><h4>Neon Arcade + блог</h4><ul><li>Новый неоновый стиль: фиолетовые, розовые и электрические акценты.</li><li>Добавлен встроенный блог с хронологией изменений проекта.</li></ul></article>
 <article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 08 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.5</div><h4>Скрытые улучшения и удобная панель</h4><ul><li>Все модули улучшений теперь скрыты по умолчанию, чтобы освободить место на игровом экране.</li><li>Добавлена заметная кнопка «Показать все улучшения» для раскрытия полного списка.</li><li>Повторное нажатие на кнопку сворачивает список обратно.</li><li>На небольших экранах список ограничен по высоте и прокручивается внутри панели.</li></ul></article>
+<article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 09 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.6</div><h4>Глубокая оптимизация игрового ядра</h4><ul><li>Убрана полная перерисовка содержимого сундуков при каждом обновлении интерфейса: теперь обновляется только доступность кнопок.</li><li>Удалена дублирующая периодическая проверка мини-квестов.</li><li>Снижена нагрузка на GPU за счёт адаптивного ограничения плотности пикселей на мобильных и настольных устройствах.</li><li>Уменьшено количество повторных вычислений в цикле частиц и обновлении положения босса.</li><li>Сохранены игровые механики и формат сохранений версии 16.</li></ul></article>
+<article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 10 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.7</div><h4>Ремонт кристалла и уникальные боссы</h4><ul><li>Добавлена кнопка восстановления здоровья кристалла: за кристаллы можно вернуть 35% максимального здоровья.</li><li>Стоимость ремонта рассчитывается от максимального здоровья; кнопка показывает цену и блокируется при полном здоровье или нехватке средств.</li><li>Боссы получили отдельные имена и узнаваемые 3D-силуэты: Тёмный кристалл, Хаос, Пожиратель, Дракон, Змея, Повелитель грозы, Демон пламени и Ледяной голем.</li><li>Внешность босса соответствует его названию и меняется при появлении следующего противника.</li><li>Сохранения версии 16 остаются совместимыми.</li></ul></article>
+<article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 11 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.8</div><h4>Прогрессивная стоимость ремонта</h4><ul><li>Цена восстановления здоровья кристалла теперь растёт вместе с игровым прогрессом.</li><li>За каждого побеждённого босса стоимость увеличивается на 15% от базовой цены.</li><li>Каждое перерождение дополнительно повышает стоимость ремонта на 50% от базовой цены.</li><li>Текущая цена автоматически обновляется на кнопке и проверяется при покупке.</li><li>Формат сохранений не изменён.</li></ul></article>
 </div>
 <div class="devlog-foot">История составлена по изменениям, описанным в текущем чате. Даты календарных релизов не указаны, поэтому записи сгруппированы по этапам.</div>
 </div>
@@ -1203,7 +1217,7 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 // ===== КОНФИГ =====
 const SAVE_KEY='3dclicker_v9';
 const SAVE_VERSION=16;
-const GAME_VERSION='2.5.0';
+const GAME_VERSION='2.8.0';
 document.querySelectorAll('#gameVersion,.start-version span').forEach(node=>node.textContent=GAME_VERSION);
 const COMBO_WINDOW=800;
 const COMBO_MAX=10;
@@ -1344,7 +1358,7 @@ const BOSS_TROPHIES=[
 {id:'legend',name:'Легенда',icon:'🥇',need:50,desc:'Победи 50 боссов'},
 {id:'myth',name:'Мифический герой',icon:'🐉',need:100,desc:'Победи 100 боссов'}
 ];
-const BOSS_NAMES=['💀 Тёмный кристалл','🔮 Хаос','👹 Пожиратель','🐉 Дракон','🌑 Бездна','⚡ Гроза','🔥 Инферно','❄️ Ледяной'];
+const BOSS_NAMES=['💀 Тёмный кристалл','🌀 Хаос','👹 Пожиратель','🐉 Дракон','🐍 Змея','⚡ Повелитель грозы','🔥 Демон пламени','❄️ Ледяной голем'];
 
 const PRESTIGE_SHOP=[
 {id:'start_power',name:'Стартовая сила',desc:'+5 к базовому клику',cost:1,icon:'💪'},
@@ -1772,13 +1786,17 @@ scheduleSave();
 const canvas=document.getElementById('canvas3d');
 const isLowPowerDevice = window.matchMedia('(max-width: 800px), (pointer: coarse)').matches;
 if(!state.graphics||typeof state.graphics!=='object')state.graphics={quality:'medium',renderScale:1,fps:isLowPowerDevice?30:60,particles:true,stars:true,glow:true,crystalSize:100};
-const deviceMaxScale=2;
-const renderScale=Math.min(2,Math.max(.5,Number(state.graphics.renderScale)||1));
+const renderScale=Math.min(1.5,Math.max(.5,Number(state.graphics.renderScale)||1));
+function getEffectivePixelRatio(scale){
+ const deviceRatio=window.devicePixelRatio||1;
+ const deviceCap=isLowPowerDevice?1.25:1.75;
+ return Math.min(deviceCap,deviceRatio*Math.min(1.5,Math.max(.5,Number(scale)||1)));
+}
 const renderer=new THREE.WebGLRenderer({
  canvas, antialias:state.graphics.antialias!==false, alpha:false,
  powerPreference:'high-performance', stencil:false, depth:true
 });
-renderer.setPixelRatio(Math.min(2,(window.devicePixelRatio||1)*renderScale));
+renderer.setPixelRatio(getEffectivePixelRatio(renderScale));
 renderer.setSize(window.innerWidth,window.innerHeight);
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0a0a1a);
@@ -1846,18 +1864,79 @@ function clearBossVisual(){
 }
 function makeBossVisual(level){
   clearBossVisual();
-  const palette=[[0x7f1d1d,0xf97316],[0x312e81,0xa78bfa],[0x14532d,0x4ade80],[0x7f1d1d,0xef4444],[0x164e63,0x22d3ee],[0x713f12,0xfacc15],[0x581c87,0xe879f9],[0x1e293b,0x93c5fd]][(level-1)%8];
-  bossCoreMat.color.setHex(palette[0]);bossCoreMat.emissive.setHex(palette[0]);bossAccentMat.color.setHex(palette[1]);bossAccentMat.emissive.setHex(palette[1]);
-  const core=new THREE.Mesh(new THREE.IcosahedronGeometry(.72,1),bossCoreMat);bossGroup.add(core);
-  const body=new THREE.Mesh(new THREE.SphereGeometry(.55,16,12),bossAccentMat);body.scale.set(1.15,1.25,.8);bossGroup.add(body);
-  for(const x of [-.22,.22]){const eye=new THREE.Mesh(new THREE.SphereGeometry(.085,8,8),bossEyeMat);eye.position.set(x,.12,.48);bossGroup.add(eye);}
-  for(let i=0;i<4;i++){const side=i%2===0?-1:1,upper=i<2;const horn=new THREE.Mesh(new THREE.ConeGeometry(upper?.16:.11,upper?.62:.42,7),bossAccentMat);horn.position.set(side*(upper?.43:.62),upper?.72:-.08,.02);horn.rotation.z=side*(upper?-.35:Math.PI/2);bossGroup.add(horn);}
-  const ring=new THREE.Mesh(new THREE.TorusGeometry(1.02,.035,6,36),bossAccentMat);ring.rotation.x=Math.PI/2.5;bossGroup.add(ring);
-  const aura=new THREE.Mesh(new THREE.SphereGeometry(1.12,12,10),new THREE.MeshBasicMaterial({color:palette[1],wireframe:true,transparent:true,opacity:.13}));bossGroup.add(aura);
+  const type=(level-1)%8;
+  const palette=[[0x7f1d1d,0xf97316],[0x312e81,0xa78bfa],[0x14532d,0x4ade80],[0x7f1d1d,0xef4444],[0x164e63,0x22d3ee],[0x713f12,0xfacc15],[0x581c87,0xe879f9],[0x1e293b,0x93c5fd]][type];
+  bossCoreMat.color.setHex(palette[0]);bossCoreMat.emissive.setHex(palette[0]);
+  bossAccentMat.color.setHex(palette[1]);bossAccentMat.emissive.setHex(palette[1]);
+  const add=(geo,mat,x=0,y=0,z=0,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{
+    const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);bossGroup.add(m);return m;
+  };
+  const sphere=(mat,x,y,z,sx,sy,sz)=>add(new THREE.SphereGeometry(1,14,10),mat,x,y,z,sx,sy,sz);
+  const cone=(mat,x,y,z,r,h,rx=0,ry=0,rz=0)=>add(new THREE.ConeGeometry(r,h,8),mat,x,y,z,1,1,1,rx,ry,rz);
+  const bone=(mat,a,b,r=.045)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A);const m=add(new THREE.CylinderGeometry(r,r,d.length(),7),mat,...A.clone().add(B).multiplyScalar(.5).toArray());m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return m;};
+  const eye=(x,y,z)=>sphere(bossEyeMat,x,y,z,.075,.075,.055);
+  const ring=(radius,tube,mat,y=0)=>{const m=add(new THREE.TorusGeometry(radius,tube,7,32),mat,0,y,0);m.rotation.x=Math.PI/2.2;return m;};
+  // Shared glowing core anchors each creature, while its silhouette identifies its name.
+  if(type===0){ // Тёмный кристалл: floating crystal with sharp shards
+    add(new THREE.IcosahedronGeometry(.72,1),bossCoreMat,0,0,0,1,1.18,.82,.15,.2,.1);
+    for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const shard=add(new THREE.OctahedronGeometry(.34,0),bossAccentMat,Math.cos(a)*.78,Math.sin(a)*.72,Math.sin(a*2)*.2,.55,1.5,.55,0,0,a);}
+    ring(1.12,.035,bossAccentMat,.05);
+  }else if(type===1){ // Хаос: ядро и вращающиеся хаотичные орбиты/шипы
+    sphere(bossCoreMat,0,0,0,.63,.63,.63);ring(.9,.075,bossAccentMat,.08);
+    for(let i=0;i<6;i++){const a=i*Math.PI/3;cone(bossAccentMat,Math.cos(a)*.72,Math.sin(a)*.72,0,.18,.72,0,0,a-Math.PI/2);}
+    ring(1.13,.025,bossAccentMat,-.08).rotation.set(.8,.3,.5);
+  }else if(type===2){ // Пожиратель: массивная пасть и зубы
+    sphere(bossCoreMat,0,.05,0,.78,.7,.62);sphere(bossAccentMat,0,-.2,.48,.56,.27,.2);
+    for(let i=0;i<7;i++){const x=-.42+i*.14;cone(bossEyeMat,x,-.18,.67,.055,.2,Math.PI,0,0);}
+    for(let i=0;i<5;i++){const x=-.34+i*.17;cone(bossEyeMat,x,-.43,.65,.045,.15,0,0,0);}
+    eye(-.25,.25,.53);eye(.25,.25,.53);
+    for(const side of [-1,1]){cone(bossAccentMat,side*.73,.15,.05,.2,.6,0,0,side*.9);}
+  }else if(type===3){ // Дракон: голова, рога, крылья, длинный хвост
+    sphere(bossCoreMat,0,-.05,0,.55,.72,.48);sphere(bossAccentMat,0,.43,.28,.42,.34,.42);
+    for(const side of [-1,1]){eye(side*.19,.48,.62);cone(bossAccentMat,side*.3,.82,.12,.13,.55,0,0,side*-.3);
+      const wing=new THREE.Shape();wing.moveTo(0,0);wing.lineTo(side*.9,.68);wing.lineTo(side*.62,.12);wing.lineTo(side*.92,-.38);wing.lineTo(side*.08,-.22);wing.close();
+      const membrane=new THREE.Mesh(new THREE.ShapeGeometry(wing),new THREE.MeshBasicMaterial({color:palette[1],side:THREE.DoubleSide,transparent:true,opacity:.72}));membrane.position.set(side*.35,.12,-.18);bossGroup.add(membrane);
+      bone(bossAccentMat,[side*.35,.12,-.12],[side*1.25,.8,-.12],.045);bone(bossAccentMat,[side*.35,.12,-.12],[side*1.27,-.26,-.12],.04);
+    }
+    cone(bossAccentMat,0,.28,.72,.13,.42,Math.PI/2);
+    for(let i=0;i<3;i++)cone(bossCoreMat,0,-.55-i*.18,-.42-i*.16,.12-i*.02,.38,Math.PI/2);
+  }else if(type===4){ // Змея: изогнутое тело из сегментов, шея и голова
+    for(let i=0;i<9;i++){const t=i/8,a=t*Math.PI*1.35;const x=Math.sin(a)*.62,y=-.58+t*1.15; sphere(i%2?bossAccentMat:bossCoreMat,x,y,0,.24,.25,.24);}
+    sphere(bossCoreMat,.48,.62,.08,.34,.28,.3);sphere(bossAccentMat,.5,.5,.34,.28,.12,.16);
+    eye(.35,.72,.34);eye(.62,.72,.34);
+    for(const side of [-1,1])cone(bossAccentMat,.48+side*.17,.9,.02,.1,.38,side*-.2,0,side*-.3);
+    ring(.78,.045,bossAccentMat,-.55);
+  }else if(type===5){ // Повелитель грозы: бронированный громовержец и молнии
+    sphere(bossCoreMat,0,0,0,.62,.78,.48);sphere(bossAccentMat,0,.55,.08,.42,.35,.4);
+    for(const side of [-1,1]){eye(side*.19,.58,.43);cone(bossAccentMat,side*.46,.92,0,.15,.62,0,0,side*-.45);
+      const bolt=new THREE.Shape();bolt.moveTo(0,.55);bolt.lineTo(.18,.12);bolt.lineTo(.04,.12);bolt.lineTo(.22,-.48);bolt.lineTo(-.12,-.02);bolt.lineTo(.02,-.02);bolt.close();
+      const bm=new THREE.Mesh(new THREE.ShapeGeometry(bolt),new THREE.MeshBasicMaterial({color:palette[1],side:THREE.DoubleSide}));bm.position.set(side*.75,.05,.2);bossGroup.add(bm);
+    }
+    ring(.95,.06,bossAccentMat,-.12);
+  }else if(type===6){ // Демон пламени: рога, плечи, огненные шипы
+    sphere(bossCoreMat,0,-.05,0,.58,.78,.46);sphere(bossAccentMat,0,.53,.12,.38,.35,.35);
+    for(const side of [-1,1]){eye(side*.17,.6,.43);cone(bossAccentMat,side*.23,.98,.05,.16,.62,0,0,side*-.35);sphere(bossCoreMat,side*.67,.12,0,.3,.34,.32);cone(bossAccentMat,side*.72,.55,0,.16,.5,0,0,side*-.4);}
+    for(let i=0;i<5;i++){const x=-.48+i*.24;cone(bossAccentMat,x,-.55,.08,.12,.42,0,0,(i-2)*.13);}
+  }else{ // Ледяной голем: тяжёлый корпус из ледяных блоков и кристаллические шипы
+    add(new THREE.IcosahedronGeometry(.68,0),bossCoreMat,0,-.05,0,1.05,1.1,.8);
+    add(new THREE.BoxGeometry(.78,.48,.48),bossAccentMat,0,.53,.08,1,1,1,.08,.12,.04);
+    eye(-.2,.58,.36);eye(.2,.58,.36);
+    for(let i=0;i<6;i++){const side=i%2?1:-1,y=.55-Math.floor(i/2)*.45;cone(bossAccentMat,side*(.58+(i%3)*.06),y,0,.16,.55,0,0,side*.65);}
+    ring(.92,.045,bossAccentMat,-.18);
+  }
+  // Аура и визуальный масштаб
+  add(new THREE.SphereGeometry(1.18,12,10),new THREE.MeshBasicMaterial({color:palette[1],wireframe:true,transparent:true,opacity:.09}));
   const mobileBossLayout=window.innerWidth<=800;
   bossGroup.scale.setScalar((mobileBossLayout?.72:1)*Math.min(1.25,1+level*.018));
   bossGroup.position.set(mobileBossLayout?0:2.65,mobileBossLayout?1.8:.15,mobileBossLayout?.45:-.15);
   bossGroup.visible=true;
+}
+function getCrystalRepairCost(){
+  const maxHp=Math.max(1,state.crystalMaxHp||100);
+  const bossProgress=Math.max(0,Number(state.bossesKilled)||0,((Number(state.bossLevel)||1)-1));
+  const prestigeProgress=Math.max(0,Number(state.prestigeLevel)||0);
+  const progressMultiplier=1+bossProgress*.15+prestigeProgress*.5;
+  return Math.max(25,Math.ceil(maxHp*.5*progressMultiplier));
 }
 function updateCrystalHealthUI(){
   const hp=Math.max(0,state.crystalHp),max=Math.max(1,state.crystalMaxHp||100),pct=hp/max*100;
@@ -1866,6 +1945,22 @@ function updateCrystalHealthUI(){
   const fill=document.getElementById('crystalHpFill'),box=document.getElementById('crystalIntegrity');fill.style.width=pct+'%';
   fill.style.background=pct<30?'linear-gradient(90deg,#ef4444,#fb7185)':pct<60?'linear-gradient(90deg,#f59e0b,#facc15)':'linear-gradient(90deg,#22c55e,#7dd3fc)';
   box.classList.toggle('damaged',pct<60);box.classList.toggle('broken',hp<=0);
+  const repairBtn=document.getElementById('crystalRepairBtn');
+  if(repairBtn){const cost=getCrystalRepairCost();const heal=Math.max(1,Math.ceil(max*.35));
+    const costEl=document.getElementById('crystalRepairCost');if(costEl)costEl.textContent=`${formatNum(cost)} 💎`;
+    repairBtn.disabled=hp<=0||hp>=max||state.score<cost;
+    repairBtn.title=hp>=max?'Здоровье кристалла уже полное':`Восстановит ${heal} здоровья за ${cost} кристаллов`;
+  }
+}
+function repairCrystal(){
+  const max=Math.max(1,state.crystalMaxHp||100),cost=getCrystalRepairCost(),heal=Math.max(1,Math.ceil(max*.35));
+  if(state.crystalHp<=0){showToast('🛡️','Барьер восстанавливается','Подожди завершения аварийного восстановления.');return;}
+  if(state.crystalHp>=max){showToast('💎','Кристалл уже цел','Здоровье полностью восстановлено.');return;}
+  if(state.score<cost){showToast('💎','Не хватает кристаллов',`Для ремонта нужно ${formatNum(cost)} кристаллов.`);return;}
+  state.score-=cost;const before=state.crystalHp;state.crystalHp=Math.min(max,state.crystalHp+heal);
+  const restored=Math.ceil(state.crystalHp-before);updateCrystalHealthUI();markUIDirty();scheduleSave();
+  clickFlash=Math.max(clickFlash,.35);showToast('💚','Кристалл восстановлен',`+${restored} здоровья за ${formatNum(cost)} кристаллов`);
+  playMenuClick();
 }
 function damageCrystal(amount){
   if(amount<=0)return;state.crystalHp=Math.max(0,state.crystalHp-amount);updateCrystalHealthUI();clickFlash=Math.max(clickFlash,.65);shakeAmount=Math.max(shakeAmount,.22);
@@ -1907,8 +2002,8 @@ const starsMat=new THREE.PointsMaterial({color:0xffffff,size:.08,transparent:tru
 const stars=new THREE.Points(starsGeo,starsMat);scene.add(stars);
 function applyGraphicsSettings(){
  const g=state.graphics||(state.graphics={});
- const scale=Math.min(2,Math.max(.5,Number(g.renderScale)||1));
- renderer.setPixelRatio(Math.min(2,(window.devicePixelRatio||1)*scale));
+ const scale=Math.min(1.5,Math.max(.5,Number(g.renderScale)||1));
+ renderer.setPixelRatio(getEffectivePixelRatio(scale));
  renderer.setSize(window.innerWidth,window.innerHeight,false);
  FRAME_INTERVAL=1000/Math.max(30,Math.min(60,Number(g.fps)||30));
  particles.visible=g.particles!==false;
@@ -2314,7 +2409,7 @@ if(found){state.artifactsOwned.push(found.id);state.bossesSinceArtifact=0;showTo
 
 function renderChests(){
 const el=document.getElementById('chestsContent');if(!el)return;
-el.innerHTML=CHESTS.map(c=>`<div class="system-card"><h4>${c.icon} ${c.name}</h4><p>Стоимость: <b>${formatNum(c.cost)} 💎</b> · Питомец выпадет гарантированно</p><div class="system-actions"><button class="system-btn" data-open-chest="${c.id}" ${state.score<c.cost?'disabled':''}>Открыть сундук</button></div></div>`).join('');
+el.innerHTML=CHESTS.map(c=>`<div class="system-card"><h4>${c.icon} ${c.name}</h4><p>Стоимость: <b>${formatNum(c.cost)} 💎</b> · Питомец выпадет гарантированно</p><div class="system-actions"><button class="system-btn" data-open-chest="${c.id}" data-chest-cost="${c.cost}" ${state.score<c.cost?'disabled':''}>Открыть сундук</button></div></div>`).join('');
 el.querySelectorAll('[data-open-chest]').forEach(b=>b.addEventListener('click',()=>openChest(b.dataset.openChest)));
 }
 function renderPets(){
@@ -2658,7 +2753,12 @@ function updateUI(){
 if(!uiDirty)return;
 uiDirty=false;
 el.score.textContent=formatNum(state.score);
-if(document.getElementById('chestsPanel')?.classList.contains('open'))renderChests();
+const repairControl=document.getElementById('crystalRepairBtn');if(repairControl){const repairCost=getCrystalRepairCost();const repairCostLabel=document.getElementById('crystalRepairCost');if(repairCostLabel)repairCostLabel.textContent=`${formatNum(repairCost)} 💎`;repairControl.disabled=state.crystalHp<=0||state.crystalHp>=state.crystalMaxHp||state.score<repairCost;}
+if(document.getElementById('chestsPanel')?.classList.contains('open')){
+ document.querySelectorAll('#chestsContent [data-chest-cost]').forEach(button=>{
+  button.disabled=state.score<Number(button.dataset.chestCost);
+ });
+}
 el.costPower.textContent=formatNum(applyDiscount(state.costPower));
 el.costAuto.textContent=formatNum(applyDiscount(state.costAuto));
 el.costCrit.textContent=formatNum(applyDiscount(state.costCrit));
@@ -3221,6 +3321,7 @@ let FRAME_INTERVAL=1000/(Number(state.graphics.fps)||30);
 const UI_REFRESH_INTERVAL=100;
 let lastUIRefresh=0;
 let lastSpawnCheck=0;
+let mobileBossLayout=window.innerWidth<=800;
 function loop(ts){
 rafId=requestAnimationFrame(loop);
 if(ts-lastFrame<FRAME_INTERVAL-1)return;
@@ -3234,7 +3335,6 @@ const speedMul=state.meditation?.3:1;
 
 if(state.bossActive){
   bossGroup.rotation.y+=.012*frameScale;
-  const mobileBossLayout=window.innerWidth<=800;
   bossGroup.position.y=(mobileBossLayout?1.8:.15)+Math.sin(ts*.0022)*.12;
   bossGroup.position.x=(mobileBossLayout?0:2.65)+Math.sin(ts*.0009)*.12;
   bossGroup.position.z=mobileBossLayout?.45:-.15;
@@ -3271,15 +3371,15 @@ shakeAmount*=Math.pow(.85,frameScale);
 }else{camera.position.x=0;camera.position.y=1.2;}
 particles.rotation.y+=.001*speedMul*frameScale;
 particles.rotation.x+=.0005*speedMul*frameScale;
+const particleDamping=Math.pow(.96,frameScale);
 for(let i=0;i<burstPool.length;i++){
 const b=burstPool[i];
 if(!b.active)continue;
 const arr=b.mesh.geometry.attributes.position.array;
 const vel=b.vel;
-const damping=Math.pow(.96,frameScale);
 for(let j=0;j<vel.length;j++){
 arr[j*3]+=vel[j][0]*frameScale;arr[j*3+1]+=vel[j][1]*frameScale;arr[j*3+2]+=vel[j][2]*frameScale;
-vel[j][0]*=damping;vel[j][1]*=damping;vel[j][2]*=damping;
+vel[j][0]*=particleDamping;vel[j][1]*=particleDamping;vel[j][2]*=particleDamping;
 }
 b.mesh.geometry.attributes.position.needsUpdate=true;
 b.life-=.03*frameScale;
@@ -3345,6 +3445,7 @@ startLoop();
 window.addEventListener('pagehide',()=>save());
 window.addEventListener('beforeunload',()=>save());
 window.addEventListener('resize',()=>{
+mobileBossLayout=window.innerWidth<=800;
 camera.aspect=window.innerWidth/window.innerHeight;
 camera.updateProjectionMatrix();
 applyGraphicsSettings();
@@ -3355,7 +3456,7 @@ applyGraphicsSettings();
 // ===== UI ОБРАБОТЧИКИ =====
 const moreUpgradesBtn=document.getElementById('moreUpgradesBtn');
 const upgradesGrid=document.querySelector('.upgrades');
-moreUpgradesBtn.addEventListener('click',()=>{
+moreUpgradesBtn?.addEventListener('click',()=>{
   const expanded=upgradesGrid.classList.toggle('show-all');
   moreUpgradesBtn.setAttribute('aria-expanded',String(expanded));
   moreUpgradesBtn.firstChild.textContent=expanded?'Скрыть улучшения ':'Показать все улучшения ';
@@ -3544,8 +3645,6 @@ startLoop();
 setInterval(()=>save(),30000);
 // Обновление времени игры
 setInterval(()=>{state.totalPlayTime++;},1000);
-// Проверка мини-квестов
-setInterval(()=>{generateMiniQuests();checkMiniQuests();},60000);
 }
 init();
 </script>
