@@ -59,6 +59,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Ro
 .panel h3{font-size:17px;font-weight:700;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;color:var(--text)}
 .close-btn{background:var(--glass);border:1px solid var(--glass-border);color:var(--text);width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .setting-group{margin-bottom:18px}
+.graphics-help{display:block;color:var(--text-dim);font-size:10px;line-height:1.45;margin-top:3px}
 .setting-label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px}
 .preset-row{display:flex;gap:6px;flex-wrap:wrap}
 .preset-btn{flex:1 1 28%;padding:12px 6px;background:var(--glass);border:1.5px solid transparent;border-radius:var(--radius-sm);color:var(--text);font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center}
@@ -518,8 +519,26 @@ body{
 <small style="display:block;color:var(--text-dim);font-size:11px;margin-top:7px">Низкое — для слабых устройств, высокое — максимум детализации.</small>
 </div>
 <div class="setting-group">
-<div class="setting-label">🖥️ Масштаб рендеринга <span id="renderScaleValue">100%</span></div>
-<input type="range" id="renderScaleSlider" min="50" max="150" step="5" value="100">
+<div class="setting-label">🖥️ Разрешение рендера <span id="renderScaleValue">100%</span></div>
+<input type="range" id="renderScaleSlider" min="50" max="200" step="5" value="100">
+<small class="graphics-help">До 200%. Чем выше значение, тем чётче изображение и выше нагрузка на телефон.</small>
+</div>
+<div class="setting-group">
+<div class="setting-label">💎 Детализация кристалла <span id="crystalDetailValue">Средняя</span></div>
+<input type="range" id="crystalDetailSlider" min="0" max="2" step="1" value="1">
+<small class="graphics-help">Больше граней и более гладкая поверхность.</small>
+</div>
+<div class="setting-group">
+<div class="setting-label">✨ Количество частиц <span id="particleCountValue">60</span></div>
+<input type="range" id="particleCountSlider" min="0" max="220" step="10" value="60">
+</div>
+<div class="setting-group">
+<div class="setting-label">🌟 Количество звёзд <span id="starCountValue">100</span></div>
+<input type="range" id="starCountSlider" min="0" max="300" step="10" value="100">
+</div>
+<div class="setting-group">
+<div class="setting-label">🌌 Сила свечения <span id="glowStrengthValue">60%</span></div>
+<input type="range" id="glowStrengthSlider" min="0" max="150" step="5" value="60">
 </div>
 <div class="setting-group">
 <div class="setting-label">🎞️ Частота кадров</div>
@@ -531,6 +550,7 @@ body{
 <div class="toggle-row"><div><span>✨ Частицы</span><small>Плавающие светящиеся точки</small></div><div class="toggle on" id="graphicsParticlesToggle"></div></div>
 <div class="toggle-row"><div><span>🌟 Звёзды</span><small>Космический фон</small></div><div class="toggle on" id="graphicsStarsToggle"></div></div>
 <div class="toggle-row"><div><span>💡 Свечение кристалла</span><small>Мягкий свет вокруг кристалла</small></div><div class="toggle on" id="graphicsGlowToggle"></div></div>
+<div class="toggle-row"><div><span>🪞 Сглаживание</span><small>Убирает ступенчатые края объектов</small></div><div class="toggle on" id="graphicsAaToggle"></div></div>
 <div class="setting-group"><div class="setting-label">Звуковой пресет</div>
 <div class="preset-row">
 <button class="preset-btn active" data-preset="soft"><span class="emoji">🌿</span>Мягкий</button>
@@ -749,7 +769,7 @@ costGolden:800,goldenBonus:0,
 costEnergy:600,energyGainBonus:0,
 priceDiscount:0,questRewardBonus:0,
 soundOn:true,preset:'soft',fxVolume:.6,musicVolume:.3,
-graphics:{quality:'medium',renderScale:1,fps:60,particles:true,stars:true,glow:true},
+graphics:{quality:'medium',renderScale:1,fps:60,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:60,starCount:100,glowStrength:.6,antialias:true},
 ambientOn:true,meditation:false,dayNightOn:true,vibrationLevel:'medium',
 meditationTimer:0,
 totalClicks:0,maxCombo:0,totalCrits:0,totalUpgrades:0,
@@ -1113,15 +1133,13 @@ scheduleSave();
 const canvas=document.getElementById('canvas3d');
 const isLowPowerDevice = window.matchMedia('(max-width: 800px), (pointer: coarse)').matches;
 if(!state.graphics||typeof state.graphics!=='object')state.graphics={quality:'medium',renderScale:1,fps:isLowPowerDevice?30:60,particles:true,stars:true,glow:true};
-const deviceMaxScale=Math.min(window.devicePixelRatio||1,1.5);
-// Mobile WebViews are often GPU-limited: render fewer pixels for a much smoother game.
-const mobileRenderCap=isLowPowerDevice?0.75:1.25;
-const renderScale=Math.min(mobileRenderCap,Math.max(.5,Number(state.graphics.renderScale)||1));
+const deviceMaxScale=2;
+const renderScale=Math.min(2,Math.max(.5,Number(state.graphics.renderScale)||1));
 const renderer=new THREE.WebGLRenderer({
- canvas, antialias:!isLowPowerDevice, alpha:false,
+ canvas, antialias:state.graphics.antialias!==false, alpha:false,
  powerPreference:'high-performance', stencil:false, depth:true
 });
-renderer.setPixelRatio(renderScale);
+renderer.setPixelRatio(Math.min(3,(window.devicePixelRatio||1)*renderScale));
 renderer.setSize(window.innerWidth,window.innerHeight);
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0a0a1a);
@@ -1132,11 +1150,11 @@ const ambientLight=new THREE.AmbientLight(0x4040ff,.6);scene.add(ambientLight);
 const light1=new THREE.PointLight(0x7dd3fc,2,30);light1.position.set(4,5,5);scene.add(light1);
 const light2=new THREE.PointLight(0xf472b6,isLowPowerDevice?0:1.5,30);light2.position.set(-5,-2,4);scene.add(light2);
 const light3=new THREE.PointLight(0xfbbf24,isLowPowerDevice?0:1.2,30);light3.position.set(0,-5,3);scene.add(light3);
-const crystalMat=new THREE.MeshStandardMaterial({color:0x7dd3fc,emissive:0x1e3a8a,emissiveIntensity:.5,metalness:.8,roughness:.15,flatShading:true});
+const crystalMat=new THREE.MeshStandardMaterial({color:0x7dd3fc,emissive:0x1e3a8a,emissiveIntensity:.5,metalness:.65,roughness:.22,flatShading:false});
 crystalMat.userData.baseEmissiveIntensity=.5;
-const crystal=new THREE.Mesh(new THREE.IcosahedronGeometry(1.6,0),crystalMat);scene.add(crystal);
+const crystal=new THREE.Mesh(new THREE.IcosahedronGeometry(1.6,Math.max(0,Math.min(2,Number(state.graphics.crystalDetail??1)))),crystalMat);scene.add(crystal);
 const shellMat=new THREE.MeshBasicMaterial({color:0x7dd3fc,wireframe:true,transparent:true,opacity:.15});
-const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(1.95,0),shellMat);scene.add(shell);
+const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(1.95,Math.max(0,Math.min(2,Number(state.graphics.crystalDetail??1)))),shellMat);scene.add(shell);
 const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=64;
 const gctx=glowCanvas.getContext('2d');
 const grd=gctx.createRadialGradient(32,32,0,32,32,32);
@@ -1146,7 +1164,7 @@ const glowTex=new THREE.CanvasTexture(glowCanvas);
 const glowSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
 glowSprite.scale.set(7,7,1);scene.add(glowSprite);
 const particlesGeo=new THREE.BufferGeometry();
-const PARTICLE_COUNT = isLowPowerDevice ? 28 : 110;
+const PARTICLE_COUNT = 220;
 const ppositions=new Float32Array(PARTICLE_COUNT*3);
 for(let i=0;i<PARTICLE_COUNT;i++){
 const r=4+Math.random()*6,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);
@@ -1158,7 +1176,7 @@ particlesGeo.setAttribute('position',new THREE.BufferAttribute(ppositions,3));
 const particlesMat=new THREE.PointsMaterial({color:0x7dd3fc,size:.06,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false});
 const particles=new THREE.Points(particlesGeo,particlesMat);scene.add(particles);
 const starsGeo=new THREE.BufferGeometry();
-const STAR_COUNT = isLowPowerDevice ? 55 : 220;
+const STAR_COUNT = 300;
 const starsPos=new Float32Array(STAR_COUNT*3);
 for(let i=0;i<STAR_COUNT;i++){
 starsPos[i*3]=(Math.random()-.5)*60;
@@ -1170,39 +1188,70 @@ const starsMat=new THREE.PointsMaterial({color:0xffffff,size:.08,transparent:tru
 const stars=new THREE.Points(starsGeo,starsMat);scene.add(stars);
 function applyGraphicsSettings(){
  const g=state.graphics||(state.graphics={});
- const requestedScale=Math.min(1.5,Math.max(.5,Number(g.renderScale)||1));
- const scale=Math.min(isLowPowerDevice?0.75:1.25,requestedScale);
- renderer.setPixelRatio(scale);
- renderer.setSize(window.innerWidth,window.innerHeight);
- FRAME_INTERVAL=1000/((!isLowPowerDevice&&Number(g.fps)===60)?60:30);
+ const scale=Math.min(2,Math.max(.5,Number(g.renderScale)||1));
+ renderer.setPixelRatio(Math.min(3,(window.devicePixelRatio||1)*scale));
+ renderer.setSize(window.innerWidth,window.innerHeight,false);
+ FRAME_INTERVAL=1000/Math.max(30,Math.min(60,Number(g.fps)||30));
  particles.visible=g.particles!==false;
  stars.visible=g.stars!==false;
  glowSprite.visible=g.glow!==false;
+ particles.geometry.setDrawRange(0,Math.max(0,Math.min(PARTICLE_COUNT,Number(g.particleCount??60))));
+ stars.geometry.setDrawRange(0,Math.max(0,Math.min(STAR_COUNT,Number(g.starCount??100))));
+ glowSprite.material.opacity=Math.max(0,Math.min(1.5,Number(g.glowStrength??.6)));
  document.getElementById('renderScaleSlider').value=Math.round(scale*100);
  document.getElementById('renderScaleValue').textContent=Math.round(scale*100)+'%';
+ const detail=Math.max(0,Math.min(2,Number(g.crystalDetail??1)));
+ document.getElementById('crystalDetailSlider').value=detail;
+ document.getElementById('crystalDetailValue').textContent=['Низкая','Средняя','Высокая'][detail];
+ document.getElementById('particleCountSlider').value=Number(g.particleCount??60);
+ document.getElementById('particleCountValue').textContent=String(Number(g.particleCount??60));
+ document.getElementById('starCountSlider').value=Number(g.starCount??100);
+ document.getElementById('starCountValue').textContent=String(Number(g.starCount??100));
+ document.getElementById('glowStrengthSlider').value=Math.round(Number(g.glowStrength??.6)*100);
+ document.getElementById('glowStrengthValue').textContent=Math.round(Number(g.glowStrength??.6)*100)+'%';
  document.getElementById('graphicsParticlesToggle').classList.toggle('on',g.particles!==false);
  document.getElementById('graphicsStarsToggle').classList.toggle('on',g.stars!==false);
  document.getElementById('graphicsGlowToggle').classList.toggle('on',g.glow!==false);
+ document.getElementById('graphicsAaToggle').classList.toggle('on',g.antialias!==false);
  document.querySelectorAll('[data-quality]').forEach(b=>b.classList.toggle('active',b.dataset.quality===(g.quality||'medium')));
  document.querySelectorAll('[data-fps]').forEach(b=>b.classList.toggle('active',Number(b.dataset.fps)===(Number(g.fps)||30)));
 }
 function setGraphicsQuality(level){
- const presets={low:{renderScale:.7,fps:30,particles:false,stars:false,glow:false},medium:{renderScale:1,fps:60,particles:true,stars:true,glow:true},high:{renderScale:Math.min(1.5,deviceMaxScale),fps:60,particles:true,stars:true,glow:true}};
+ const presets={
+  low:{renderScale:.75,fps:30,particles:false,stars:false,glow:false,crystalDetail:0,particleCount:0,starCount:0,glowStrength:0,antialias:false},
+  medium:{renderScale:1,fps:45,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:60,starCount:100,glowStrength:.6,antialias:true},
+  high:{renderScale:Math.min(2,Math.max(1.25,window.devicePixelRatio||1)),fps:60,particles:true,stars:true,glow:true,crystalDetail:2,particleCount:180,starCount:250,glowStrength:.9,antialias:true}
+ };
  const p=presets[level]||presets.medium;
  state.graphics={...state.graphics,...p,quality:level};
  applyGraphicsSettings();scheduleSave();
 }
 document.querySelectorAll('[data-quality]').forEach(b=>b.addEventListener('click',()=>setGraphicsQuality(b.dataset.quality)));
 document.querySelectorAll('[data-fps]').forEach(b=>b.addEventListener('click',()=>{
- state.graphics.fps=Number(b.dataset.fps);applyGraphicsSettings();scheduleSave();
+ state.graphics.fps=Number(b.dataset.fps);state.graphics.quality='custom';applyGraphicsSettings();scheduleSave();
 }));
-document.getElementById('renderScaleSlider').addEventListener('input',e=>{
- state.graphics.renderScale=Number(e.target.value)/100;
- state.graphics.quality='custom';applyGraphicsSettings();scheduleSave();
+function bindGraphicsRange(id,key,convert=(v)=>Number(v)){
+ const el=document.getElementById(id);
+ el.addEventListener('input',e=>{state.graphics[key]=convert(e.target.value);state.graphics.quality='custom';applyGraphicsSettings();scheduleSave();});
+}
+bindGraphicsRange('renderScaleSlider','renderScale',v=>Number(v)/100);
+bindGraphicsRange('particleCountSlider','particleCount');
+bindGraphicsRange('starCountSlider','starCount');
+bindGraphicsRange('glowStrengthSlider','glowStrength',v=>Number(v)/100);
+document.getElementById('crystalDetailSlider').addEventListener('input',e=>{
+ const d=Number(e.target.value);state.graphics.crystalDetail=d;state.graphics.quality='custom';
+ const oldCrystal=crystal.geometry,oldShell=shell.geometry;
+ crystal.geometry=new THREE.IcosahedronGeometry(1.6,d);
+ shell.geometry=new THREE.IcosahedronGeometry(1.95,d);
+ oldCrystal.dispose();oldShell.dispose();applyGraphicsSettings();scheduleSave();
 });
-[['graphicsParticlesToggle','particles'],['graphicsStarsToggle','stars'],['graphicsGlowToggle','glow']].forEach(([id,key])=>{
+[['graphicsParticlesToggle','particles'],['graphicsStarsToggle','stars'],['graphicsGlowToggle','glow'],['graphicsAaToggle','antialias']].forEach(([id,key])=>{
  document.getElementById(id).addEventListener('click',()=>{
   state.graphics[key]=state.graphics[key]===false;
+  if(key==='antialias'){
+   // WebGL antialiasing is fixed at renderer creation; explain that a reload is needed.
+   showToast('🪞','Сглаживание','Перезагрузи игру, чтобы применить изменение.');
+  }
   state.graphics.quality='custom';applyGraphicsSettings();scheduleSave();
  });
 });
@@ -2516,7 +2565,7 @@ window.addEventListener('beforeunload',()=>save());
 window.addEventListener('resize',()=>{
 camera.aspect=window.innerWidth/window.innerHeight;
 camera.updateProjectionMatrix();
-renderer.setSize(window.innerWidth,window.innerHeight);
+applyGraphicsSettings();
  lastRenderTime=0;
 });
 
