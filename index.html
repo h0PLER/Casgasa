@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>💎 3D Кликер — 2.9.0</title>
+<title>💎 3D Кликер — 2.9.1</title>
 <style>
 :root{
 --bg-deep:#0a0a1a;--bg-mid:#12122a;
@@ -1014,6 +1014,28 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 .upgrades{max-height:min(34vh,230px);overflow-y:auto;overscroll-behavior:contain;align-content:flex-end;padding:2px 2px 4px;scrollbar-width:thin}
 #fpsCounter{position:fixed;left:10px;top:calc(var(--safe-top) + 8px);z-index:8;pointer-events:none;padding:5px 8px;border:1px solid rgba(125,211,252,.25);border-radius:9px;background:rgba(5,12,25,.62);color:#bdeaff;font:700 10px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.2px;backdrop-filter:blur(8px);text-shadow:0 0 8px rgba(56,189,248,.35)}
 @media(max-height:700px){.bottom{gap:4px}.upgrades{max-height:28vh}.upg-btn{padding:6px 4px}.hint{min-height:14px}}
+
+/* 2.9.1 — мобильная HUD-компоновка, компактное меню и чёткий кристалл */
+#fpsCounter[hidden]{display:none!important}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:min(390px,calc(100vw - 20px));min-width:0;padding:8px;max-height:min(72dvh,620px);overflow-y:auto;}
+.menu-item{min-width:0;min-height:38px;padding:7px 8px;gap:7px;border-radius:10px;font-size:11px;line-height:1.15;overflow-wrap:anywhere;}
+.menu-item .mi-icon{width:19px;flex:0 0 19px;font-size:15px;}
+.menu-item .mi-badge{flex:0 0 auto;}
+#fpsCounter{z-index:12;}
+@media(max-width:800px),(pointer:coarse){
+ #fpsCounter{left:9px;right:auto;top:calc(var(--safe-top) + 76px);font-size:9px;padding:4px 7px;background:rgba(5,12,25,.88);backdrop-filter:none;-webkit-backdrop-filter:none;}
+ .crystal-integrity{top:calc(var(--safe-top) + 112px)!important;width:calc(100% - 20px)!important;max-width:360px!important;}
+ .game-version{position:static!important;inset:auto!important;align-self:center;width:100%;max-width:100%;margin:1px auto 0;padding:2px 6px!important;font-size:7px!important;line-height:1.2!important;letter-spacing:.7px!important;color:rgba(185,211,242,.48)!important;white-space:normal;text-align:center;overflow-wrap:anywhere;text-shadow:none!important;}
+ .hint{position:relative;z-index:1;width:100%;max-width:100%;min-height:0;line-height:1.25;padding:2px 10px;font-size:9px!important;color:#c5d7ed!important;text-shadow:0 1px 3px rgba(0,0,0,.8)!important;}
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr));right:10px;max-height:calc(100dvh - var(--safe-top) - 66px);width:min(380px,calc(100vw - 20px));}
+ .menu-item{min-height:36px;padding:6px 7px;font-size:10px;}
+}
+@media(max-width:360px){
+ .menu{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding:6px;}
+ .menu-item{font-size:9px;gap:5px;padding:6px 5px;}
+ #fpsCounter{font-size:8px;}
+}
+
 </style>
 </head>
 <body>
@@ -1099,9 +1121,11 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 <article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 09 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.6</div><h4>Глубокая оптимизация игрового ядра</h4><ul><li>Убрана полная перерисовка содержимого сундуков при каждом обновлении интерфейса: теперь обновляется только доступность кнопок.</li><li>Удалена дублирующая периодическая проверка мини-квестов.</li><li>Снижена нагрузка на GPU за счёт адаптивного ограничения плотности пикселей на мобильных и настольных устройствах.</li><li>Уменьшено количество повторных вычислений в цикле частиц и обновлении положения босса.</li><li>Сохранены игровые механики и формат сохранений версии 16.</li></ul></article>
 <article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 10 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.7</div><h4>Ремонт кристалла и уникальные боссы</h4><ul><li>Добавлена кнопка восстановления здоровья кристалла: за кристаллы можно вернуть 35% максимального здоровья.</li><li>Стоимость ремонта рассчитывается от максимального здоровья; кнопка показывает цену и блокируется при полном здоровье или нехватке средств.</li><li>Боссы получили отдельные имена и узнаваемые 3D-силуэты: Тёмный кристалл, Хаос, Пожиратель, Дракон, Змея, Повелитель грозы, Демон пламени и Ледяной голем.</li><li>Внешность босса соответствует его названию и меняется при появлении следующего противника.</li><li>Сохранения версии 16 остаются совместимыми.</li></ul></article>
 <article class="devlog-entry"><div class="devlog-date">ЭТАП 11 · ВЕРСИЯ 2.8</div><h4>Прогрессивная стоимость ремонта</h4><ul><li>Цена восстановления здоровья кристалла теперь растёт вместе с игровым прогрессом.</li><li>За каждого побеждённого босса стоимость увеличивается на 15% от базовой цены.</li><li>Каждое перерождение дополнительно повышает стоимость ремонта на 50% от базовой цены.</li><li>Текущая цена автоматически обновляется на кнопке и проверяется при покупке.</li><li>Формат сохранений не изменён.</li></ul></article>
-<article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 12 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.9</div><h4>Глобальный фикс и оптимизация</h4><ul><li>Показатель комбо убран из табло, игровая механика комбо сохранена.</li><li>Исправлена адаптивная компоновка счётчика и нижней панели, чтобы подписи не накладывались.</li><li>Исправлен момент появления босса: первый удар больше не может мгновенно уничтожить только что появившегося противника.</li><li>Максимальное разрешение рендера ограничено 150%; улучшены графические профили без чрезмерного роста нагрузки.</li><li>Добавлен счётчик фактически отрисованных кадров в секунду.</li><li>Убраны повторные дорогие вычисления бонусов в обработчике каждого клика.</li></ul></article>
+<article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 12 · ВЕРСИЯ 2.9 · 09.12.2026</div><h4>Глобальный фикс и оптимизация</h4><ul><li>Показатель комбо убран из табло, игровая механика комбо сохранена.</li><li>Исправлена адаптивная компоновка счётчика и нижней панели, чтобы подписи не накладывались.</li><li>Исправлен момент появления босса: первый удар больше не может мгновенно уничтожить только что появившегося противника.</li><li>Максимальное разрешение рендера ограничено 150%; улучшены графические профили без чрезмерного роста нагрузки.</li><li>Добавлен счётчик фактически отрисованных кадров в секунду.</li><li>Убраны повторные дорогие вычисления бонусов в обработчике каждого клика.</li></ul></article>
 </div>
-<div class="devlog-foot">История составлена по изменениям, описанным в текущем чате. Даты календарных релизов не указаны, поэтому записи сгруппированы по этапам.</div>
+<article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 13 · ВЕРСИЯ 2.9.1 · 09.12.2026</div><h4>Адаптация интерфейса и графики</h4><ul><li>Мобильный счётчик FPS перенесён ниже счётчика кристаллов, полоса здоровья опущена для исключения пересечений.</li><li>Нижняя подпись версии возвращена в поток интерфейса и больше не перекрывает текст.</li><li>Бургер-меню стало компактнее: две колонки, меньшие отступы и сохранён доступ ко всем разделам.</li><li>В настройках добавлено включение и отключение счётчика FPS с сохранением выбора.</li><li>Предел настройки рендера повышен до 200%; фактическая плотность пикселей ограничивается отдельно на телефонах.</li><li>Улучшена огранка кристалла: уровни детализации теперь действительно меняют геометрию, а мутный внешний контур ослаблен.</li></ul></article>
+<article class="devlog-entry devlog-current"><div class="devlog-date">ДОПОЛНЕНИЕ К ВЕРСИИ 2.9.1 · 10.12.2026</div><h4>Даты релизов и баланс боссов</h4><ul><li>В блог добавлены календарные даты для последних обновлений 2.9 и 2.9.1.</li><li>Здоровье боссов увеличено примерно на 8,6%: базовое значение выросло с 35 до 38.</li><li>Рост здоровья с уровнем босса и остальные параметры боя сохранены, чтобы усиление оставалось умеренным.</li></ul></article>
+<div class="devlog-foot">Для ранних этапов точные календарные даты в истории проекта не сохранились; они не подменены предположительными датами. Даты 2.9, 2.9.1 и дополнения указаны по доступной истории файлов и текущему обновлению.</div>
 </div>
 
 <div class="overlay-bg" id="overlayBg"></div>
@@ -1126,9 +1150,10 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 </div>
 <div class="setting-group">
 <div class="setting-label">🖥️ Разрешение рендера <span id="renderScaleValue">100%</span></div>
-<input type="range" id="renderScaleSlider" min="50" max="150" step="5" value="100">
-<small class="graphics-help">До 150%. Значение ограничено для защиты FPS и нагрева устройства.</small>
+<input type="range" id="renderScaleSlider" min="50" max="200" step="5" value="100">
+<small class="graphics-help">До 200%. На телефонах фактическая плотность автоматически ограничивается для защиты FPS и температуры.</small>
 </div>
+<div class="toggle-row"><div><span>📊 Счётчик FPS</span><small>Показывать текущую частоту кадров</small></div><div class="toggle on" id="showFpsToggle" role="switch" aria-checked="true" tabindex="0"></div></div>
 <div class="setting-group">
 <div class="setting-label">💎 Детализация кристалла <span id="crystalDetailValue">Средняя</span></div>
 <input type="range" id="crystalDetailSlider" min="0" max="2" step="1" value="1">
@@ -1228,11 +1253,11 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 // ===== КОНФИГ =====
 const SAVE_KEY='3dclicker_v9';
 const SAVE_VERSION=16;
-const GAME_VERSION='2.9.0';
+const GAME_VERSION='2.9.1';
 document.querySelectorAll('#gameVersion,.start-version span').forEach(node=>node.textContent=GAME_VERSION);
 const COMBO_WINDOW=800;
 const COMBO_MAX=10;
-const BOSS_BASE_HP=35;
+const BOSS_BASE_HP=38; // +8.6% к базовому здоровью боссов в дополнении 2.9.1
 const BOSS_CLICKS_TRIGGER=110;
 function getBossSpawnRequirement(){return Math.min(180,BOSS_CLICKS_TRIGGER+Math.max(0,state.bossLevel-1)*5);}
 const REACTION_INTERVAL=300000;
@@ -1428,7 +1453,7 @@ costGolden:800,goldenBonus:0,
 costClickBonus:1500,costAutoBonus:2000,costArtifact:5000,costVitality:3000,
 priceDiscount:0,questRewardBonus:0,
 soundOn:true,preset:'soft',fxVolume:.6,musicVolume:.3,
-graphics:{quality:'medium',renderScale:1,fps:60,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:60,starCount:100,glowStrength:.6,antialias:true},
+graphics:{quality:'medium',renderScale:1,fps:60,showFps:true,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:60,starCount:100,glowStrength:.6,antialias:true},
 ambientOn:true,meditation:false,dayNightOn:true,vibrationLevel:'medium',
 meditationTimer:0,
 totalClicks:0,maxCombo:0,totalCrits:0,totalUpgrades:0,
@@ -1484,6 +1509,8 @@ if(state.preset==='ios')state.preset='soft';
 }}catch(e){}
 
 // Безопасная инициализация
+if(!state.graphics||typeof state.graphics!=='object')state.graphics={};
+if(state.graphics.showFps===undefined)state.graphics.showFps=true;
 state.lastReactionTime=state.lastReactionTime||Date.now();
 state.lastGoldenTime=state.lastGoldenTime||Date.now();
 state.lastEventTime=state.lastEventTime||Date.now();
@@ -1797,12 +1824,12 @@ scheduleSave();
 const canvas=document.getElementById('canvas3d');
 const isLowPowerDevice = window.matchMedia('(max-width: 800px), (pointer: coarse)').matches;
 if(!state.graphics||typeof state.graphics!=='object')state.graphics={quality:'medium',renderScale:1,fps:isLowPowerDevice?30:60,particles:true,stars:true,glow:true,crystalSize:100};
-const renderScale=Math.min(1.5,Math.max(.5,Number(state.graphics.renderScale)||1));
+const renderScale=Math.min(2,Math.max(.5,Number(state.graphics.renderScale)||1));
 state.graphics.renderScale=renderScale;
 function getEffectivePixelRatio(scale){
  const deviceRatio=window.devicePixelRatio||1;
- const deviceCap=isLowPowerDevice?1.25:1.5;
- return Math.min(1.5,deviceCap,deviceRatio*Math.min(1.5,Math.max(.5,Number(scale)||1)));
+ const deviceCap=isLowPowerDevice?1.5:2;
+ return Math.min(deviceCap,2,deviceRatio*Math.min(2,Math.max(.5,Number(scale)||1)));
 }
 const renderer=new THREE.WebGLRenderer({
  canvas, antialias:state.graphics.antialias!==false, alpha:false,
@@ -1822,7 +1849,7 @@ const light3=new THREE.PointLight(0xfbbf24,isLowPowerDevice?0:1.2,30);light3.pos
 // Геометрия настоящего огранённого кристалла: вытянутый шестигранный
 // силуэт с острыми вершинами и крупными плоскими гранями вместо сферы.
 function createCrystalGeometry(size=1.6,detail=1){
- const sides=6,twist=Math.PI/6;
+ const sides=6+Math.max(0,Math.min(2,Number(detail)||0))*2,twist=Math.PI/6;
  const rings=[
   {y:-1.00,r:0.015,offset:0},
   {y:-0.70,r:0.43,offset:0.025},
@@ -1854,10 +1881,10 @@ function createCrystalGeometry(size=1.6,detail=1){
  return geo;
 }
 const crystalDetail=Math.max(0,Math.min(2,Number(state.graphics.crystalDetail??1)));
-const crystalMat=new THREE.MeshStandardMaterial({color:0x7dd3fc,emissive:0x123b68,emissiveIntensity:.42,metalness:.32,roughness:.16,flatShading:true});
+const crystalMat=new THREE.MeshStandardMaterial({color:0x7dd3fc,emissive:0x123b68,emissiveIntensity:.42,metalness:.22,roughness:.09,flatShading:true});
 crystalMat.userData.baseEmissiveIntensity=.42;
 const crystal=new THREE.Mesh(createCrystalGeometry(1.6,crystalDetail),crystalMat);scene.add(crystal);
-const shellMat=new THREE.MeshBasicMaterial({color:0x7dd3fc,wireframe:true,transparent:true,opacity:.075});
+const shellMat=new THREE.MeshBasicMaterial({color:0x7dd3fc,wireframe:true,transparent:true,opacity:.035,depthWrite:false});
 const shell=new THREE.Mesh(createCrystalGeometry(1.95,crystalDetail),shellMat);scene.add(shell);
 let crystalSizeMultiplier=Math.max(.6,Math.min(1.6,Number(state.graphics.crystalSize??100)/100));
 // ===== 3D-БОСС И ЕГО АТАКА =====
@@ -2014,7 +2041,7 @@ const starsMat=new THREE.PointsMaterial({color:0xffffff,size:.08,transparent:tru
 const stars=new THREE.Points(starsGeo,starsMat);scene.add(stars);
 function applyGraphicsSettings(){
  const g=state.graphics||(state.graphics={});
- const scale=Math.min(1.5,Math.max(.5,Number(g.renderScale)||1));
+ const scale=Math.min(2,Math.max(.5,Number(g.renderScale)||1));
  g.renderScale=scale;
  renderer.setPixelRatio(getEffectivePixelRatio(scale));
  renderer.setSize(window.innerWidth,window.innerHeight,false);
@@ -2044,6 +2071,9 @@ function applyGraphicsSettings(){
  document.getElementById('graphicsStarsToggle').classList.toggle('on',g.stars!==false);
  document.getElementById('graphicsGlowToggle').classList.toggle('on',g.glow!==false);
  document.getElementById('graphicsAaToggle').classList.toggle('on',g.antialias!==false);
+ const fpsToggle=document.getElementById('showFpsToggle');
+ if(fpsToggle){fpsToggle.classList.toggle('on',g.showFps!==false);fpsToggle.setAttribute('aria-checked',String(g.showFps!==false));}
+ const fpsEl=document.getElementById('fpsCounter');if(fpsEl)fpsEl.hidden=g.showFps===false;
  document.querySelectorAll('[data-quality]').forEach(b=>b.classList.toggle('active',b.dataset.quality===(g.quality||'medium')));
  document.querySelectorAll('[data-fps]').forEach(b=>b.classList.toggle('active',Number(b.dataset.fps)===(Number(g.fps)||30)));
 }
@@ -2051,7 +2081,7 @@ function setGraphicsQuality(level){
  const presets={
   low:{renderScale:.85,fps:45,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:45,starCount:80,glowStrength:.5,antialias:false},
   medium:{renderScale:1,fps:60,particles:true,stars:true,glow:true,crystalDetail:2,particleCount:90,starCount:140,glowStrength:.78,antialias:true},
-  high:{renderScale:Math.min(1.5,Math.max(1.2,window.devicePixelRatio||1)),fps:60,particles:true,stars:true,glow:true,crystalDetail:2,particleCount:140,starCount:200,glowStrength:.85,antialias:true}
+  high:{renderScale:Math.min(2,Math.max(1.2,window.devicePixelRatio||1)),fps:60,particles:true,stars:true,glow:true,crystalDetail:2,particleCount:140,starCount:200,glowStrength:.85,antialias:true}
  };
  const p=presets[level]||presets.medium;
  state.graphics={...state.graphics,...p,quality:level};
@@ -2072,6 +2102,8 @@ document.getElementById('crystalSizeSlider').addEventListener('input',e=>{
  scheduleSave();
 });
 bindGraphicsRange('renderScaleSlider','renderScale',v=>Number(v)/100);
+document.getElementById('showFpsToggle').addEventListener('click',()=>{state.graphics.showFps=state.graphics.showFps===false;applyGraphicsSettings();scheduleSave();});
+document.getElementById('showFpsToggle').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click();}});
 bindGraphicsRange('particleCountSlider','particleCount');
 bindGraphicsRange('starCountSlider','starCount');
 bindGraphicsRange('glowStrengthSlider','glowStrength',v=>Number(v)/100);
@@ -3435,7 +3467,7 @@ if(!fpsWindowStart)fpsWindowStart=ts;
 fpsFrameCount++;
 if(ts-fpsWindowStart>=500){
  displayedFps=Math.round(fpsFrameCount*1000/(ts-fpsWindowStart));
- if(fpsCounterEl)fpsCounterEl.textContent=`FPS: ${displayedFps} · рендер ${Math.round((state.graphics.renderScale||1)*100)}%`;
+ if(fpsCounterEl){fpsCounterEl.textContent=`FPS: ${displayedFps} · рендер ${Math.round((state.graphics.renderScale||1)*100)}%`;fpsCounterEl.hidden=state.graphics.showFps===false;}
  fpsFrameCount=0;fpsWindowStart=ts;
 }
 }
