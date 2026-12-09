@@ -277,6 +277,13 @@ body{
 }
 .score-label{font-size:9px;letter-spacing:2.8px;color:#91aacb;margin-bottom:4px}
 .score-value{font-size:clamp(34px,8vw,46px);font-weight:850;letter-spacing:-1.6px;color:#e8fbff;text-shadow:0 0 22px rgba(98,230,255,.42)}
+.score-box{pointer-events:auto;cursor:pointer}
+.score-main-row{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px}
+.score-main-row .score-value{line-height:1}
+.score-main-row .combo{display:none;align-items:center;justify-content:center;white-space:nowrap;height:auto;padding:5px 8px;border-radius:10px;background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.28);font-size:12px;font-weight:800;color:#ffdc7b;text-shadow:0 0 12px rgba(255,211,106,.35);transform:scale(.92)}
+.score-main-row .combo.active{display:inline-flex;opacity:1;transform:scale(1)}
+@media(max-width:420px){.score-main-row{gap:7px}.score-main-row .combo{font-size:10px;padding:4px 6px}.score-value{font-size:clamp(30px,8vw,40px)}}
+
 .combo{height:20px;font-size:13px;color:#ffdc7b;text-shadow:0 0 18px rgba(255,211,106,.5)}
 .energy-bar{
  width:190px;height:9px;margin-top:1px;border-radius:20px;
@@ -417,6 +424,93 @@ body{
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* ===== CLEANER MAIN HUD ===== */
+.time-indicator{display:none!important}
+#upgCombo,#upgOffline,#upgBossDmg,#upgGolden,#upgEnergy{display:none}
+.upgrades.show-all #upgCombo,.upgrades.show-all #upgOffline,
+.upgrades.show-all #upgBossDmg,.upgrades.show-all #upgGolden,
+.upgrades.show-all #upgEnergy{display:flex}
+.more-upgrades-btn{
+ width:100%;min-height:34px;margin-top:1px;padding:7px 12px;
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ border:1px solid rgba(137,190,255,.16);border-radius:11px;
+ background:rgba(98,230,255,.055);color:#a9c5e8;
+ font:700 10px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+ letter-spacing:.6px;text-transform:uppercase;cursor:pointer;
+}
+.more-upgrades-btn:active{background:rgba(98,230,255,.13);transform:scale(.99)}
+.more-upgrades-btn span{font-size:15px;line-height:10px;transition:transform .2s}
+.upgrades.show-all + .more-upgrades-btn span{transform:rotate(180deg)}
+@media(max-height:720px){
+ .ui{gap:6px}
+ .bottom{gap:6px;padding:9px 9px 8px}
+ .upg-btn{min-height:49px;padding:5px 3px}
+ .upg-btn::before{font-size:13px;margin-bottom:2px}
+ .more-upgrades-btn{min-height:30px}
+}
+@media(min-width:900px){
+ .bottom{max-width:620px}
+ .upgrades{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Modern visual refresh: presentation-only overrides; gameplay logic untouched. */
+:root{
+ --bg-deep:#070b18;--bg-mid:#111a31;--glass:rgba(15,25,48,.72);
+ --glass-border:rgba(148,190,255,.19);--glass-highlight:rgba(255,255,255,.13);
+ --accent:#67e8f9;--accent-glow:rgba(34,211,238,.32);--gold:#ffd36a;
+ --text:#f4f8ff;--text-dim:rgba(218,231,255,.62);
+ --radius-lg:25px;--radius-md:19px;--radius-sm:15px;
+}
+body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b18 78%)}
+.ui{padding-left:clamp(12px,2.4vw,28px);padding-right:clamp(12px,2.4vw,28px)}
+.score-box{position:relative;min-width:190px;padding:10px 24px 12px;border:1px solid rgba(103,232,249,.25);background:linear-gradient(145deg,rgba(17,35,64,.88),rgba(10,18,37,.82));box-shadow:0 12px 34px rgba(0,0,0,.32),0 0 28px rgba(34,211,238,.08),inset 0 1px 0 rgba(255,255,255,.15);border-radius:22px;backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25)}
+.score-label{letter-spacing:2px;color:#a8c9e8;font-size:10px}
+.score-value{color:#8cecff;text-shadow:0 0 22px rgba(34,211,238,.38);font-size:clamp(34px,4vw,43px)}
+.score-main-row .combo{background:linear-gradient(135deg,rgba(255,211,106,.18),rgba(251,146,60,.1));border:1px solid rgba(255,211,106,.34);box-shadow:0 4px 16px rgba(255,190,70,.08)}
+.burger-btn{background:linear-gradient(145deg,rgba(24,43,73,.92),rgba(10,20,39,.88));border-color:rgba(148,190,255,.24);box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+.menu{background:rgba(9,17,34,.97);border-color:rgba(103,232,249,.2);box-shadow:0 24px 70px rgba(0,0,0,.62)}
+.menu-item{border-radius:13px}.menu-item:active{background:rgba(103,232,249,.12)}
+.panel{background:linear-gradient(160deg,rgba(13,25,48,.985),rgba(8,14,29,.99));border-top:1px solid rgba(103,232,249,.22);box-shadow:0 -18px 70px rgba(0,0,0,.35)}
+.panel h3{font-size:18px;letter-spacing:-.25px}
+.close-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
+.setting-group{padding:13px 14px;background:rgba(255,255,255,.035);border:1px solid rgba(148,190,255,.11);border-radius:16px;margin-bottom:11px}
+.setting-label{color:#b6d5f4;letter-spacing:.7px}
+.preset-btn{background:rgba(255,255,255,.055);border-color:rgba(148,190,255,.12)}
+.preset-btn.active{background:rgba(103,232,249,.13);border-color:rgba(103,232,249,.65);box-shadow:0 0 18px rgba(34,211,238,.12)}
+.toggle-row,.system-card,.notification-entry,.stat-row,.pet-card,.skin-card,.bg-card,.collection-card{background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025));border-color:rgba(148,190,255,.14)}
+.upgrades{gap:8px;max-width:520px}
+.upg-btn{background:linear-gradient(150deg,rgba(22,42,72,.88),rgba(11,21,41,.9));border:1px solid rgba(126,185,235,.2);border-radius:15px;box-shadow:0 7px 18px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.1);font-size:11px;min-height:48px}
+.upg-btn:active{background:rgba(34,211,238,.16);border-color:rgba(103,232,249,.45)}
+.upg-btn .cost{color:#ffda82}
+.more-upgrades-btn{border:1px solid rgba(103,232,249,.2)!important;background:rgba(18,39,65,.82)!important;border-radius:13px!important;color:#bcefff!important;box-shadow:0 5px 16px rgba(0,0,0,.18)}
+.hint{color:#b5c9e5;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.boss-bar{filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.boss-header{color:#ff9b9b}
+.boss-hp-bg{height:11px;background:rgba(7,12,24,.82);border-color:rgba(248,113,113,.38)}
+.crystal-integrity{background:rgba(9,19,37,.82);border-color:rgba(103,232,249,.22);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.boss-progress{background:rgba(7,12,24,.75);border-color:rgba(148,190,255,.18);box-shadow:0 5px 16px rgba(0,0,0,.18)}
+.toast{background:linear-gradient(135deg,rgba(20,48,75,.97),rgba(13,24,49,.97));border:1px solid rgba(103,232,249,.3);color:#effaff;box-shadow:0 12px 36px rgba(0,0,0,.4),0 0 20px rgba(34,211,238,.1)}
+.start-overlay{background:radial-gradient(ellipse at 50% 28%,#1a3b67 0%,#101a32 43%,#070b18 85%)}
+.start-btn{background:linear-gradient(135deg,#67e8f9,#60a5fa);box-shadow:0 10px 30px rgba(34,211,238,.25);color:#071322}
+@media(min-width:900px){
+ .ui{padding-top:22px;padding-bottom:22px}
+ .top{padding-top:4px}
+ .score-box{min-width:230px;padding:12px 30px 14px}
+ .bottom{gap:12px}
+ .upgrades{max-width:680px;gap:10px}
+ .upg-btn{flex:1 1 18%;min-width:120px;padding:12px 8px;font-size:12px}
+ .more-upgrades-btn{max-width:680px}
+}
+@media(max-width:600px){
+ .score-box{min-width:174px;padding:8px 18px 9px;border-radius:19px}
+ .score-label{font-size:9px}
+ .upgrades{gap:6px}
+ .upg-btn{min-width:calc(33.333% - 5px);padding:8px 3px;min-height:43px;font-size:10px}
+ .panel{padding-left:15px;padding-right:15px;border-radius:23px 23px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.upg-btn,.panel,.menu,.toast,.preset-btn{transition:none!important}}
+
 </style>
 
 /* ===== МОБИЛЬНАЯ ОПТИМИЗАЦИЯ ===== */
@@ -490,9 +584,7 @@ body{
 
 <div class="ui">
 <div class="top">
-<div class="score-box"><div class="score-label">Кристаллы</div><div class="score-value" id="score">0</div></div>
-<div class="combo" id="combo"></div>
-<div class="energy-bar" id="energyBar"><div class="energy-fill" id="energyFill"></div></div>
+<div class="score-box"><div class="score-label">Кристаллы</div><div class="score-main-row"><div class="score-value" id="score">0</div><div class="combo" id="combo"></div></div></div>
 </div>
 <div class="bottom">
 <div class="boss-progress" id="bossProgress"><div class="boss-progress-fill" id="bossProgressFill"></div><span class="boss-progress-text" id="bossProgressText">0 / 200</span></div>
@@ -508,6 +600,7 @@ body{
 <button class="upg-btn" id="upgGolden">Золотые чаще<span class="cost" id="costGolden">800</span></button>
 <button class="upg-btn" id="upgEnergy">+1 энергия<span class="cost" id="costEnergy">600</span></button>
 </div>
+<button class="more-upgrades-btn" id="moreUpgradesBtn" type="button" aria-expanded="false">Дополнительные улучшения <span id="moreUpgradesArrow">⌄</span></button>
 </div>
 </div>
 
@@ -1196,7 +1289,10 @@ function makeBossVisual(level){
   for(let i=0;i<4;i++){const side=i%2===0?-1:1,upper=i<2;const horn=new THREE.Mesh(new THREE.ConeGeometry(upper?.16:.11,upper?.62:.42,7),bossAccentMat);horn.position.set(side*(upper?.43:.62),upper?.72:-.08,.02);horn.rotation.z=side*(upper?-.35:Math.PI/2);bossGroup.add(horn);}
   const ring=new THREE.Mesh(new THREE.TorusGeometry(1.02,.035,6,36),bossAccentMat);ring.rotation.x=Math.PI/2.5;bossGroup.add(ring);
   const aura=new THREE.Mesh(new THREE.SphereGeometry(1.12,12,10),new THREE.MeshBasicMaterial({color:palette[1],wireframe:true,transparent:true,opacity:.13}));bossGroup.add(aura);
-  bossGroup.scale.setScalar(Math.min(1.25,1+level*.018));bossGroup.position.set(2.65,.15,-.15);bossGroup.visible=true;
+  const mobileBossLayout=window.innerWidth<=800;
+  bossGroup.scale.setScalar((mobileBossLayout?.72:1)*Math.min(1.25,1+level*.018));
+  bossGroup.position.set(mobileBossLayout?0:2.65,mobileBossLayout?1.8:.15,mobileBossLayout?.45:-.15);
+  bossGroup.visible=true;
 }
 function updateCrystalHealthUI(){
   const hp=Math.max(0,state.crystalHp),max=Math.max(1,state.crystalMaxHp||100),pct=hp/max*100;
@@ -1408,8 +1504,6 @@ upgOffline:document.getElementById('upgOffline'),
 upgBossDmg:document.getElementById('upgBossDmg'),
 upgGolden:document.getElementById('upgGolden'),
 upgEnergy:document.getElementById('upgEnergy'),
-energyFill:document.getElementById('energyFill'),
-energyBar:document.getElementById('energyBar'),
 bossProgressFill:document.getElementById('bossProgressFill'),
 bossProgressText:document.getElementById('bossProgressText'),
 };
@@ -1861,6 +1955,7 @@ content.innerHTML=html;
 
 // ===== ПАСХАЛКА =====
 function onScoreTap(){
+if(state.energy>=state.energyMax)activateOverdrive();
 state.scoreTapCount++;
 clearTimeout(state.scoreTapTimer);
 state.scoreTapTimer=setTimeout(()=>{state.scoreTapCount=0;},1500);
@@ -1887,7 +1982,7 @@ glowSprite.scale.set(10,10,1);
 
 markUIDirty();
 }
-el.energyBar.addEventListener('click',activateOverdrive);
+
 
 function handleClick(screenX,screenY){
 if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
@@ -1980,11 +2075,7 @@ el.upgGolden.disabled=state.score<applyDiscount(state.costGolden)||state.goldenB
 el.upgEnergy.disabled=state.score<applyDiscount(state.costEnergy)||state.energyGainBonus>=5;
 if(state.meditation)el.hint.textContent='🧘 Дыши глубоко...';
 else el.hint.textContent=state.combo>0?`Комбо x${getComboMult().toFixed(2)}!`:'Тапай по кристаллу 👆';
-if(el.energyFill){
-el.energyFill.style.width=(state.energy/state.energyMax*100)+'%';
-el.energyBar.classList.toggle('full',state.energy>=state.energyMax);
-el.energyBar.classList.toggle('near-full',state.energy/state.energyMax>0.8&&state.energy<state.energyMax);
-}
+
 // Босс-прогресс
 if(!state.bossActive){
 const prog=Math.min(1,state.clicksSinceBoss/BOSS_CLICKS_TRIGGER);
@@ -1998,7 +2089,7 @@ el.bossProgressText.textContent='БОСС АКТИВЕН';
 }
 function updateCombo(){
 if(state.combo>0){
-el.combo.textContent=`🔥 Комбо x${getComboMult().toFixed(2)}`;
+el.combo.textContent=`⚡ x${getComboMult().toFixed(2)}`;
 el.combo.classList.add('active');
 } else el.combo.classList.remove('active');
 }
@@ -2541,7 +2632,12 @@ updateDayNight(dt);
 const speedMul=state.meditation?.3:1;
 
 if(state.bossActive){
-  bossGroup.rotation.y+=.012*frameScale;bossGroup.position.y=.15+Math.sin(ts*.0022)*.12;bossGroup.position.x=2.65+Math.sin(ts*.0009)*.12;
+  bossGroup.rotation.y+=.012*frameScale;
+  const mobileBossLayout=window.innerWidth<=800;
+  bossGroup.position.y=(mobileBossLayout?1.8:.15)+Math.sin(ts*.0022)*.12;
+  bossGroup.position.x=(mobileBossLayout?0:2.65)+Math.sin(ts*.0009)*.12;
+  bossGroup.position.z=mobileBossLayout?.45:-.15;
+  bossGroup.scale.setScalar((mobileBossLayout?.72:1)*Math.min(1.25,1+state.bossLevel*.018));
   if(Date.now()>=nextBossAttackAt){
     const attackDamage=Math.max(4,Math.round((5+state.bossLevel*1.7)*(1+state.bossLevel*.035)));
     damageCrystal(attackDamage);nextBossAttackAt=Date.now()+Math.max(2300,5200-state.bossLevel*90);
@@ -2650,10 +2746,20 @@ window.addEventListener('resize',()=>{
 camera.aspect=window.innerWidth/window.innerHeight;
 camera.updateProjectionMatrix();
 applyGraphicsSettings();
+ if(state.bossActive)makeBossVisual(state.bossLevel);
  lastRenderTime=0;
 });
 
 // ===== UI ОБРАБОТЧИКИ =====
+const moreUpgradesBtn=document.getElementById('moreUpgradesBtn');
+const upgradesGrid=document.querySelector('.upgrades');
+moreUpgradesBtn.addEventListener('click',()=>{
+  const expanded=upgradesGrid.classList.toggle('show-all');
+  moreUpgradesBtn.setAttribute('aria-expanded',String(expanded));
+  moreUpgradesBtn.firstChild.textContent=expanded?'Скрыть дополнительные улучшения ':'Дополнительные улучшения ';
+  document.getElementById('moreUpgradesArrow').textContent=expanded?'⌃':'⌄';
+  playMenuClick();
+});
 const burgerBtn=document.getElementById('burgerBtn');
 const mainMenu=document.getElementById('mainMenu');
 burgerBtn.addEventListener('click',()=>{mainMenu.classList.toggle('open');playMenuClick();});
