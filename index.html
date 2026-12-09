@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>💎 3D Кликер</title>
+<title>💎 3D Кликер — 2.0.0</title>
 <style>
 :root{
 --bg-deep:#0a0a1a;--bg-mid:#12122a;
@@ -26,13 +26,6 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Ro
 .score-value{font-size:38px;font-weight:800;letter-spacing:-1px;color:var(--accent);text-shadow:0 0 24px var(--accent-glow);font-variant-numeric:tabular-nums;line-height:1.1}
 .combo{font-size:14px;font-weight:700;color:var(--gold);opacity:0;transition:opacity .2s ease,transform .2s ease;transform:scale(.9);height:20px;text-shadow:0 0 16px rgba(251,191,36,.4)}
 .combo.active{opacity:1;transform:scale(1)}
-.energy-bar{width:180px;height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;margin-top:4px;border:1px solid var(--glass-border);pointer-events:auto;cursor:pointer;transition:box-shadow .3s}
-.energy-bar.near-full{box-shadow:0 0 12px rgba(125,211,252,.6)}
-.energy-fill{height:100%;background:linear-gradient(90deg,#7dd3fc,#a855f7,#fbbf24);width:0%;transition:width .2s;border-radius:3px}
-.energy-bar.full .energy-fill{animation:energyPulse .5s infinite alternate}
-@keyframes energyPulse{from{filter:brightness(1)}to{filter:brightness(1.6)}}
-.overdrive-bar{position:fixed;top:calc(var(--safe-top) + 140px);left:50%;transform:translateX(-50%) scale(.8);z-index:12;background:linear-gradient(135deg,rgba(251,191,36,.95),rgba(244,114,182,.95));border-radius:14px;padding:8px 18px;font-size:13px;font-weight:800;color:#0a0a1a;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 32px rgba(251,191,36,.5);display:flex;gap:8px;align-items:center}
-.overdrive-bar.active{opacity:1;transform:translateX(-50%) scale(1)}
 .bottom{display:flex;flex-direction:column;gap:10px;align-items:center;padding-bottom:4px}
 .hint{font-size:12px;font-weight:500;color:var(--text-dim);text-align:center;min-height:16px;letter-spacing:.3px}
 .boss-progress{width:100%;max-width:300px;height:18px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);border-radius:9px;overflow:hidden;position:relative;margin-bottom:2px}
@@ -93,7 +86,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;heigh
 .skin-card .skin-name{font-size:11px;font-weight:600;margin-bottom:3px}
 .skin-card .price{font-size:10px;font-weight:700;color:var(--gold)}
 .skin-card .price.owned-price{color:#4ade80}
-.daily-card{background:linear-gradient(135deg,rgba(125,211,252,.1),rgba(244,114,182,.1));border:1px solid rgba(251,191,36,.25);border-radius:20px;padding:18px;text-align:center}
+.artifact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:9px;margin-top:12px}.artifact-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;padding:12px;text-align:center}.artifact-card.equipped{border-color:#7dd3fc;background:rgba(125,211,252,.12);box-shadow:0 0 18px rgba(125,211,252,.12)}.artifact-icon{font-size:27px;margin-bottom:5px}.artifact-name{font-size:12px;font-weight:800}.artifact-desc{font-size:10px;color:var(--text-dim);margin:5px 0 9px;line-height:1.35}.artifact-rarity{font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;margin-bottom:4px;color:#fbbf24}.trophy-list{display:grid;gap:8px;margin-top:12px}.trophy-card{display:flex;align-items:center;gap:12px;padding:11px;background:var(--glass);border:1px solid var(--glass-border);border-radius:13px}.trophy-card.locked{opacity:.42;filter:grayscale(1)}.trophy-icon{font-size:25px}.trophy-card b{font-size:12px}.trophy-card small{display:block;color:var(--text-dim);font-size:10px;margin-top:3px}.daily-card{background:linear-gradient(135deg,rgba(125,211,252,.1),rgba(244,114,182,.1));border:1px solid rgba(251,191,36,.25);border-radius:20px;padding:18px;text-align:center}
 .daily-card h4{font-size:18px;margin-bottom:6px}
 .daily-year{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin:12px 0;max-height:260px;overflow-y:auto}
 .daily-day{height:40px;background:var(--glass);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:8px}
@@ -285,13 +278,6 @@ body{
 @media(max-width:420px){.score-main-row{gap:7px}.score-main-row .combo{font-size:10px;padding:4px 6px}.score-value{font-size:clamp(30px,8vw,40px)}}
 
 .combo{height:20px;font-size:13px;color:#ffdc7b;text-shadow:0 0 18px rgba(255,211,106,.5)}
-.energy-bar{
- width:190px;height:9px;margin-top:1px;border-radius:20px;
- background:rgba(5,12,25,.86);border:1px solid rgba(98,230,255,.2);
- box-shadow:inset 0 2px 5px rgba(0,0,0,.45),0 4px 16px rgba(0,0,0,.18);
-}
-.energy-fill{background:linear-gradient(90deg,#35d9ff 0%,#697cff 55%,#c47bff 100%);box-shadow:0 0 12px rgba(98,230,255,.4)}
-.energy-bar.full{box-shadow:0 0 18px rgba(98,230,255,.38)}
 .burger-btn{
  top:calc(var(--safe-top) + 8px);right:14px;width:44px;height:44px;
  border-radius:15px;background:linear-gradient(145deg,#172b49,#0c192d);
@@ -427,10 +413,9 @@ body{
 
 /* ===== CLEANER MAIN HUD ===== */
 .time-indicator{display:none!important}
-#upgCombo,#upgOffline,#upgBossDmg,#upgGolden,#upgEnergy{display:none}
+#upgCombo,#upgOffline,#upgBossDmg,#upgGolden,#upgClickBonus,#upgAutoBonus,#upgArtifact,#upgVitality{display:none}
 .upgrades.show-all #upgCombo,.upgrades.show-all #upgOffline,
-.upgrades.show-all #upgBossDmg,.upgrades.show-all #upgGolden,
-.upgrades.show-all #upgEnergy{display:flex}
+.upgrades.show-all #upgBossDmg,.upgrades.show-all #upgGolden,.upgrades.show-all #upgClickBonus,.upgrades.show-all #upgAutoBonus,.upgrades.show-all #upgArtifact,.upgrades.show-all #upgVitality{display:flex}
 .more-upgrades-btn{
  width:100%;min-height:34px;margin-top:1px;padding:7px 12px;
  display:flex;align-items:center;justify-content:center;gap:8px;
@@ -511,8 +496,6 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 }
 @media(prefers-reduced-motion:reduce){.upg-btn,.panel,.menu,.toast,.preset-btn{transition:none!important}}
 
-</style>
-
 /* ===== МОБИЛЬНАЯ ОПТИМИЗАЦИЯ ===== */
 @media (max-width: 800px), (pointer: coarse) {
   html, body { width:100%; min-height:100%; overscroll-behavior:none; }
@@ -544,6 +527,253 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 @keyframes crystalWarning{from{box-shadow:0 0 0 rgba(239,68,68,0)}to{box-shadow:0 0 18px rgba(239,68,68,.4)}}
 @media(max-width:600px){.crystal-integrity{top:calc(var(--safe-top) + 108px);max-width:340px;padding:7px 9px}.crystal-integrity-head{font-size:9px}}
 
+
+
+/* ===== MOBILE LAYOUT: prevent HUD collisions ===== */
+@media (max-width: 800px), (pointer: coarse) {
+  html, body { width:100%; height:100%; min-height:100%; overflow:hidden; }
+  .ui {
+    inset:0;
+    min-height:0;
+    padding-top:max(8px, env(safe-area-inset-top));
+    padding-bottom:max(8px, env(safe-area-inset-bottom));
+    padding-left:8px;
+    padding-right:8px;
+    gap:clamp(6px, 1.4vh, 12px);
+    justify-content:space-between;
+  }
+  .top { flex:0 0 auto; width:calc(100% - 54px); max-width:360px; margin:0 auto 0 0; }
+  .score-box { width:100%; min-width:0; max-width:270px; padding:7px 12px; }
+  .score-main-row { min-height:34px; }
+  .score-value { font-size:clamp(25px, 7vw, 34px); overflow-wrap:anywhere; }
+  .bottom {
+    flex:0 1 auto;
+    width:100%;
+    max-width:560px;
+    max-height:min(56dvh, 470px);
+    min-height:0;
+    margin:0 auto;
+    padding:9px 8px max(8px, env(safe-area-inset-bottom));
+    gap:7px;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scrollbar-width:thin;
+  }
+  .upgrades {
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    width:100%;
+    min-width:0;
+    gap:6px;
+  }
+  .upg-btn {
+    min-width:0;
+    width:100%;
+    min-height:clamp(43px, 6.5vh, 56px);
+    padding:6px 3px;
+    font-size:clamp(8px, 2.4vw, 10px);
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+  .upg-btn .cost { font-size:clamp(7px, 2vw, 9px); overflow-wrap:anywhere; }
+  .upg-btn .upg-bonus { overflow-wrap:anywhere; }
+  .more-upgrades-btn { flex:0 0 auto; }
+  .boss-bar { width:calc(100% - 104px); max-width:400px; }
+  .crystal-integrity { width:calc(100% - 24px); max-width:400px; }
+  .menu { max-width:calc(100vw - 20px); max-height:calc(100dvh - env(safe-area-inset-top) - 76px); }
+  .panel { max-height:calc(100dvh - env(safe-area-inset-top) - 8px); padding-bottom:max(18px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 380px) {
+  .top { width:calc(100% - 52px); }
+  .score-box { max-width:100%; }
+  .bottom { max-height:59dvh; padding-left:7px; padding-right:7px; }
+  .upgrades { gap:5px; }
+  .upg-btn { min-height:42px; padding:5px 2px; }
+  .upg-btn::before { font-size:12px; }
+}
+@media (max-height: 700px) and (max-width: 800px) {
+  .ui { gap:4px; }
+  .top { gap:3px; }
+  .top::before { font-size:7px; letter-spacing:1.8px; }
+  .score-box { padding:5px 10px; }
+  .score-main-row { min-height:29px; }
+  .score-value { font-size:clamp(23px, 6vw, 30px); }
+  .bottom { max-height:61dvh; padding-top:6px; padding-bottom:6px; gap:5px; }
+  .upg-btn { min-height:38px; }
+  .upg-btn::before { margin-bottom:2px; }
+  .hint { min-height:12px; font-size:9px; }
+  .more-upgrades-btn { min-height:27px; padding:5px 8px; }
+}
+
+
+/* ===== GAME VERSION + FOCUSED PERKS UI ===== */
+.game-version{display:flex;align-items:center;justify-content:center;gap:7px;color:rgba(185,211,242,.58);font-size:8px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;padding:1px 0 0}
+.game-version span,.start-version span{color:#75e8ff;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.start-version{margin-top:-10px;color:rgba(185,211,242,.62);font-size:10px;font-weight:800;letter-spacing:2px}
+/* Все улучшения доступны в нижнем табло: дополнительные раскрываются по кнопке. */
+#upgCombo,#upgOffline,#upgBossDmg,#upgGolden,#upgClickBonus,#upgAutoBonus,#upgArtifact,#upgVitality{display:none}
+.upgrades.show-all #upgCombo,.upgrades.show-all #upgOffline,
+.upgrades.show-all #upgBossDmg,.upgrades.show-all #upgGolden,.upgrades.show-all #upgClickBonus,.upgrades.show-all #upgAutoBonus,.upgrades.show-all #upgArtifact,.upgrades.show-all #upgVitality{display:flex}
+#moreUpgradesBtn{display:flex!important}
+.upgrades{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.upg-btn{min-height:62px;border-radius:15px;font-size:10px}
+.upg-btn:nth-child(1)::before{content:"✦"}
+.upg-btn:nth-child(2)::before{content:"◷"}
+.upg-btn:nth-child(3)::before{content:"✧"}
+.upg-btn:nth-child(4)::before{content:"⧉"}
+@media(max-width:520px){
+ .bottom{gap:7px;padding:9px 8px calc(8px + env(safe-area-inset-bottom))}
+ .upgrades{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .upg-btn{min-height:48px;padding:7px 4px;font-size:10px}
+ .upg-btn::before{font-size:14px;margin-bottom:3px}
+ .game-version{font-size:7px;letter-spacing:1.5px}
+}
+@media(max-height:650px) and (max-width:900px){
+ .upg-btn{min-height:42px;padding:5px 3px}
+ .bottom{gap:5px;padding-top:7px;padding-bottom:7px}
+ .game-version{font-size:7px}
+}
+
+
+/* ===== CRYSTAL HEALTH HUD / v1.3.0 ===== */
+.crystal-integrity{
+ position:relative;inset:auto;left:auto;top:auto;transform:none;z-index:auto;
+ width:100%;max-width:none;flex:0 0 auto;opacity:1;pointer-events:none;
+ padding:10px 12px 11px;border-radius:15px;
+ background:linear-gradient(135deg,rgba(13,34,57,.98),rgba(8,19,36,.96));
+ border:1px solid rgba(103,232,249,.22);
+ box-shadow:0 7px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06);
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+ transition:border-color .2s,box-shadow .2s;
+}
+.crystal-integrity-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;color:#c9e8ff;font-size:10px}
+.crystal-integrity-title{display:flex;align-items:center;gap:9px;min-width:0}
+.crystal-health-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:10px;background:rgba(103,232,249,.1);border:1px solid rgba(103,232,249,.17);font-size:17px;filter:drop-shadow(0 0 7px rgba(103,232,249,.24))}
+.crystal-integrity-title strong{display:block;font-size:9px;letter-spacing:1.15px;color:#d9f6ff}
+.crystal-integrity-title small{display:block;margin-top:3px;font-size:9px;font-weight:500;letter-spacing:.1px;color:#8daac8}
+.crystal-health-values{display:flex;flex-direction:column;align-items:flex-end;gap:2px;white-space:nowrap}
+.crystal-health-values b{font-size:12px;font-weight:800;color:#effaff;font-variant-numeric:tabular-nums}
+.crystal-health-values em{font-size:9px;font-style:normal;font-weight:800;color:#67e8a5}
+.crystal-integrity-bg{height:8px;background:rgba(2,8,18,.8);border:1px solid rgba(255,255,255,.07);border-radius:20px;overflow:hidden}
+.crystal-integrity-fill{height:100%;width:100%;border-radius:20px;background:linear-gradient(90deg,#22c55e,#67e8f9);box-shadow:0 0 12px rgba(34,211,238,.28);transition:width .3s ease,background .25s}
+.crystal-integrity.damaged{border-color:rgba(251,191,36,.38);box-shadow:0 7px 20px rgba(0,0,0,.2),0 0 15px rgba(251,191,36,.06)}
+.crystal-integrity.damaged .crystal-health-values em{color:#fbbf24}
+.crystal-integrity.broken{border-color:rgba(248,113,113,.65);animation:crystalWarning .7s infinite alternate}
+.crystal-integrity.broken .crystal-health-values em{color:#fb7185}
+@media(max-width:520px){.crystal-integrity{padding:8px 10px 9px;border-radius:13px}.crystal-health-icon{width:27px;height:27px;flex-basis:27px}.crystal-integrity-head{margin-bottom:7px}.crystal-integrity-title strong{font-size:8px;letter-spacing:.9px}.crystal-integrity-title small{font-size:8px}.crystal-health-values b{font-size:11px}}
+@media(max-height:650px) and (max-width:900px){.crystal-integrity{padding:7px 9px}.crystal-health-icon{width:24px;height:24px;flex-basis:24px}.crystal-integrity-head{margin-bottom:5px}.crystal-integrity-bg{height:6px}}
+
+
+/* ===== COMPACT MOBILE BOTTOM HUD / v1.4.0 ===== */
+@media (max-width: 800px), (pointer: coarse) {
+  .bottom {
+    gap: 5px !important;
+    padding: 6px 7px max(6px, env(safe-area-inset-bottom)) !important;
+    border-radius: 15px !important;
+    max-height: min(43dvh, 330px) !important;
+    box-shadow: 0 9px 26px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .crystal-integrity {
+    padding: 5px 8px 6px !important;
+    border-radius: 10px !important;
+  }
+  .crystal-integrity-head { margin-bottom: 4px !important; gap: 6px; }
+  .crystal-health-icon { width: 22px !important; height: 22px !important; flex-basis: 22px !important; font-size: 13px !important; border-radius: 7px !important; }
+  .crystal-integrity-title { gap: 6px !important; }
+  .crystal-integrity-title strong { font-size: 7px !important; letter-spacing: .65px !important; }
+  .crystal-integrity-title small { display: none !important; }
+  .crystal-health-values { flex-direction: row !important; align-items: center !important; gap: 6px !important; }
+  .crystal-health-values b { font-size: 10px !important; }
+  .crystal-health-values em { font-size: 8px !important; }
+  .crystal-integrity-bg { height: 5px !important; }
+  .boss-progress { height: 12px !important; }
+  .boss-progress-text { font-size: 8px !important; }
+  .hint { min-height: 10px !important; font-size: 8px !important; letter-spacing: .5px !important; }
+  .game-version { font-size: 6px !important; letter-spacing: 1px !important; line-height: 1 !important; }
+  .upgrades { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
+  .upgrades::before { font-size: 7px !important; letter-spacing: 1.2px !important; padding: 0 1px !important; }
+  .upg-btn { min-height: 40px !important; padding: 4px 2px !important; border-radius: 9px !important; font-size: 8px !important; line-height: 1.1 !important; }
+  .upg-btn::before { font-size: 11px !important; margin-bottom: 2px !important; }
+  .upg-btn .cost { font-size: 7px !important; margin-top: 2px !important; }
+  .upg-btn .upg-bonus { display: none !important; }
+  .more-upgrades-btn { min-height: 25px !important; padding: 4px 8px !important; font-size: 8px !important; margin-top: 0 !important; }
+}
+@media (max-height: 700px) and (max-width: 800px) {
+  .bottom { max-height: min(46dvh, 270px) !important; gap: 4px !important; }
+  .upg-btn { min-height: 35px !important; }
+}
+
+
+/* ===== v1.7.0: дополнительные перки + компактная нижняя панель ===== */
+.upgrades.show-all .upg-btn{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.upgrades.show-all{max-height:30dvh;overflow-y:auto;overscroll-behavior:contain;padding:2px 3px;scrollbar-width:thin}
+.bottom{gap:4px}
+.crystal-integrity{padding:5px 8px 6px}
+.crystal-integrity-head{margin-bottom:4px}
+.crystal-health-icon{width:22px;height:22px;flex-basis:22px;font-size:13px}
+.crystal-integrity-bg{height:5px}
+.boss-progress{height:11px}
+.game-version{font-size:6px;letter-spacing:1px}
+.upgrades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;max-width:560px;align-items:stretch}
+.upg-btn{min-height:38px;padding:4px 3px;border-radius:10px;font-size:8px;line-height:1.12;min-width:0}
+.upg-btn .cost{font-size:7px;margin-top:2px}
+.more-upgrades-btn{min-height:25px;padding:4px 8px;font-size:8px;margin-top:0}
+@media(max-width:800px), (pointer:coarse){
+ .bottom{max-height:34dvh!important;overflow-y:auto!important;gap:3px!important;padding:4px 6px max(5px,env(safe-area-inset-bottom))!important}
+ .upgrades{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+ .upgrades.show-all{max-height:22dvh;overflow-y:auto}
+ .upg-btn{min-height:32px!important;padding:3px 2px!important;font-size:7px!important;border-radius:8px!important}
+ .upg-btn::before{font-size:10px!important;margin-bottom:1px!important}
+ .upg-btn .cost{font-size:6px!important;margin-top:1px!important}
+ .more-upgrades-btn{min-height:22px!important;padding:3px 7px!important;font-size:7px!important}
+ .crystal-integrity{padding:4px 7px!important}
+ .crystal-integrity-head{margin-bottom:3px!important}
+ .crystal-health-icon{width:19px!important;height:19px!important;flex-basis:19px!important;font-size:11px!important}
+ .crystal-integrity-bg{height:4px!important}
+ .boss-progress{height:9px!important}
+ .hint{min-height:8px!important;font-size:7px!important}
+ .game-version{font-size:5px!important;padding:0!important}
+}
+@media(max-height:650px) and (max-width:900px){
+ .bottom{max-height:30dvh!important}
+ .upgrades.show-all{max-height:18dvh}
+ .upg-btn{min-height:28px!important}
+}
+
+/* ===== GLOBAL UPDATE 2.0.0: performance + readable HUD ===== */
+.game-version{font-size:8px;letter-spacing:1.35px;color:rgba(218,235,255,.78)}
+.game-version span,.start-version span{color:#8cecff}
+.hint{font-size:9px!important;letter-spacing:.8px!important;color:#d0def2!important;text-shadow:0 1px 5px rgba(0,0,0,.8)}
+.crystal-integrity{border-color:rgba(125,211,252,.38);background:linear-gradient(135deg,rgba(8,22,42,.96),rgba(8,16,32,.96))}
+.crystal-integrity-title strong{font-size:9px;color:#f0f8ff;letter-spacing:.8px}
+.crystal-health-values b{color:#fff;font-size:12px}
+.boss-progress{border-color:rgba(255,255,255,.2)}
+.boss-progress-text{font-size:9px;color:#fff;text-shadow:0 1px 3px #000}
+.upgrades::before{color:#c1d5ee;font-size:8px;letter-spacing:1.35px}
+.upg-btn{color:#f4f8ff;border-color:rgba(154,205,255,.28);background:linear-gradient(150deg,rgba(24,46,76,.97),rgba(10,22,42,.98))}
+.upg-btn .cost{color:#ffe19a;font-size:8px}
+.upg-btn:disabled{opacity:.55}
+.more-upgrades-btn{color:#d8f6ff!important;border-color:rgba(103,232,249,.36)!important;font-size:9px!important}
+@media(max-width:800px),(pointer:coarse){
+ .bottom{max-height:min(34dvh,310px)!important;gap:4px!important;padding:5px 7px max(5px,env(safe-area-inset-bottom))!important}
+ .upgrades{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+ .upg-btn{min-height:36px!important;padding:4px 2px!important;font-size:8px!important;line-height:1.15!important}
+ .upg-btn::before{font-size:11px!important;margin-bottom:2px!important}
+ .upg-btn .cost{font-size:7px!important}
+ .hint{font-size:8px!important;min-height:9px!important}
+ .game-version{font-size:6px!important}
+ .crystal-integrity-title strong{font-size:8px!important}
+ .crystal-health-values b{font-size:10px!important}
+}
+@media(max-height:650px) and (max-width:800px){
+ .bottom{max-height:30dvh!important;gap:3px!important}
+ .upg-btn{min-height:31px!important}
+ .crystal-integrity{padding:3px 7px!important}
+ .crystal-integrity-head{margin-bottom:2px!important}
+ .crystal-integrity-bg{height:4px!important}
+}
+
+</style>
 </head>
 <body>
 <canvas id="canvas3d"></canvas>
@@ -554,13 +784,6 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 <div class="boss-header"><span id="bossName">💀 БОСС</span><span id="bossHpText">0 / 0</span></div>
 <div class="boss-hp-bg"><div class="boss-hp-fill" id="bossHpFill" style="width:100%"></div></div>
 </div>
-<div class="crystal-integrity" id="crystalIntegrity">
-  <div class="crystal-integrity-head"><span>💎 Прочность кристалла</span><b id="crystalHpText">100 / 100</b></div>
-  <div class="crystal-integrity-bg"><div class="crystal-integrity-fill" id="crystalHpFill"></div></div>
-</div>
-
-
-
 <button class="burger-btn" id="burgerBtn">☰<span class="badge hidden" id="burgerBadge">0</span></button>
 <div class="menu" id="mainMenu">
 <button class="menu-item" data-panel="notificationsPanel"><span class="mi-icon">🔔</span>Журнал уведомлений<span class="mi-badge hidden" id="notificationBadge">0</span></button>
@@ -569,6 +792,8 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 <button class="menu-item" data-panel="achievementsPanel"><span class="mi-icon">🏆</span>Достижения<span class="mi-badge hidden" id="achBadgeMenu">0</span></button>
 <button class="menu-item" data-panel="chestsPanel"><span class="mi-icon">🧰</span>Сундуки</button>
 <button class="menu-item" data-panel="petsPanel"><span class="mi-icon">🐾</span>Питомцы</button>
+<button class="menu-item" data-panel="artifactsPanel"><span class="mi-icon">🧿</span>Артефакты</button>
+<button class="menu-item" data-panel="trophiesPanel"><span class="mi-icon">🏅</span>Трофеи боссов</button>
 <button class="menu-item" data-panel="talentsPanel"><span class="mi-icon">✨</span>Таланты<span class="mi-badge hidden" id="talentBadge">0</span></button>
 <button class="menu-item" data-panel="dailyPanel"><span class="mi-icon">🎁</span>Награда<span class="mi-badge hidden" id="dailyBadgeMenu">!</span></button>
 <button class="menu-item" data-panel="skinsPanel"><span class="mi-icon">💎</span>Скины</button>
@@ -587,8 +812,16 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 <div class="score-box"><div class="score-label">Кристаллы</div><div class="score-main-row"><div class="score-value" id="score">0</div><div class="combo" id="combo"></div></div></div>
 </div>
 <div class="bottom">
+<div class="crystal-integrity" id="crystalIntegrity" role="group" aria-label="Здоровье кристалла">
+  <div class="crystal-integrity-head">
+    <span class="crystal-integrity-title"><span class="crystal-health-icon">💎</span><span><strong>ЗДОРОВЬЕ КРИСТАЛЛА</strong><small>Защитный барьер ядра</small></span></span>
+    <span class="crystal-health-values"><b id="crystalHpText">100 / 100</b><em id="crystalHpPercent">100%</em></span>
+  </div>
+  <div class="crystal-integrity-bg"><div class="crystal-integrity-fill" id="crystalHpFill"></div></div>
+</div>
 <div class="boss-progress" id="bossProgress"><div class="boss-progress-fill" id="bossProgressFill"></div><span class="boss-progress-text" id="bossProgressText">0 / 200</span></div>
 <div class="hint" id="hint">Тапай по кристаллу 👆</div>
+<div class="game-version" aria-label="Версия игры">💠 КЛИКЕР <span id="gameVersion">v1.7.0</span></div>
 <div class="upgrades">
 <button class="upg-btn" id="upgPower">Сила +1<span class="cost" id="costPower">10</span></button>
 <button class="upg-btn" id="upgAuto">Авто +1/с<span class="cost" id="costAuto">50</span></button>
@@ -598,9 +831,12 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 <button class="upg-btn" id="upgOffline">Оффлайн +%<span class="cost" id="costOffline">300</span></button>
 <button class="upg-btn" id="upgBossDmg">Урон боссу +10%<span class="cost" id="costBossDmg">1000</span></button>
 <button class="upg-btn" id="upgGolden">Золотые чаще<span class="cost" id="costGolden">800</span></button>
-<button class="upg-btn" id="upgEnergy">+1 энергия<span class="cost" id="costEnergy">600</span></button>
+<button class="upg-btn extra-upgrade" id="upgClickBonus">Сила клика +10%<span class="cost" id="costClickBonus">1.5K</span></button>
+<button class="upg-btn extra-upgrade" id="upgAutoBonus">Авто доход +10%<span class="cost" id="costAutoBonus">2K</span></button>
+<button class="upg-btn extra-upgrade" id="upgArtifact">Шанс артефакта +5%<span class="cost" id="costArtifact">5K</span></button>
+<button class="upg-btn extra-upgrade" id="upgVitality">Здоровье +25<span class="cost" id="costVitality">3K</span></button>
 </div>
-<button class="more-upgrades-btn" id="moreUpgradesBtn" type="button" aria-expanded="false">Дополнительные улучшения <span id="moreUpgradesArrow">⌄</span></button>
+<button class="more-upgrades-btn" id="moreUpgradesBtn" type="button" aria-expanded="false">Показать все улучшения <span id="moreUpgradesArrow">⌄</span></button>
 </div>
 </div>
 
@@ -698,6 +934,8 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 <div class="panel" id="talentsPanel"><h3>✨ Таланты <button class="close-btn" data-close>✕</button></h3><div id="talentsContent"></div></div>
 <div class="panel" id="chestsPanel"><h3>🧰 Сундуки <button class="close-btn" data-close>✕</button></h3><p class="system-note">Открывай сундуки за кристаллы и получай питомцев. Чем дороже сундук, тем выше шанс редкого компаньона.</p><div id="chestsContent"></div></div>
 <div class="panel" id="petsPanel"><h3>🐾 Питомцы <button class="close-btn" data-close>✕</button></h3><div id="petsContent"></div></div>
+<div class="panel" id="artifactsPanel"><h3>🧿 Артефакты <button class="close-btn" data-close>✕</button></h3><div id="artifactsContent"></div></div>
+<div class="panel" id="trophiesPanel"><h3>🏅 Трофеи боссов <button class="close-btn" data-close>✕</button></h3><div id="trophiesContent"></div></div>
 <div class="panel" id="skinsPanel"><h3>💎 Скины <button class="close-btn" data-close>✕</button></h3><div class="skins-grid" id="skinsGrid"></div></div>
 <div class="panel" id="dailyPanel"><h3>🎁 Награда <button class="close-btn" data-close>✕</button></h3><div id="dailyContent"></div></div>
 <div class="panel" id="statsPanel"><h3>📊 Статистика <button class="close-btn" data-close>✕</button></h3><div id="statsContent"></div></div>
@@ -715,6 +953,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 
 <div class="start-overlay" id="startOverlay">
 <h2>💎 3D Кликер</h2>
+<div class="start-version">ВЕРСИЯ <span>1.7.0</span></div>
 <p>Расслабься и тапай по кристаллу. Каждый клик — как клавиша iPhone.</p>
 <button class="start-btn" id="startBtn">Играть</button>
 </div>
@@ -724,7 +963,9 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 'use strict';
 // ===== КОНФИГ =====
 const SAVE_KEY='3dclicker_v9';
-const SAVE_VERSION=10;
+const SAVE_VERSION=13;
+const GAME_VERSION='2.0.0';
+document.querySelectorAll('#gameVersion,.start-version span').forEach(node=>node.textContent=GAME_VERSION);
 const COMBO_WINDOW=800;
 const COMBO_MAX=10;
 const BOSS_BASE_HP=50;
@@ -739,7 +980,6 @@ const OFFLINE_CAP_SECONDS=7200;
 const ACH_CHECK_COOLDOWN=500;
 const QUEST_CHECK_INTERVAL=60000;
 const MINI_QUEST_INTERVAL=4*3600000;
-const OVERDRIVE_DURATION=10000;
 const TALENT_CLICK_INTERVAL=500;
 
 const SKINS=[
@@ -818,16 +1058,52 @@ const ACHIEVEMENTS=[
 {id:'talent_5',name:'Колдун',desc:'5 талантов',icon:'🔮',reward:1500,check:s=>s.talents.length>=5,progress:s=>Math.min(1,s.talents.length/5)},
 {id:'talent_10',name:'Архимаг',desc:'10 талантов',icon:'🧙',reward:5000,check:s=>s.talents.length>=10,progress:s=>Math.min(1,s.talents.length/10)},
 {id:'mini_1',name:'Мини-герой',desc:'Мини-задание',icon:'⚡',reward:100,check:s=>s.miniQuestsCompleted>=1,progress:s=>Math.min(1,s.miniQuestsCompleted/1)},
-{id:'mini_10',name:'Мини-мастер',desc:'10 мини-заданий',icon:'🎯',reward:1000,check:s=>s.miniQuestsCompleted>=10,progress:s=>Math.min(1,s.miniQuestsCompleted/10)}
+{id:'mini_10',name:'Мини-мастер',desc:'10 мини-заданий',icon:'🎯',reward:1000,check:s=>s.miniQuestsCompleted>=10,progress:s=>Math.min(1,s.miniQuestsCompleted/10)},
+{id:'boss_100',name:'Палач титанов',desc:'100 боссов',icon:'☠️',reward:25000,check:s=>s.bossesKilled>=100,progress:s=>Math.min(1,s.bossesKilled/100)},
+{id:'boss_250',name:'Повелитель боссов',desc:'250 боссов',icon:'👑',reward:75000,check:s=>s.bossesKilled>=250,progress:s=>Math.min(1,s.bossesKilled/250)},
+{id:'artifact_1',name:'Реликварий',desc:'Найди артефакт',icon:'🧿',reward:500,check:s=>s.artifactsOwned.length>=1,progress:s=>Math.min(1,s.artifactsOwned.length/1)},
+{id:'artifact_3',name:'Собиратель реликвий',desc:'Найди 3 артефакта',icon:'🔮',reward:2500,check:s=>s.artifactsOwned.length>=3,progress:s=>Math.min(1,s.artifactsOwned.length/3)},
+{id:'artifact_all',name:'Археолог',desc:'Собери все артефакты',icon:'🏺',reward:20000,check:s=>s.artifactsOwned.length>=ARTIFACTS.length,progress:s=>Math.min(1,s.artifactsOwned.length/ARTIFACTS.length)},
+{id:'trophy_1',name:'На память',desc:'Получи трофей босса',icon:'🏅',reward:500,check:s=>s.trophies.length>=1,progress:s=>Math.min(1,s.trophies.length/1)},
+{id:'trophy_6',name:'Зал славы',desc:'Собери все трофеи',icon:'🏛️',reward:15000,check:s=>s.trophies.length>=BOSS_TROPHIES.length,progress:s=>Math.min(1,s.trophies.length/BOSS_TROPHIES.length)},
+{id:'streak_14',name:'Две недели',desc:'14 дней подряд',icon:'🗓️',reward:1500,check:s=>s.dailyStreak>=14,progress:s=>Math.min(1,s.dailyStreak/14)},
+{id:'streak_60',name:'Два месяца',desc:'60 дней подряд',icon:'📆',reward:10000,check:s=>s.dailyStreak>=60,progress:s=>Math.min(1,s.dailyStreak/60)},
+{id:'streak_180',name:'Полгода',desc:'180 дней подряд',icon:'🌞',reward:35000,check:s=>s.dailyStreak>=180,progress:s=>Math.min(1,s.dailyStreak/180)},
+{id:'clicks_250k',name:'Молниеносный',desc:'250 000 кликов',icon:'⚡',reward:12000,check:s=>s.totalClicks>=250000,progress:s=>Math.min(1,s.totalClicks/250000)},
+{id:'clicks_1m',name:'Миллион нажатий',desc:'1 000 000 кликов',icon:'🌠',reward:50000,check:s=>s.totalClicks>=1000000,progress:s=>Math.min(1,s.totalClicks/1000000)},
+{id:'crit_2500',name:'Критический шторм',desc:'2500 критов',icon:'💢',reward:12000,check:s=>s.totalCrits>=2500,progress:s=>Math.min(1,s.totalCrits/2500)},
+{id:'upgrade_250',name:'Механик',desc:'250 улучшений',icon:'🛠️',reward:12000,check:s=>s.totalUpgrades>=250,progress:s=>Math.min(1,s.totalUpgrades/250)},
+{id:'play_100h',name:'Постоянный игрок',desc:'100 часов в игре',icon:'⌛',reward:25000,check:s=>s.totalPlayTime>=360000,progress:s=>Math.min(1,s.totalPlayTime/360000)}
 ];
 const DAILY_REWARDS=[];
 for(let i=0;i<365;i++){
-if(i===0)DAILY_REWARDS.push(10);
-else if(i<7)DAILY_REWARDS.push(Math.round(10*Math.pow(1.5,i)));
-else if(i<30)DAILY_REWARDS.push(Math.round(100*Math.pow(1.2,i-7)));
-else if(i<100)DAILY_REWARDS.push(Math.round(1000*Math.pow(1.1,i-30)));
-else DAILY_REWARDS.push(Math.round(10000*Math.pow(1.05,i-100)));
+let base;
+if(i===0)base=50;
+else if(i<7)base=10*Math.pow(1.5,i)*3;
+else if(i<30)base=100*Math.pow(1.2,i-7)*3;
+else if(i<100)base=1000*Math.pow(1.1,i-30)*3;
+else base=10000*Math.pow(1.05,i-100)*3;
+DAILY_REWARDS.push(Math.round(base));
 }
+const ARTIFACTS=[
+{id:'fang',name:'Клык разрушителя',icon:'🦷',rarity:'Редкий',desc:'+12% к силе клика',click:.12},
+{id:'heart',name:'Сердце шахты',icon:'💚',rarity:'Редкий',desc:'+15% к авто-доходу',auto:.15},
+{id:'eye',name:'Око меткости',icon:'👁️',rarity:'Редкий',desc:'+4% к шансу критического удара',crit:4},
+{id:'hammer',name:'Молот титана',icon:'🔨',rarity:'Эпический',desc:'+20% урона боссам',boss:.20},
+{id:'hourglass',name:'Пески времени',icon:'⌛',rarity:'Эпический',desc:'+20% к оффлайн-доходу',offline:.20},
+{id:'crown',name:'Корона древних',icon:'👑',rarity:'Легендарный',desc:'+10% ко всему доходу',all:.10},
+{id:'star',name:'Звезда удачи',icon:'🌟',rarity:'Легендарный',desc:'+25% к наградам боссов',bossReward:.25},
+{id:'prism',name:'Призма вечности',icon:'🔷',rarity:'Мифический',desc:'+18% к кликам и авто-доходу',click:.18,auto:.18}
+];
+function getDailyReward(dayIndex){return Math.round((DAILY_REWARDS[Math.max(0,Math.min(364,dayIndex))]||0)*([6,13,29,59,99,179,364].includes(dayIndex)?2.5:1));}
+const BOSS_TROPHIES=[
+{id:'first',name:'Первый трофей',icon:'🥉',need:1,desc:'Победи первого босса'},
+{id:'hunter',name:'Охотник',icon:'⚔️',need:5,desc:'Победи 5 боссов'},
+{id:'slayer',name:'Истребитель',icon:'🥈',need:10,desc:'Победи 10 боссов'},
+{id:'champion',name:'Чемпион арены',icon:'🏆',need:25,desc:'Победи 25 боссов'},
+{id:'legend',name:'Легенда',icon:'🥇',need:50,desc:'Победи 50 боссов'},
+{id:'myth',name:'Мифический герой',icon:'🐉',need:100,desc:'Победи 100 боссов'}
+];
 const BOSS_NAMES=['💀 Тёмный кристалл','🔮 Хаос','👹 Пожиратель','🐉 Дракон','🌑 Бездна','⚡ Гроза','🔥 Инферно','❄️ Ледяной'];
 
 const PRESTIGE_SHOP=[
@@ -863,7 +1139,14 @@ const TALENTS=[
 {id:'guardian',name:'Страж',desc:'+20% урона боссу',icon:'🛡️',rarity:'epic',apply:s=>{s.bossDamageBonus=(s.bossDamageBonus||0)+.2;}},
 {id:'gambler',name:'Игрок',desc:'+50% к золотым',icon:'🎲',rarity:'epic',apply:s=>{s.goldenBonus=(s.goldenBonus||0)+.5;}},
 {id:'immortal',name:'Бессмертный',desc:'+10% к оффлайн-доходу',icon:'💀',rarity:'legendary',apply:s=>{s.offlineRate+=10;}},
-{id:'cosmic',name:'Космический',desc:'+0.1 к множителю престижа',icon:'🌌',rarity:'legendary',apply:s=>{s.prestigeMultiplier+=.1;}}
+{id:'cosmic',name:'Космический',desc:'+0.1 к множителю престижа',icon:'🌌',rarity:'legendary',apply:s=>{s.prestigeMultiplier+=.1;}},
+{id:'miner',name:'Шахтёр',desc:'+12% к кликам',icon:'⛏️',rarity:'common',apply:s=>{s.clickBonus=(s.clickBonus||0)+.12;}},
+{id:'engineer',name:'Инженер',desc:'+15% к авто-доходу',icon:'⚙️',rarity:'common',apply:s=>{s.autoBonus=(s.autoBonus||0)+.15;}},
+{id:'demolisher',name:'Сокрушитель',desc:'+15% урона боссам',icon:'🪓',rarity:'rare',apply:s=>{s.bossDamageBonus=(s.bossDamageBonus||0)+.15;}},
+{id:'collector',name:'Коллекционер',desc:'+10% шанс найти артефакт',icon:'🧭',rarity:'rare',apply:s=>{s.artifactDropBonus=(s.artifactDropBonus||0)+.1;}},
+{id:'generous',name:'Щедрость',desc:'+20% к ежедневным наградам',icon:'🎁',rarity:'epic',apply:s=>{s.dailyRewardBonus=(s.dailyRewardBonus||0)+.2;}},
+{id:'vitality',name:'Живучесть',desc:'+25 к максимуму здоровья кристалла',icon:'❤️',rarity:'epic',apply:s=>{s.crystalMaxHp+=25;s.crystalHp+=25;}},
+{id:'fortune',name:'Фортуна',desc:'+10% ко всем наградам боссов',icon:'🍀',rarity:'legendary',apply:s=>{s.goldenBonus=(s.goldenBonus||0)+.1;}}
 ];
 
 const RARITY_WEIGHTS={common:60,rare:25,epic:12,legendary:3};
@@ -877,7 +1160,7 @@ combo:0,comboTimer:null,lastClick:0,
 costPower:10,costAuto:50,costCrit:100,costMulti:200,costCombo:500,costOffline:300,
 costBossDmg:1000,bossDamageBonus:0,
 costGolden:800,goldenBonus:0,
-costEnergy:600,energyGainBonus:0,
+costClickBonus:1500,costAutoBonus:2000,costArtifact:5000,costVitality:3000,
 priceDiscount:0,questRewardBonus:0,
 soundOn:true,preset:'soft',fxVolume:.6,musicVolume:.3,
 graphics:{quality:'medium',renderScale:1,fps:60,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:60,starCount:100,glowStrength:.6,antialias:true},
@@ -900,10 +1183,10 @@ goldenCaught:0,lastGoldenTime:0,
 eventsSeen:0,activeEvent:null,eventTimer:null,lastEventTime:0,
 scoreTapCount:0,scoreTapTimer:null,
 lastIncomeSnapshot:Date.now(),lastIncomeValue:0,
-energy:0,energyMax:100,overdriveUntil:0,
 prestigeShopOwned:[],prestigeShopSpent:0,
 talents:[],lastTalentClick:0,
 ownedPets:[],equippedPet:null,chestsOpened:0,petBonus:0,
+artifactsOwned:[],equippedArtifacts:[],trophies:[],bossesSinceArtifact:0,artifactDropBonus:0,dailyRewardBonus:0,clickBonus:0,autoBonus:0,
 miniQuests:null,miniQuestsExpiry:0,miniQuestsCompleted:0,
 version:SAVE_VERSION
 };
@@ -921,16 +1204,17 @@ parsed.talents=parsed.talents||[];
 parsed.miniQuestsCompleted=parsed.miniQuestsCompleted||0;
 parsed.costBossDmg=parsed.costBossDmg||1000;
 parsed.costGolden=parsed.costGolden||800;
-parsed.costEnergy=parsed.costEnergy||600;
 parsed.bossDamageBonus=parsed.bossDamageBonus||0;
 parsed.goldenBonus=parsed.goldenBonus||0;
-parsed.energyGainBonus=parsed.energyGainBonus||0;
+parsed.costClickBonus=parsed.costClickBonus||1500;parsed.costAutoBonus=parsed.costAutoBonus||2000;parsed.costArtifact=parsed.costArtifact||5000;parsed.costVitality=parsed.costVitality||3000;
 parsed.priceDiscount=parsed.priceDiscount||0;
 parsed.questRewardBonus=parsed.questRewardBonus||0;
 parsed.version=SAVE_VERSION;
 }
+parsed.version=SAVE_VERSION;
 }
 Object.assign(state,parsed);
+delete state.energy;delete state.energyMax;delete state.overdriveUntil;delete state.energyGainBonus;delete state.costEnergy;
 if(state.preset==='ios')state.preset='soft';
 }}catch(e){}
 
@@ -943,14 +1227,10 @@ state.lastTalentClick=state.lastTalentClick||0;
 if(!Array.isArray(state.prestigeShopOwned))state.prestigeShopOwned=[];
 if(!Array.isArray(state.talents))state.talents=[];
 if(typeof state.prestigeShopSpent!=='number')state.prestigeShopSpent=0;
-if(typeof state.energy!=='number')state.energy=0;
-if(typeof state.energyMax!=='number')state.energyMax=100;
-if(typeof state.overdriveUntil!=='number')state.overdriveUntil=0;
 if(typeof state.priceDiscount!=='number')state.priceDiscount=0;
 if(typeof state.questRewardBonus!=='number')state.questRewardBonus=0;
 if(typeof state.bossDamageBonus!=='number')state.bossDamageBonus=0;
 if(typeof state.goldenBonus!=='number')state.goldenBonus=0;
-if(typeof state.energyGainBonus!=='number')state.energyGainBonus=0;
 if(typeof state.miniQuestsCompleted!=='number')state.miniQuestsCompleted=0;
 if(!Array.isArray(state.ownedPets))state.ownedPets=[];
 if(typeof state.chestsOpened!=='number')state.chestsOpened=0;
@@ -959,6 +1239,10 @@ if(typeof state.crystalMaxHp!=='number')state.crystalMaxHp=100;
 if(typeof state.crystalHp!=='number')state.crystalHp=state.crystalMaxHp;
 state.crystalHp=Math.max(0,Math.min(state.crystalMaxHp,state.crystalHp));
 if(!state.ownedPets.some(p=>p.id===state.equippedPet))state.equippedPet=null;
+if(!Array.isArray(state.artifactsOwned))state.artifactsOwned=[];
+if(!Array.isArray(state.equippedArtifacts))state.equippedArtifacts=[];
+if(!Array.isArray(state.trophies))state.trophies=[];
+['bossesSinceArtifact','artifactDropBonus','dailyRewardBonus','clickBonus','autoBonus'].forEach(k=>{if(typeof state[k]!=='number')state[k]=0;});
 
 // Единая обработка оффлайн-дохода
 let offlineHandled=false;
@@ -968,7 +1252,7 @@ offlineHandled=true;
 if(!state.lastSaveTime||state.autoRate<=0)return;
 const offlineSec=Math.min(Math.max(0,(Date.now()-state.lastSaveTime)/1000),OFFLINE_CAP_SECONDS);
 if(!Number.isFinite(offlineSec)||offlineSec<10)return;
-const offlineGain=Math.floor(offlineSec*state.autoRate*(1+state.offlineRate*.1)*state.prestigeMultiplier*getPetMultiplier());
+const offlineGain=Math.floor(offlineSec*state.autoRate*(1+state.offlineRate*.1+getArtifactBonuses().offline)*state.prestigeMultiplier*getPetMultiplier());
 if(Number.isFinite(offlineGain)&&offlineGain>0){
 state.score+=offlineGain;
 setTimeout(()=>showToast('💤','Оффлайн-доход!','+'+formatNum(offlineGain)),2000);
@@ -1254,7 +1538,7 @@ const renderer=new THREE.WebGLRenderer({
  canvas, antialias:state.graphics.antialias!==false, alpha:false,
  powerPreference:'high-performance', stencil:false, depth:true
 });
-renderer.setPixelRatio(Math.min(3,(window.devicePixelRatio||1)*renderScale));
+renderer.setPixelRatio(Math.min(2,(window.devicePixelRatio||1)*renderScale));
 renderer.setSize(window.innerWidth,window.innerHeight);
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x0a0a1a);
@@ -1265,11 +1549,46 @@ const ambientLight=new THREE.AmbientLight(0x4040ff,.6);scene.add(ambientLight);
 const light1=new THREE.PointLight(0x7dd3fc,2,30);light1.position.set(4,5,5);scene.add(light1);
 const light2=new THREE.PointLight(0xf472b6,isLowPowerDevice?0:1.5,30);light2.position.set(-5,-2,4);scene.add(light2);
 const light3=new THREE.PointLight(0xfbbf24,isLowPowerDevice?0:1.2,30);light3.position.set(0,-5,3);scene.add(light3);
-const crystalMat=new THREE.MeshStandardMaterial({color:0x7dd3fc,emissive:0x1e3a8a,emissiveIntensity:.5,metalness:.65,roughness:.22,flatShading:false});
-crystalMat.userData.baseEmissiveIntensity=.5;
-const crystal=new THREE.Mesh(new THREE.IcosahedronGeometry(1.6,Math.max(0,Math.min(2,Number(state.graphics.crystalDetail??1)))),crystalMat);scene.add(crystal);
-const shellMat=new THREE.MeshBasicMaterial({color:0x7dd3fc,wireframe:true,transparent:true,opacity:.15});
-const shell=new THREE.Mesh(new THREE.IcosahedronGeometry(1.95,Math.max(0,Math.min(2,Number(state.graphics.crystalDetail??1)))),shellMat);scene.add(shell);
+// Геометрия настоящего огранённого кристалла: вытянутый шестигранный
+// силуэт с острыми вершинами и крупными плоскими гранями вместо сферы.
+function createCrystalGeometry(size=1.6,detail=1){
+ const sides=6,twist=Math.PI/6;
+ const rings=[
+  {y:-1.00,r:0.015,offset:0},
+  {y:-0.70,r:0.43,offset:0.025},
+  {y:-0.20,r:0.62,offset:0},
+  {y:0.48,r:0.49,offset:0.035},
+  {y:1.00,r:0.015,offset:0}
+ ];
+ const pts=rings.map((ring,ri)=>Array.from({length:sides},(_,i)=>{
+  const a=twist+i*Math.PI*2/sides+(ri===3?.025:0);
+  return [Math.cos(a)*ring.r*size,ring.y*size,Math.sin(a)*ring.r*size+ring.offset*size];
+ }));
+ const vertices=[];
+ const tri=(a,b,c)=>vertices.push(...a,...b,...c);
+ // Верхушка, боковые пояса и нижняя острая грань.
+ for(let i=0;i<sides;i++){
+  const n=(i+1)%sides;
+  tri(pts[0][i],pts[1][i],pts[1][n]);
+  tri(pts[0][i],pts[1][n],pts[0][n]);
+  for(let r=1;r<rings.length-2;r++){
+   const a=pts[r][i],b=pts[r+1][i],c=pts[r+1][n],d=pts[r][n];
+   if((i+r)%2){tri(a,b,d);tri(b,c,d);}else{tri(a,b,c);tri(a,c,d);}
+  }
+  tri(pts[rings.length-2][i],pts[rings.length-1][i],pts[rings.length-2][n]);
+  tri(pts[rings.length-1][i],pts[rings.length-1][n],pts[rings.length-2][n]);
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+ geo.computeVertexNormals();
+ return geo;
+}
+const crystalDetail=Math.max(0,Math.min(2,Number(state.graphics.crystalDetail??1)));
+const crystalMat=new THREE.MeshStandardMaterial({color:0x7dd3fc,emissive:0x123b68,emissiveIntensity:.42,metalness:.32,roughness:.16,flatShading:true});
+crystalMat.userData.baseEmissiveIntensity=.42;
+const crystal=new THREE.Mesh(createCrystalGeometry(1.6,crystalDetail),crystalMat);scene.add(crystal);
+const shellMat=new THREE.MeshBasicMaterial({color:0x7dd3fc,wireframe:true,transparent:true,opacity:.075});
+const shell=new THREE.Mesh(createCrystalGeometry(1.95,crystalDetail),shellMat);scene.add(shell);
 let crystalSizeMultiplier=Math.max(.6,Math.min(1.6,Number(state.graphics.crystalSize??100)/100));
 // ===== 3D-БОСС И ЕГО АТАКА =====
 const bossGroup=new THREE.Group();bossGroup.visible=false;scene.add(bossGroup);
@@ -1278,7 +1597,13 @@ const bossAccentMat=new THREE.MeshStandardMaterial({color:0xf97316,emissive:0x7c
 const bossEyeMat=new THREE.MeshBasicMaterial({color:0xffe4e6});
 const bossBeamMat=new THREE.MeshBasicMaterial({color:0xfb7185,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
 const bossBeam=new THREE.Mesh(new THREE.CylinderGeometry(.045,.13,1,8),bossBeamMat);bossBeam.visible=false;scene.add(bossBeam);
-function clearBossVisual(){while(bossGroup.children.length){const obj=bossGroup.children.pop();if(obj.geometry)obj.geometry.dispose();}}
+function clearBossVisual(){
+ while(bossGroup.children.length){
+  const obj=bossGroup.children[0];bossGroup.remove(obj);
+  if(obj.geometry)obj.geometry.dispose();
+  if(obj.material){const mats=Array.isArray(obj.material)?obj.material:[obj.material];mats.forEach(m=>{if(m!==bossCoreMat&&m!==bossAccentMat&&m!==bossEyeMat)m.dispose();});}
+ }
+}
 function makeBossVisual(level){
   clearBossVisual();
   const palette=[[0x7f1d1d,0xf97316],[0x312e81,0xa78bfa],[0x14532d,0x4ade80],[0x7f1d1d,0xef4444],[0x164e63,0x22d3ee],[0x713f12,0xfacc15],[0x581c87,0xe879f9],[0x1e293b,0x93c5fd]][(level-1)%8];
@@ -1297,6 +1622,7 @@ function makeBossVisual(level){
 function updateCrystalHealthUI(){
   const hp=Math.max(0,state.crystalHp),max=Math.max(1,state.crystalMaxHp||100),pct=hp/max*100;
   document.getElementById('crystalHpText').textContent=`${Math.ceil(hp)} / ${max}`;
+  document.getElementById('crystalHpPercent').textContent=`${Math.round(pct)}%`;
   const fill=document.getElementById('crystalHpFill'),box=document.getElementById('crystalIntegrity');fill.style.width=pct+'%';
   fill.style.background=pct<30?'linear-gradient(90deg,#ef4444,#fb7185)':pct<60?'linear-gradient(90deg,#f59e0b,#facc15)':'linear-gradient(90deg,#22c55e,#7dd3fc)';
   box.classList.toggle('damaged',pct<60);box.classList.toggle('broken',hp<=0);
@@ -1342,7 +1668,7 @@ const stars=new THREE.Points(starsGeo,starsMat);scene.add(stars);
 function applyGraphicsSettings(){
  const g=state.graphics||(state.graphics={});
  const scale=Math.min(2,Math.max(.5,Number(g.renderScale)||1));
- renderer.setPixelRatio(Math.min(3,(window.devicePixelRatio||1)*scale));
+ renderer.setPixelRatio(Math.min(2,(window.devicePixelRatio||1)*scale));
  renderer.setSize(window.innerWidth,window.innerHeight,false);
  FRAME_INTERVAL=1000/Math.max(30,Math.min(60,Number(g.fps)||30));
  particles.visible=g.particles!==false;
@@ -1404,8 +1730,8 @@ bindGraphicsRange('glowStrengthSlider','glowStrength',v=>Number(v)/100);
 document.getElementById('crystalDetailSlider').addEventListener('input',e=>{
  const d=Number(e.target.value);state.graphics.crystalDetail=d;state.graphics.quality='custom';
  const oldCrystal=crystal.geometry,oldShell=shell.geometry;
- crystal.geometry=new THREE.IcosahedronGeometry(1.6,d);
- shell.geometry=new THREE.IcosahedronGeometry(1.95,d);
+ crystal.geometry=createCrystalGeometry(1.6,d);
+ shell.geometry=createCrystalGeometry(1.95,d);
  oldCrystal.dispose();oldShell.dispose();applyGraphicsSettings();scheduleSave();
 });
 [['graphicsParticlesToggle','particles'],['graphicsStarsToggle','stars'],['graphicsGlowToggle','glow'],['graphicsAaToggle','antialias']].forEach(([id,key])=>{
@@ -1479,8 +1805,9 @@ raycaster.setFromCamera(pointer,camera);
 const hits=raycaster.intersectObjects([crystal,shell]);
 if(hits.length>0)handleClick(x,y);
 }
-canvas.addEventListener('touchstart',e=>{e.preventDefault();onPointerDown(e);},{passive:false});
-canvas.addEventListener('mousedown',onPointerDown);
+// Единый Pointer Events обработчик: touchstart + mousedown давали двойной клик на части телефонов.
+canvas.style.touchAction='none';
+canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')e.preventDefault();onPointerDown(e);},{passive:false});
 
 const el={
 score:document.getElementById('score'),
@@ -1494,7 +1821,7 @@ costCombo:document.getElementById('costCombo'),
 costOffline:document.getElementById('costOffline'),
 costBossDmg:document.getElementById('costBossDmg'),
 costGolden:document.getElementById('costGolden'),
-costEnergy:document.getElementById('costEnergy'),
+costClickBonus:document.getElementById('costClickBonus'),costAutoBonus:document.getElementById('costAutoBonus'),costArtifact:document.getElementById('costArtifact'),costVitality:document.getElementById('costVitality'),
 upgPower:document.getElementById('upgPower'),
 upgAuto:document.getElementById('upgAuto'),
 upgCrit:document.getElementById('upgCrit'),
@@ -1503,7 +1830,7 @@ upgCombo:document.getElementById('upgCombo'),
 upgOffline:document.getElementById('upgOffline'),
 upgBossDmg:document.getElementById('upgBossDmg'),
 upgGolden:document.getElementById('upgGolden'),
-upgEnergy:document.getElementById('upgEnergy'),
+upgClickBonus:document.getElementById('upgClickBonus'),upgAutoBonus:document.getElementById('upgAutoBonus'),upgArtifact:document.getElementById('upgArtifact'),upgVitality:document.getElementById('upgVitality'),
 bossProgressFill:document.getElementById('bossProgressFill'),
 bossProgressText:document.getElementById('bossProgressText'),
 };
@@ -1548,15 +1875,17 @@ if(state.bossHp<=0){
 state.bossActive=false;
 document.getElementById('bossBar').classList.remove('active');
 bossGroup.visible=false;bossBeam.visible=false;
-const reward=Math.round(state.bossMaxHp*20*state.prestigeMultiplier);
-state.score+=reward;
 state.bossesKilled++;
+processBossRewards();
+const artifactBonus=getArtifactBonuses();
+const reward=Math.round(state.bossMaxHp*20*state.prestigeMultiplier*(1+artifactBonus.bossReward));
+state.score+=reward;
 state.bossLevel++;
 state.clicksSinceBoss=0;
 playBossKillSound();
 showToast('🎉','Босс побеждён!',`+${formatNum(reward)} кристаллов`);
 vibrate([50,30,50,30,100]);
-checkAchievements(true);checkQuests();markUIDirty();scheduleSave();
+checkAchievements(true);checkQuests();renderTrophies();renderArtifacts();markUIDirty();scheduleSave();
 }
 }
 
@@ -1577,8 +1906,7 @@ elR.className='reaction-target';
 elR.textContent='⭐';
 elR.style.left=(20+Math.random()*60)+'vw';
 elR.style.top=(30+Math.random()*40)+'vh';
-elR.addEventListener('click',(e)=>{e.stopPropagation();catchReaction();});
-elR.addEventListener('touchstart',(e)=>{e.preventDefault();e.stopPropagation();catchReaction();},{passive:false});
+elR.addEventListener('pointerdown',(e)=>{e.preventDefault();e.stopPropagation();catchReaction();},{passive:false});
 document.body.appendChild(elR);
 reactionEl=elR;
 reactionTimeout=setTimeout(()=>{
@@ -1618,8 +1946,7 @@ elG.textContent='🌟';
 elG.style.background='radial-gradient(circle,rgba(255,215,0,.95),rgba(255,180,0,.4))';
 elG.style.left=(10+Math.random()*80)+'vw';
 elG.style.top=(25+Math.random()*50)+'vh';
-elG.addEventListener('click',(e)=>{e.stopPropagation();catchGolden();});
-elG.addEventListener('touchstart',(e)=>{e.preventDefault();e.stopPropagation();catchGolden();},{passive:false});
+elG.addEventListener('pointerdown',(e)=>{e.preventDefault();e.stopPropagation();catchGolden();},{passive:false});
 document.body.appendChild(elG);
 goldenEl=elG;
 goldenTimeout=setTimeout(()=>{
@@ -1687,9 +2014,36 @@ state.equippedPet=petId;const pet=PETS.find(p=>p.id===petId);
 showToast(pet.icon,'Питомец выбран',`${pet.name}: +${Math.round(pet.bonus*100)}% к доходу`);
 renderPets();markUIDirty();save();
 }
-function getPetMultiplier(){
-return 1+(PET_BONUS_BY_ID[state.equippedPet]||0);
+function getArtifactBonuses(){
+const equipped=ARTIFACTS.filter(a=>state.equippedArtifacts.includes(a.id));
+return equipped.reduce((b,a)=>({click:b.click+(a.click||0),auto:b.auto+(a.auto||0),crit:b.crit+(a.crit||0),boss:b.boss+(a.boss||0),offline:b.offline+(a.offline||0),all:b.all+(a.all||0),bossReward:b.bossReward+(a.bossReward||0)}),{click:0,auto:0,crit:0,boss:0,offline:0,all:0,bossReward:0});
 }
+function getPetMultiplier(){return 1+(PET_BONUS_BY_ID[state.equippedPet]||0);}
+let runtimeArtifactBonuses=getArtifactBonuses();
+let lastRuntimeBonusRefresh=0;
+function getIncomeMultiplier(){const a=getArtifactBonuses();return getPetMultiplier()*(1+a.all+a.click+(state.clickBonus||0)+state.trophies.length*.03);}
+function renderArtifacts(){
+const el=document.getElementById('artifactsContent');if(!el)return;
+const b=getArtifactBonuses();
+let html=`<div class="system-card"><h4>Активные реликвии · ${state.equippedArtifacts.length}/3</h4><p>Бонус к кликам +${Math.round((b.click+b.all)*100)}% · Авто +${Math.round((b.auto+b.all)*100)}% · Урон боссам +${Math.round(b.boss*100)}%</p><p>Артефакты выпадают после победы над боссами. Экипируй до трёх одновременно.</p></div><div class="artifact-grid">`;
+html+=ARTIFACTS.map(a=>{const owned=state.artifactsOwned.includes(a.id),equipped=state.equippedArtifacts.includes(a.id);return `<div class="artifact-card ${equipped?'equipped':''}"><div class="artifact-icon">${owned?a.icon:'🔒'}</div><div class="artifact-rarity">${owned?a.rarity:'Не найден'}</div><div class="artifact-name">${owned?a.name:'???'}</div><div class="artifact-desc">${owned?a.desc:'Побеждай боссов, чтобы найти этот артефакт.'}</div>${owned?`<button class="system-btn" data-artifact="${a.id}">${equipped?'Снять':'Экипировать'}</button>`:''}</div>`;}).join('');
+html+='</div>';el.innerHTML=html;
+el.querySelectorAll('[data-artifact]').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.artifact;if(state.equippedArtifacts.includes(id))state.equippedArtifacts=state.equippedArtifacts.filter(x=>x!==id);else if(state.equippedArtifacts.length<3)state.equippedArtifacts.push(id);else{showToast('🧿','Все слоты заняты','Сними один артефакт перед заменой.');return;}renderArtifacts();markUIDirty();save();}));
+}
+function renderTrophies(){
+const el=document.getElementById('trophiesContent');if(!el)return;
+el.innerHTML=`<div class="system-card"><h4>Победы над боссами: ${state.bossesKilled}</h4><p>Каждый трофей открывает постоянный бонус +3% к общему доходу.</p><p>Бонус от трофеев: +${state.trophies.length*3}%</p></div><div class="trophy-list">${BOSS_TROPHIES.map(t=>{const got=state.trophies.includes(t.id);return `<div class="trophy-card ${got?'':'locked'}"><div class="trophy-icon">${got?t.icon:'🔒'}</div><div><b>${t.name}</b><small>${t.desc} · ${t.need} побед</small></div><strong style="margin-left:auto">${got?'✓':'+'+Math.max(0,t.need-state.bossesKilled)}</strong></div>`;}).join('')}</div>`;
+}
+function processBossRewards(){
+BOSS_TROPHIES.forEach(t=>{if(state.bossesKilled>=t.need&&!state.trophies.includes(t.id)){state.trophies.push(t.id);showToast(t.icon,'Новый трофей!',t.name);}});
+state.bossesSinceArtifact=(state.bossesSinceArtifact||0)+1;
+const chance=Math.min(.85,.35+(state.artifactDropBonus||0));
+if(state.artifactsOwned.length<ARTIFACTS.length&&(Math.random()<chance||state.bossesSinceArtifact>=3)){
+const missing=ARTIFACTS.filter(a=>!state.artifactsOwned.includes(a.id));const found=missing[Math.floor(Math.random()*missing.length)];
+if(found){state.artifactsOwned.push(found.id);state.bossesSinceArtifact=0;showToast(found.icon,'Найден артефакт!',`${found.name}: ${found.desc}`);}
+}
+}
+
 function renderChests(){
 const el=document.getElementById('chestsContent');if(!el)return;
 el.innerHTML=CHESTS.map(c=>`<div class="system-card"><h4>${c.icon} ${c.name}</h4><p>Стоимость: <b>${formatNum(c.cost)} 💎</b> · Питомец выпадет гарантированно</p><div class="system-actions"><button class="system-btn" data-open-chest="${c.id}" ${state.score<c.cost?'disabled':''}>Открыть сундук</button></div></div>`).join('');
@@ -1955,7 +2309,6 @@ content.innerHTML=html;
 
 // ===== ПАСХАЛКА =====
 function onScoreTap(){
-if(state.energy>=state.energyMax)activateOverdrive();
 state.scoreTapCount++;
 clearTimeout(state.scoreTapTimer);
 state.scoreTapTimer=setTimeout(()=>{state.scoreTapCount=0;},1500);
@@ -1967,22 +2320,8 @@ playReactionSound();
 checkAchievements(true);save();
 }
 }
+// На мобильных click уже генерируется после касания; отдельный touchstart удваивал счётчик.
 document.querySelector('.score-box').addEventListener('click',onScoreTap);
-document.querySelector('.score-box').addEventListener('touchstart',(e)=>{e.stopPropagation();onScoreTap();},{passive:true});
-
-// ===== OVERDRIVE =====
-function activateOverdrive(){
-if(state.energy<state.energyMax)return;
-state.energy=0;
-state.overdriveUntil=Date.now()+OVERDRIVE_DURATION;
-
-if(audioCtx)playReactionSound();
-vibrate([80,40,80,40,120]);
-glowSprite.scale.set(10,10,1);
-
-markUIDirty();
-}
-
 
 function handleClick(screenX,screenY){
 if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
@@ -1996,23 +2335,19 @@ state.comboTimer=setTimeout(()=>{state.combo=0;updateCombo();},900);
 let gained=state.power+state.multiClick;
 let isCrit=false;
 if(state.activeEvent&&state.activeEvent.id==='crit_storm'){isCrit=true;state.totalCrits++;}
-else if(state.critChance>0&&Math.random()*100<state.critChance){isCrit=true;state.totalCrits++;}
+else if((state.critChance+getArtifactBonuses().crit)>0&&Math.random()*100<(state.critChance+getArtifactBonuses().crit)){isCrit=true;state.totalCrits++;}
 if(isCrit)gained*=5;
 if(state.activeEvent&&state.activeEvent.id==='gold_rush')gained*=3;
 if(state.activeEvent&&state.activeEvent.id==='silence')gained*=2;
-if(state.overdriveUntil&&Date.now()<state.overdriveUntil)gained*=3;
-gained*=getPetMultiplier();
+gained*=getIncomeMultiplier();
 if(state.activeEvent&&state.activeEvent.id==='pet_frenzy')gained*=2;
 const comboMult=1+state.combo*0.1*(1+state.comboBonus*0.5);
 gained=Math.round(gained*comboMult*state.prestigeMultiplier);
 state.score+=gained;state.totalClicks++;
 state.clicksSinceBoss++;
-const energyGain=2+state.energyGainBonus;
-state.energy=Math.min(state.energyMax,state.energy+energyGain);
-if(state.energy>=state.energyMax)activateOverdrive();
 if(!state.bossActive&&state.clicksSinceBoss>=BOSS_CLICKS_TRIGGER)startBoss();
 if(state.bossActive){
-let bossDmg=gained*(1+state.bossDamageBonus);
+let bossDmg=gained*(1+state.bossDamageBonus+getArtifactBonuses().boss);
 if(state.bossHp<=state.bossMaxHp*.5)bossDmg=Math.round(bossDmg*.5);
 damageBoss(bossDmg);
 }
@@ -2063,7 +2398,7 @@ el.costCombo.textContent=formatNum(applyDiscount(state.costCombo));
 el.costOffline.textContent=formatNum(applyDiscount(state.costOffline));
 el.costBossDmg.textContent=formatNum(applyDiscount(state.costBossDmg));
 el.costGolden.textContent=formatNum(applyDiscount(state.costGolden));
-el.costEnergy.textContent=formatNum(applyDiscount(state.costEnergy));
+el.costClickBonus.textContent=formatNum(applyDiscount(state.costClickBonus));el.costAutoBonus.textContent=formatNum(applyDiscount(state.costAutoBonus));el.costArtifact.textContent=formatNum(applyDiscount(state.costArtifact));el.costVitality.textContent=formatNum(applyDiscount(state.costVitality));
 el.upgPower.disabled=state.score<applyDiscount(state.costPower);
 el.upgAuto.disabled=state.score<applyDiscount(state.costAuto);
 el.upgCrit.disabled=state.score<applyDiscount(state.costCrit)||state.critChance>=50;
@@ -2072,7 +2407,7 @@ el.upgCombo.disabled=state.score<applyDiscount(state.costCombo);
 el.upgOffline.disabled=state.score<applyDiscount(state.costOffline);
 el.upgBossDmg.disabled=state.score<applyDiscount(state.costBossDmg);
 el.upgGolden.disabled=state.score<applyDiscount(state.costGolden)||state.goldenBonus>=5;
-el.upgEnergy.disabled=state.score<applyDiscount(state.costEnergy)||state.energyGainBonus>=5;
+el.upgClickBonus.disabled=state.score<applyDiscount(state.costClickBonus);el.upgAutoBonus.disabled=state.score<applyDiscount(state.costAutoBonus);el.upgArtifact.disabled=state.score<applyDiscount(state.costArtifact)||(state.artifactDropBonus||0)>=.5;el.upgVitality.disabled=state.score<applyDiscount(state.costVitality)||state.crystalMaxHp>=500;
 if(state.meditation)el.hint.textContent='🧘 Дыши глубоко...';
 else el.hint.textContent=state.combo>0?`Комбо x${getComboMult().toFixed(2)}!`:'Тапай по кристаллу 👆';
 
@@ -2099,13 +2434,14 @@ btn.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(
 }
 }
 function buy(type){
-const costs={power:'costPower',auto:'costAuto',crit:'costCrit',multi:'costMulti',combo:'costCombo',offline:'costOffline',bossDmg:'costBossDmg',golden:'costGolden',energy:'costEnergy'};
+const costs={power:'costPower',auto:'costAuto',crit:'costCrit',multi:'costMulti',combo:'costCombo',offline:'costOffline',bossDmg:'costBossDmg',golden:'costGolden',clickBonus:'costClickBonus',autoBonus:'costAutoBonus',artifact:'costArtifact',vitality:'costVitality'};
 const ck=costs[type];
 const realCost=applyDiscount(state[ck]);
 if(state.score<realCost)return;
 if(type==='crit'&&state.critChance>=50)return;
 if(type==='golden'&&state.goldenBonus>=5)return;
-if(type==='energy'&&state.energyGainBonus>=5)return;
+if(type==='artifact'&&(state.artifactDropBonus||0)>=.5)return;
+if(type==='vitality'&&state.crystalMaxHp>=500)return;
 state.score-=realCost;state.totalUpgrades++;
 if(type==='power'){state.power+=1;state.costPower=Math.floor(state.costPower*1.6);}
 if(type==='auto'){state.autoRate+=1;state.costAuto=Math.floor(state.costAuto*1.8);}
@@ -2115,7 +2451,10 @@ if(type==='combo'){state.comboBonus+=1;state.costCombo=Math.floor(state.costComb
 if(type==='offline'){state.offlineRate+=1;state.costOffline=Math.floor(state.costOffline*2);}
 if(type==='bossDmg'){state.bossDamageBonus+=.1;state.costBossDmg=Math.floor(state.costBossDmg*1.8);}
 if(type==='golden'){state.goldenBonus+=.1;state.costGolden=Math.floor(state.costGolden*1.9);}
-if(type==='energy'){state.energyGainBonus+=1;state.costEnergy=Math.floor(state.costEnergy*1.7);}
+if(type==='clickBonus'){state.clickBonus=(state.clickBonus||0)+.1;state.costClickBonus=Math.floor(state.costClickBonus*1.85);}
+if(type==='autoBonus'){state.autoBonus=(state.autoBonus||0)+.1;state.costAutoBonus=Math.floor(state.costAutoBonus*1.9);}
+if(type==='artifact'){state.artifactDropBonus=(state.artifactDropBonus||0)+.05;state.costArtifact=Math.floor(state.costArtifact*2);}
+if(type==='vitality'){state.crystalMaxHp=Math.min(500,state.crystalMaxHp+25);state.crystalHp=Math.min(state.crystalMaxHp,state.crystalHp+25);state.costVitality=Math.floor(state.costVitality*1.8);updateCrystalHealthUI();}
 markUIDirty();updateUI();
 playUpgradeSound(type);
 if(!state.meditation)vibrate([15,10,25]);
@@ -2132,7 +2471,7 @@ el.upgCombo.addEventListener('click',()=>buy('combo'));
 el.upgOffline.addEventListener('click',()=>buy('offline'));
 el.upgBossDmg.addEventListener('click',()=>buy('bossDmg'));
 el.upgGolden.addEventListener('click',()=>buy('golden'));
-el.upgEnergy.addEventListener('click',()=>buy('energy'));
+el.upgClickBonus.addEventListener('click',()=>buy('clickBonus'));el.upgAutoBonus.addEventListener('click',()=>buy('autoBonus'));el.upgArtifact.addEventListener('click',()=>buy('artifact'));el.upgVitality.addEventListener('click',()=>buy('vitality'));
 
 // ===== МЕДИТАЦИЯ =====
 let meditationTimeout=null;
@@ -2283,16 +2622,16 @@ const content=document.getElementById('dailyContent');
 const today=new Date().toDateString();
 const canClaim=state.lastDailyDate!==today;
 let html='<div class="daily-card">';
-html+=`<h4>🔥 Стрик: ${state.dailyStreak} / 365</h4>`;
+html+=`<h4>🔥 Стрик: ${state.dailyStreak} / 365</h4><p style="font-size:12px;color:var(--text-dim);margin:4px 0 8px">Награды растут каждый день. За 7, 14, 30, 60, 100, 180 и 365-й день — увеличенный бонус.</p>`;
 html+='<div class="daily-year">';
 const start=Math.max(0,state.dailyStreak-5);
 const end=Math.min(365,start+30);
 for(let i=start;i<end;i++){
 const cls=i<state.dailyStreak?'claimed':(i===state.dailyStreak&&canClaim?'active':'');
-html+=`<div class="daily-day ${cls}"><div class="num">${i+1}</div><div class="val">${formatNum(DAILY_REWARDS[i])}</div></div>`;
+html+=`<div class="daily-day ${cls}"><div class="num">${i+1}</div><div class="val">${formatNum(getDailyReward(i))}</div></div>`;
 }
 html+='</div>';
-if(canClaim)html+='<button class="daily-btn" id="claimDailyBtn">Забрать награду</button>';
+if(canClaim)html+=`<p style="font-size:13px;margin:6px 0 12px">Сегодня: <b style="color:var(--gold)">${formatNum(Math.round(getDailyReward(Math.min(state.dailyStreak,364))*state.prestigeMultiplier*(1+(state.dailyRewardBonus||0))))} 💎</b></p><button class="daily-btn" id="claimDailyBtn">Забрать награду</button>`;
 else html+='<p style="opacity:.7;font-size:14px">✅ Получено. Возвращайся завтра!</p>';
 html+='</div>';
 content.innerHTML=html;
@@ -2305,9 +2644,10 @@ const yest=new Date(Date.now()-86400000).toDateString();
 if(state.lastDailyDate===yest)state.dailyStreak=Math.min(state.dailyStreak+1,365);
 else state.dailyStreak=1;
 state.lastDailyDate=today;
-const reward=DAILY_REWARDS[Math.min(state.dailyStreak-1,364)];
-state.score+=reward*state.prestigeMultiplier;
-showToast('🎁',`+${formatNum(reward*state.prestigeMultiplier)}!`,`День ${state.dailyStreak}/365`);
+const reward=getDailyReward(Math.min(state.dailyStreak-1,364));
+const finalReward=Math.round(reward*state.prestigeMultiplier*(1+(state.dailyRewardBonus||0)));
+state.score+=finalReward;
+showToast('🎁',`+${formatNum(finalReward)}!`,`День ${state.dailyStreak}/365`);
 if(audioCtx){playIosSound();playMenuClick();}
 checkAchievements(true);markUIDirty();updateUI();updateBadges();save();
 renderDaily();
@@ -2453,10 +2793,9 @@ state.score=0;state.power=1;state.autoRate=0;state.critChance=0;
 state.multiClick=0;state.comboBonus=0;state.offlineRate=0;
 state.costPower=10;state.costAuto=50;state.costCrit=100;
 state.costMulti=200;state.costCombo=500;state.costOffline=300;
-state.costBossDmg=1000;state.costGolden=800;state.costEnergy=600;
-state.bossDamageBonus=0;state.goldenBonus=0;state.energyGainBonus=0;
+state.costBossDmg=1000;state.costGolden=800;
+state.bossDamageBonus=0;state.goldenBonus=0;
 state.bossActive=false;state.bossHp=0;state.clicksSinceBoss=0;state.bossLevel=1;
-state.energy=0;
 document.getElementById('bossBar').classList.remove('active');
 // Применяем купленные бонусы магазина престижа заново
 state.prestigeShopOwned.forEach(applyPrestigeBonus);
@@ -2622,12 +2961,15 @@ let rafId=null,lastFrame=0,lastQuestCheck=0,lastMiniCheck=0,lastIncomeSnapshot=0
 let FRAME_INTERVAL=1000/(Number(state.graphics.fps)||30);
 const UI_REFRESH_INTERVAL=100;
 let lastUIRefresh=0;
+let lastSpawnCheck=0;
 function loop(ts){
 rafId=requestAnimationFrame(loop);
 if(ts-lastFrame<FRAME_INTERVAL-1)return;
 const dt=Math.min((ts-lastFrame)/1000,.1)||.016;
 lastFrame=ts;
 const frameScale=dt*60;
+const now=Date.now();
+if(now-lastRuntimeBonusRefresh>=1000){runtimeArtifactBonuses=getArtifactBonuses();lastRuntimeBonusRefresh=now;}
 updateDayNight(dt);
 const speedMul=state.meditation?.3:1;
 
@@ -2638,7 +2980,7 @@ if(state.bossActive){
   bossGroup.position.x=(mobileBossLayout?0:2.65)+Math.sin(ts*.0009)*.12;
   bossGroup.position.z=mobileBossLayout?.45:-.15;
   bossGroup.scale.setScalar((mobileBossLayout?.72:1)*Math.min(1.25,1+state.bossLevel*.018));
-  if(Date.now()>=nextBossAttackAt){
+  if(now>=nextBossAttackAt){
     const attackDamage=Math.max(4,Math.round((5+state.bossLevel*1.7)*(1+state.bossLevel*.035)));
     damageCrystal(attackDamage);nextBossAttackAt=Date.now()+Math.max(2300,5200-state.bossLevel*90);
     const start=bossGroup.position.clone(),end=new THREE.Vector3(0,0,0),mid=start.clone().add(end).multiplyScalar(.5);
@@ -2675,9 +3017,10 @@ const b=burstPool[i];
 if(!b.active)continue;
 const arr=b.mesh.geometry.attributes.position.array;
 const vel=b.vel;
+b.damping=Math.pow(.96,frameScale);
 for(let j=0;j<vel.length;j++){
 arr[j*3]+=vel[j][0]*frameScale;arr[j*3+1]+=vel[j][1]*frameScale;arr[j*3+2]+=vel[j][2]*frameScale;
-const damping=Math.pow(.96,frameScale);vel[j][0]*=damping;vel[j][1]*=damping;vel[j][2]*=damping;
+vel[j][0]*=b.damping;vel[j][1]*=b.damping;vel[j][2]*=b.damping;
 }
 b.mesh.geometry.attributes.position.needsUpdate=true;
 b.life-=.03*frameScale;
@@ -2691,7 +3034,7 @@ b.mesh.geometry.attributes.position.needsUpdate=true;
 }
 // Авто-доход
 if(state.autoRate>0){
-let autoMult=getPetMultiplier();
+let autoMult=getPetMultiplier()*(1+runtimeArtifactBonuses.auto+runtimeArtifactBonuses.all+(state.autoBonus||0)+state.trophies.length*.03);
 if(state.activeEvent&&state.activeEvent.id==='auto_surge')autoMult*=4;
 if(state.activeEvent&&state.activeEvent.id==='gold_rush')autoMult*=3;
 if(state.activeEvent&&state.activeEvent.id==='silence')autoMult*=2;
@@ -2700,17 +3043,17 @@ const gain=state.autoRate*dt*state.prestigeMultiplier*autoMult;
 state.score+=gain;
 }
 // Периодические проверки
-const now=Date.now();
 if(now-lastQuestCheck>QUEST_CHECK_INTERVAL){lastQuestCheck=now;generateQuests();checkQuests();checkMiniQuests();}
 if(now-lastMiniCheck>30000){lastMiniCheck=now;generateMiniQuests();checkMiniQuests();}
-// Попытки спавна событий
-trySpawnGolden();
-trySpawnReaction();
-trySpawnEvent();
+// Проверяем случайные появления по таймеру, а не на каждом кадре.
+if(now-lastSpawnCheck>=250){
+ lastSpawnCheck=now;
+ trySpawnGolden();trySpawnReaction();trySpawnEvent();
+}
 // История дохода
 if(now-lastIncomeSnapshot>300000){lastIncomeSnapshot=now;updateIncomeHistory();}
 // Не обновляем DOM каждый кадр: достаточно 10 обновлений в секунду.
-if(state.autoRate>0||state.overdriveUntil>0)markUIDirty();
+if(state.autoRate>0)markUIDirty();
 if(now-lastUIRefresh>=UI_REFRESH_INTERVAL){
 lastUIRefresh=now;
 updateUI();
@@ -2733,7 +3076,7 @@ else{
 const elapsed=(Date.now()-state.lastSaveTime)/1000;
 if(state.autoRate>0&&elapsed>5){
 const offlineSec=Math.min(elapsed,OFFLINE_CAP_SECONDS);
-const gain=Math.floor(offlineSec*state.autoRate*(1+state.offlineRate*.1)*state.prestigeMultiplier*getPetMultiplier());
+const gain=Math.floor(offlineSec*state.autoRate*(1+state.offlineRate*.1+getArtifactBonuses().offline)*state.prestigeMultiplier*getPetMultiplier());
 if(gain>0){state.score+=gain;showToast('💤','Пока тебя не было','+'+formatNum(gain));}
 }
 state.lastSaveTime=Date.now();
@@ -2756,7 +3099,7 @@ const upgradesGrid=document.querySelector('.upgrades');
 moreUpgradesBtn.addEventListener('click',()=>{
   const expanded=upgradesGrid.classList.toggle('show-all');
   moreUpgradesBtn.setAttribute('aria-expanded',String(expanded));
-  moreUpgradesBtn.firstChild.textContent=expanded?'Скрыть дополнительные улучшения ':'Дополнительные улучшения ';
+  moreUpgradesBtn.firstChild.textContent=expanded?'Скрыть улучшения ':'Показать все улучшения ';
   document.getElementById('moreUpgradesArrow').textContent=expanded?'⌃':'⌄';
   playMenuClick();
 });
@@ -2783,6 +3126,8 @@ if(id==='miniQuestsPanel')renderMiniQuests();
 if(id==='talentsPanel')renderTalents();
 if(id==='chestsPanel')renderChests();
 if(id==='petsPanel')renderPets();
+if(id==='artifactsPanel')renderArtifacts();
+if(id==='trophiesPanel')renderTrophies();
 if(id==='notificationsPanel')renderNotifications();
 }
 function closePanels(){
