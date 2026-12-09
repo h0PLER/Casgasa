@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>💎 3D Кликер — 2.0.0</title>
+<title>💎 3D Кликер — 2.5.0</title>
 <style>
 :root{
 --bg-deep:#0a0a1a;--bg-mid:#12122a;
@@ -28,9 +28,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Ro
 .combo.active{opacity:1;transform:scale(1)}
 .bottom{display:flex;flex-direction:column;gap:10px;align-items:center;padding-bottom:4px}
 .hint{font-size:12px;font-weight:500;color:var(--text-dim);text-align:center;min-height:16px;letter-spacing:.3px}
-.boss-progress{width:100%;max-width:300px;height:18px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);border-radius:9px;overflow:hidden;position:relative;margin-bottom:2px}
-.boss-progress-fill{height:100%;background:linear-gradient(90deg,#ef4444,#f97316);border-radius:9px;transition:width .3s;box-shadow:0 0 12px rgba(239,68,68,.4)}
-.boss-progress-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+
 .upgrades{display:flex;gap:6px;width:100%;max-width:440px;pointer-events:auto;flex-wrap:wrap;justify-content:center}
 .upg-btn{flex:1 1 28%;background:var(--glass);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid var(--glass-border);border-radius:var(--radius-sm);padding:9px 4px;color:var(--text);font-size:10px;font-weight:600;cursor:pointer;transition:transform .12s cubic-bezier(.34,1.56,.64,1),background .2s;text-align:center;min-width:92px;box-shadow:0 4px 16px rgba(0,0,0,.25),inset 0 1px 0 var(--glass-highlight);line-height:1.3;position:relative;overflow:hidden}
 .upg-btn:active{transform:scale(.94);background:rgba(255,255,255,.15)}
@@ -773,6 +771,229 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
  .crystal-integrity-bg{height:4px!important}
 }
 
+
+
+/* ===== INTERFACE REDESIGN 2.2.0 ===== */
+:root{
+ --ui-line:rgba(151,213,255,.24);
+ --ui-glass:rgba(12,28,49,.68);
+ --ui-cyan:#70e8ff;
+ --ui-muted:#a9bfdc;
+}
+html,body{background-color:#07111f}
+body{
+ background:
+  radial-gradient(ellipse at 50% 24%,rgba(28,111,164,.18),transparent 43%),
+  radial-gradient(ellipse at 12% 8%,rgba(83,76,174,.13),transparent 34%),
+  linear-gradient(180deg,#091629 0%,#07111f 58%,#081321 100%) !important;
+}
+/* The bottom edge used to be darkened by layered overlays and the heavy HUD card. */
+.meditation-overlay{background:transparent!important;opacity:0!important}
+.bottom{
+ width:min(100%,590px);gap:8px;padding:11px 12px 10px;
+ border:1px solid rgba(135,207,255,.22);border-radius:23px;
+ background:rgba(9,24,43,.42)!important;
+ -webkit-backdrop-filter:blur(13px) saturate(1.18);
+ backdrop-filter:blur(13px) saturate(1.18);
+ box-shadow:0 8px 26px rgba(0,0,0,.16),inset 0 1px 0 rgba(220,245,255,.09)!important;
+}
+.bottom::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,rgba(95,220,255,.045),transparent 42%,rgba(140,126,255,.035));}
+.bottom{position:relative}
+.crystal-integrity{
+ background:linear-gradient(110deg,rgba(11,37,57,.78),rgba(12,29,49,.66))!important;
+ border:1px solid rgba(102,220,255,.28)!important;border-radius:15px!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 4px 14px rgba(0,0,0,.12)!important;
+}
+.boss-progress{background:rgba(4,13,26,.55)!important;border-color:rgba(170,205,240,.2)!important}
+.hint{color:#c3d9f3!important;text-shadow:0 1px 5px rgba(0,0,0,.7)!important}
+.game-version{color:rgba(192,219,245,.7)!important}
+.upgrades::before{color:#a8c9e8!important;letter-spacing:1.6px!important}
+.upg-btn{
+ min-height:47px!important;padding:7px 4px!important;border-radius:13px!important;
+ background:linear-gradient(145deg,rgba(22,51,78,.82),rgba(11,28,49,.78))!important;
+ border:1px solid rgba(135,205,255,.24)!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.08)!important;
+ color:#effaff!important;
+}
+.upg-btn:disabled{opacity:.48!important}
+.upg-btn .cost{color:#ffe19b!important}
+.more-upgrades-btn{
+ border:1px solid rgba(115,218,255,.28)!important;
+ background:rgba(35,91,125,.22)!important;border-radius:11px!important;
+ color:#dff9ff!important;letter-spacing:.3px;
+}
+.score-box{
+ background:linear-gradient(145deg,rgba(15,39,66,.78),rgba(8,23,42,.72))!important;
+ border:1px solid rgba(117,220,255,.32)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+.burger-btn{
+ background:rgba(12,31,53,.78)!important;border:1px solid rgba(142,207,255,.28)!important;
+ box-shadow:0 7px 20px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+.menu{
+ background:rgba(8,22,40,.96)!important;border:1px solid rgba(132,201,255,.24)!important;
+ box-shadow:0 18px 48px rgba(0,0,0,.32)!important;
+}
+.menu-item{border:1px solid transparent}
+.menu-item:active{background:rgba(94,210,255,.13)!important;border-color:rgba(94,210,255,.15)}
+.panel{
+ background:linear-gradient(155deg,rgba(12,29,51,.985),rgba(7,17,32,.99))!important;
+ border:1px solid rgba(136,205,255,.22)!important;
+ box-shadow:0 -10px 36px rgba(0,0,0,.24)!important;
+}
+.panel h3{color:#f1f8ff!important}
+.setting-group{background:rgba(110,171,220,.055)!important;border-color:rgba(142,199,244,.14)!important}
+.toggle-row,.stat-row,.system-card,.notification-entry,.quest-card,.mini-quest,.artifact-card,.trophy-card,.skin-card,.bg-card,.collection-card{
+ border-color:rgba(144,200,245,.17)!important;
+}
+.toast{box-shadow:0 9px 28px rgba(0,0,0,.24)!important}
+/* No black vignette at the bottom, including short mobile screens. */
+.ui{background:transparent!important}
+@media(max-width:800px),(pointer:coarse){
+ .ui{padding-left:9px!important;padding-right:9px!important;padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
+ .bottom{max-height:min(39dvh,330px)!important;padding:7px 8px max(7px,env(safe-area-inset-bottom))!important;gap:5px!important;border-radius:18px!important}
+ .upg-btn{min-height:38px!important;border-radius:10px!important}
+ .crystal-integrity{padding:6px 9px!important}
+}
+@media(max-height:650px) and (max-width:800px){
+ .bottom{max-height:34dvh!important;background:rgba(9,24,43,.32)!important}
+ .upg-btn{min-height:32px!important}
+}
+
+
+/* ===== HUD 2.3: новая компоновка, чёткие поверхности без тяжёлого blur ===== */
+:root{
+ --bg-deep:#070b16;--bg-mid:#101a2d;--glass:rgba(9,17,32,.88);
+ --glass-border:rgba(137,184,218,.22);--glass-highlight:rgba(255,255,255,.08);
+ --accent:#62e6ff;--accent-glow:rgba(98,230,255,.28);--gold:#ffd166;
+ --text:#f4f8ff;--text-dim:rgba(222,235,250,.66);
+ --radius-lg:20px;--radius-md:15px;--radius-sm:12px;
+}
+body{background-color:#070b16}
+.ui{padding:var(--safe-top) clamp(10px,2.4vw,28px) var(--safe-bottom);gap:10px}
+.top{align-items:flex-start;padding:0;gap:8px}
+.score-box{
+ min-width:0;width:min(330px,calc(100vw - 76px));padding:13px 18px 12px;
+ text-align:left;border-radius:18px;background:linear-gradient(115deg,rgba(8,19,36,.94),rgba(12,35,54,.88));
+ border:1px solid rgba(98,230,255,.3);box-shadow:0 10px 28px rgba(0,0,0,.24);
+ backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+.score-label{font-size:10px;letter-spacing:2px;color:#91a9c1;margin-bottom:4px}
+.score-value{font-size:clamp(30px,5vw,42px);line-height:1;font-weight:850;color:#8cecff;text-shadow:0 0 16px rgba(98,230,255,.2)}
+.score-main-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.combo{height:auto;min-height:20px;font-size:13px}
+.bottom{width:min(720px,100%);align-self:center;gap:8px;padding:10px 12px 12px;
+ background:linear-gradient(160deg,rgba(7,15,28,.94),rgba(12,25,43,.94));
+ border:1px solid rgba(137,184,218,.24);border-radius:20px;
+ box-shadow:0 12px 32px rgba(0,0,0,.26);backdrop-filter:none;-webkit-backdrop-filter:none}
+.crystal-integrity{width:100%;max-width:620px}
+.hint{font-size:11px;color:#b9ccdf;min-height:14px}
+.game-version{position:absolute;top:calc(var(--safe-top) + 8px);right:72px;font-size:9px;letter-spacing:1.2px;color:#a6bdd2}
+.upgrades{max-width:680px;gap:7px}
+.upg-btn{
+ min-width:0;flex:1 1 calc(25% - 7px);padding:10px 6px 9px;border-radius:12px;
+ background:linear-gradient(155deg,rgba(24,43,65,.98),rgba(10,22,38,.98));
+ border:1px solid rgba(130,183,220,.2);box-shadow:0 4px 10px rgba(0,0,0,.16);
+ backdrop-filter:none;-webkit-backdrop-filter:none;transition:transform .12s,background .12s,border-color .12s;
+ font-size:11px;line-height:1.2
+}
+.upg-btn:active{transform:translateY(1px) scale(.98);background:rgba(39,77,102,.98)}
+.upg-btn:disabled{opacity:.42}
+.upg-btn .cost{font-size:10px;color:#ffd166;margin-top:5px}
+.more-upgrades-btn{border-radius:10px;background:rgba(98,230,255,.1);border:1px solid rgba(98,230,255,.22);color:#bcefff}
+.burger-btn{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(9,18,32,.94);border-color:rgba(137,184,218,.25);box-shadow:0 6px 18px rgba(0,0,0,.24)}
+.menu{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,16,30,.98)}
+.panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(8,16,30,.985)}
+.toast{backdrop-filter:none;-webkit-backdrop-filter:none}
+.keyboard-help{
+ position:fixed;left:50%;bottom:calc(var(--safe-bottom) + 4px);transform:translate(-50%,110%);
+ z-index:5;padding:7px 12px;border-radius:10px;background:rgba(7,16,29,.9);
+ border:1px solid rgba(98,230,255,.2);color:#d7e8f7;font-size:10px;white-space:nowrap;
+ opacity:0;pointer-events:none;transition:opacity .2s,transform .2s
+}
+@media (hover:hover) and (pointer:fine){
+ .keyboard-help{opacity:.9;transform:translate(-50%,0)}
+ .upg-btn:hover:not(:disabled){border-color:rgba(98,230,255,.55);background:rgba(25,57,79,.98)}
+}
+.keyboard-help kbd{font:700 10px ui-monospace,monospace;padding:2px 5px;margin:0 2px;border-radius:4px;background:#1a3047;border:1px solid #45617a;color:#a9edff}
+@media(max-width:600px){
+ .ui{padding:var(--safe-top) 9px var(--safe-bottom)}
+ .score-box{width:calc(100vw - 78px);padding:10px 14px}
+ .score-value{font-size:31px}
+ .bottom{padding:8px 8px 9px;gap:7px;border-radius:16px}
+ .upgrades{gap:5px}
+ .upg-btn{flex:1 1 calc(25% - 5px);padding:8px 3px;min-height:46px;font-size:9px}
+ .upg-btn .cost{font-size:9px;margin-top:3px}
+ .game-version{top:calc(var(--safe-top) + 10px);right:65px;font-size:8px}
+ .keyboard-help{display:none}
+}
+@media(max-height:650px){
+ .bottom{gap:5px;padding:6px 8px}
+ .upg-btn{padding:6px 3px;min-height:40px}
+ .crystal-integrity{padding:7px 10px}
+ .hint{display:none}
+}
+
+
+/* ===== NEON ARCADE 2.4 — full interface skin ===== */
+:root{--bg-deep:#090512;--bg-mid:#160b27;--glass:rgba(22,10,39,.88);--glass-border:rgba(226,112,255,.28);--glass-highlight:rgba(255,255,255,.1);--accent:#f0a7ff;--accent-glow:rgba(225,91,255,.42);--gold:#ffd36e;--text:#fff4ff;--text-dim:rgba(239,211,255,.68);--radius-lg:20px;--radius-md:16px;--radius-sm:12px}
+body{background:radial-gradient(ellipse at 50% 0%,#32104c 0%,#10091d 52%,#070510 100%);color:#fff4ff}
+.score-box{background:linear-gradient(135deg,rgba(42,15,62,.94),rgba(17,10,34,.94));border:1px solid rgba(232,121,255,.48);box-shadow:0 0 24px rgba(190,57,255,.15),inset 0 1px 0 rgba(255,255,255,.13)}
+.score-value{color:#ffb4fa;text-shadow:0 0 18px rgba(244,111,255,.48)}.score-label{color:#d8b8ea}.combo{color:#ffe28a;text-shadow:0 0 14px rgba(255,185,87,.48)}
+.bottom{background:linear-gradient(145deg,rgba(22,9,38,.96),rgba(12,8,25,.96));border:1px solid rgba(222,108,255,.3);box-shadow:0 0 28px rgba(162,43,222,.14),0 12px 30px rgba(0,0,0,.3)}
+.upg-btn{background:linear-gradient(150deg,rgba(54,22,77,.98),rgba(23,12,43,.98));border:1px solid rgba(215,105,255,.27);box-shadow:0 4px 14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);color:#fff2ff}
+.upg-btn:active{background:linear-gradient(150deg,rgba(93,34,120,.98),rgba(38,15,62,.98))}.upg-btn .cost{color:#ffe18a}.upg-btn .upg-bonus{color:#ffadf4}
+.more-upgrades-btn{background:rgba(214,82,255,.14);border-color:rgba(229,115,255,.38);color:#ffd4ff}
+.burger-btn{background:linear-gradient(145deg,rgba(54,19,77,.96),rgba(20,10,36,.96));border-color:rgba(232,122,255,.38);color:#ffe6ff;box-shadow:0 0 18px rgba(195,68,255,.16)}
+.menu{background:rgba(17,8,30,.985);border-color:rgba(226,112,255,.34);box-shadow:0 18px 55px rgba(0,0,0,.62),0 0 25px rgba(188,63,255,.12)}
+.menu-item{color:#fff0ff}.menu-item:active{background:rgba(218,105,255,.16)}
+.panel{background:linear-gradient(160deg,rgba(24,10,41,.99),rgba(10,7,23,.99));border-top:1px solid rgba(226,112,255,.35)}
+.panel h3{color:#ffe5ff}.close-btn{background:rgba(212,91,255,.12);border-color:rgba(226,112,255,.3)}
+.toggle-row,.preset-btn,.ach-card{background:rgba(58,24,79,.44);border-color:rgba(218,117,255,.2)}
+.preset-btn.active{background:rgba(216,85,255,.2);border-color:#e879ff;box-shadow:0 0 18px rgba(220,88,255,.2)}
+.toggle.on{background:#d85cff;border-color:#e879ff}
+input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-slider-thumb{background:#f08aff;box-shadow:0 0 12px rgba(229,93,255,.6)}
+.hint{color:#d7b6e9}.game-version{color:#e8b6ff}
+.keyboard-help{background:rgba(17,7,31,.94);border-color:rgba(228,117,255,.32);color:#f5dcff}.keyboard-help kbd{background:#3a1951;border-color:#8543a0;color:#ffd2ff}
+@media (hover:hover) and (pointer:fine){.upg-btn:hover:not(:disabled){border-color:rgba(246,139,255,.75);background:rgba(75,26,100,.98)}}
+.devlog-panel{padding-top:18px}
+.devlog-intro{padding:16px 17px;margin:-2px 0 16px;border:1px solid rgba(229,119,255,.28);border-radius:16px;background:radial-gradient(circle at 90% 10%,rgba(226,87,255,.2),transparent 42%),linear-gradient(135deg,rgba(62,23,82,.72),rgba(24,12,42,.86))}
+.devlog-kicker{font-size:9px;letter-spacing:2px;font-weight:900;color:#f0a1ff;margin-bottom:7px}
+.devlog-headline{font-size:21px;font-weight:850;letter-spacing:-.4px;color:#fff0ff}
+.devlog-intro p{font-size:12px;line-height:1.5;color:#d9bce9;margin-top:6px}
+.devlog-timeline{position:relative;display:grid;gap:11px;padding-left:17px}
+.devlog-timeline:before{content:"";position:absolute;left:4px;top:7px;bottom:8px;width:2px;background:linear-gradient(#f06aff,#8a42cf,rgba(138,66,207,.08))}
+.devlog-entry{position:relative;padding:13px 14px 12px;border:1px solid rgba(220,126,255,.2);border-radius:14px;background:linear-gradient(140deg,rgba(50,22,69,.68),rgba(18,10,32,.78))}
+.devlog-entry:before{content:"";position:absolute;left:-18px;top:18px;width:9px;height:9px;border-radius:50%;background:#f18aff;box-shadow:0 0 12px rgba(239,119,255,.8)}
+.devlog-date{font-size:9px;letter-spacing:1.3px;font-weight:900;color:#ed9aff;margin-bottom:5px}
+.devlog-entry h4{font-size:14px;color:#fff0ff;margin-bottom:7px}
+.devlog-entry ul{padding-left:17px;display:grid;gap:5px}.devlog-entry li{font-size:11px;line-height:1.45;color:#e3ccef}
+.devlog-current{border-color:rgba(255,134,242,.5);background:linear-gradient(140deg,rgba(91,28,102,.6),rgba(28,11,43,.86))}
+.devlog-current:before{background:#ffe08c;box-shadow:0 0 14px rgba(255,224,140,.9)}
+.devlog-foot{font-size:10px;line-height:1.5;color:#bfa5d1;margin:13px 2px 4px}
+
+
+/* ===== 2.5.0: все модули скрыты до нажатия на заметную кнопку ===== */
+.upgrades:not(.show-all) .upg-btn{display:none!important}
+.upgrades.show-all .upg-btn{display:flex!important;flex-direction:column;align-items:center;justify-content:center}
+.upgrades.show-all{max-height:min(30dvh,300px)!important;overflow-y:auto!important;overscroll-behavior:contain;padding:6px!important;scrollbar-width:thin}
+.more-upgrades-btn{
+ width:min(100%,560px)!important;min-height:56px!important;padding:12px 18px!important;
+ margin:7px auto 2px!important;border:2px solid rgba(232,121,249,.72)!important;
+ border-radius:16px!important;background:linear-gradient(135deg,rgba(126,34,206,.48),rgba(219,39,119,.32))!important;
+ color:#fff!important;font-size:14px!important;font-weight:900!important;letter-spacing:.8px!important;
+ text-shadow:0 0 12px rgba(232,121,249,.65);
+ box-shadow:0 0 20px rgba(192,38,211,.3),inset 0 1px 0 rgba(255,255,255,.2)!important;
+}
+.more-upgrades-btn span{font-size:23px!important;line-height:1!important}
+.more-upgrades-btn:focus-visible{outline:3px solid #f0abfc;outline-offset:3px}
+@media(max-width:800px),(pointer:coarse){
+ .upgrades.show-all{max-height:min(27dvh,240px)!important;gap:6px!important;padding:5px!important}
+ .more-upgrades-btn{min-height:52px!important;font-size:13px!important;padding:11px 14px!important}
+ .more-upgrades-btn span{font-size:22px!important}
+}
+
 </style>
 </head>
 <body>
@@ -804,6 +1025,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 <button class="menu-item" data-panel="statsPanel"><span class="mi-icon">📊</span>Статистика</button>
 <button class="menu-item" data-panel="exportPanel"><span class="mi-icon">💾</span>Сохранение</button>
 <button class="menu-item" id="soundMenuItem"><span class="mi-icon">🔊</span><span id="soundMenuText">Звук вкл</span></button>
+<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#a855f7">2.5</span></button>
 <button class="menu-item" data-panel="settingsPanel"><span class="mi-icon">⚙️</span>Настройки</button>
 </div>
 
@@ -819,7 +1041,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
   </div>
   <div class="crystal-integrity-bg"><div class="crystal-integrity-fill" id="crystalHpFill"></div></div>
 </div>
-<div class="boss-progress" id="bossProgress"><div class="boss-progress-fill" id="bossProgressFill"></div><span class="boss-progress-text" id="bossProgressText">0 / 200</span></div>
+
 <div class="hint" id="hint">Тапай по кристаллу 👆</div>
 <div class="game-version" aria-label="Версия игры">💠 КЛИКЕР <span id="gameVersion">v1.7.0</span></div>
 <div class="upgrades">
@@ -838,6 +1060,23 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 </div>
 <button class="more-upgrades-btn" id="moreUpgradesBtn" type="button" aria-expanded="false">Показать все улучшения <span id="moreUpgradesArrow">⌄</span></button>
 </div>
+</div>
+
+
+<div class="panel devlog-panel" id="devlogPanel">
+<h3>📜 Блог разработки <button class="close-btn" data-close>✕</button></h3>
+<div class="devlog-intro"><div class="devlog-kicker">ИСТОРИЯ ПРОЕКТА</div><div class="devlog-headline">От первого клика до Neon Arcade</div><p>Все основные изменения, которые мы обсуждали и вносили в этой переписке, собраны по порядку.</p></div>
+<div class="devlog-timeline">
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 01 · ОСНОВА</div><h4>Первый апгрейд игрового цикла</h4><ul><li>Удалены звук, шкала, плашка и множитель Овердрайва ×3.</li><li>Исправлено наложение элементов интерфейса на телефонах.</li><li>Обновлён интерфейс, добавлено управление видимостью нижней панели улучшений.</li></ul></article>
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 02 · ПРОКАЧКА</div><h4>Кристалл и прогресс</h4><ul><li>Добавлена плашка здоровья кристалла.</li><li>Нижнее табло сделано компактнее.</li><li>Сферу заменили огранённым кристаллом.</li><li>Добавлены боссы, трофеи, артефакты, новые перки, достижения и ежедневные награды на 365 дней.</li><li>Расширен набор улучшений и уплотнено нижнее табло.</li></ul></article>
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 03 · ВЕРСИЯ 2.0</div><h4>Глобальная оптимизация</h4><ul><li>Обновлена версия игры до 2.0.0.</li><li>Оптимизированы повторные вычисления бонусов, таймеры событий и обработка частиц.</li><li>Добавлена очистка геометрий и материалов визуальной модели босса.</li><li>Повышена читаемость текста, шкал и кнопок.</li></ul></article>
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 04 · БОССЫ 2.1</div><h4>Новая система появления боссов</h4><ul><li>Первый босс стал появляться после 110 нажатий вместо 200.</li><li>Требование для следующих боссов растёт постепенно, с ограничением.</li><li>Здоровье боссов растёт медленнее.</li><li>Урон игрока больше не уменьшается на половине здоровья босса.</li><li>Атаки боссов ослаблены и происходят реже.</li></ul></article>
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 05 · ИНТЕРФЕЙС 2.2</div><h4>Компактный HUD</h4><ul><li>Обновлены карточки, кнопки, окна и нижняя панель.</li><li>Улучшены контраст и читаемость интерфейса.</li><li>Убрано нижнее затемнение интерфейса.</li><li>Сохранена адаптация под мобильные экраны.</li></ul></article>
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 06 · УПРАВЛЕНИЕ 2.3</div><h4>Клавиатура и оптимизация</h4><ul><li>Убран индикатор количества нажатий до следующего босса.</li><li>Добавлены клавиши: пробел — удар, 1–4 — основные улучшения, Esc — закрытие окон.</li><li>Снижена нагрузка от размытия интерфейса и повторных вычислений частиц.</li><li>Графика 3D-кристалла и качество рендера не упрощались.</li></ul></article>
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 07 · ВЕРСИЯ 2.4</div><h4>Neon Arcade + блог</h4><ul><li>Новый неоновый стиль: фиолетовые, розовые и электрические акценты.</li><li>Добавлен встроенный блог с хронологией изменений проекта.</li></ul></article>
+<article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 08 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.5</div><h4>Скрытые улучшения и удобная панель</h4><ul><li>Все модули улучшений теперь скрыты по умолчанию, чтобы освободить место на игровом экране.</li><li>Добавлена заметная кнопка «Показать все улучшения» для раскрытия полного списка.</li><li>Повторное нажатие на кнопку сворачивает список обратно.</li><li>На небольших экранах список ограничен по высоте и прокручивается внутри панели.</li></ul></article>
+</div>
+<div class="devlog-foot">История составлена по изменениям, описанным в текущем чате. Даты календарных релизов не указаны, поэтому записи сгруппированы по этапам.</div>
 </div>
 
 <div class="overlay-bg" id="overlayBg"></div>
@@ -953,7 +1192,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 
 <div class="start-overlay" id="startOverlay">
 <h2>💎 3D Кликер</h2>
-<div class="start-version">ВЕРСИЯ <span>1.7.0</span></div>
+<div class="start-version">ВЕРСИЯ <span>2.2.0</span></div>
 <p>Расслабься и тапай по кристаллу. Каждый клик — как клавиша iPhone.</p>
 <button class="start-btn" id="startBtn">Играть</button>
 </div>
@@ -963,13 +1202,14 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 'use strict';
 // ===== КОНФИГ =====
 const SAVE_KEY='3dclicker_v9';
-const SAVE_VERSION=13;
-const GAME_VERSION='2.0.0';
+const SAVE_VERSION=16;
+const GAME_VERSION='2.5.0';
 document.querySelectorAll('#gameVersion,.start-version span').forEach(node=>node.textContent=GAME_VERSION);
 const COMBO_WINDOW=800;
 const COMBO_MAX=10;
-const BOSS_BASE_HP=50;
-const BOSS_CLICKS_TRIGGER=200;
+const BOSS_BASE_HP=35;
+const BOSS_CLICKS_TRIGGER=110;
+function getBossSpawnRequirement(){return Math.min(180,BOSS_CLICKS_TRIGGER+Math.max(0,state.bossLevel-1)*5);}
 const REACTION_INTERVAL=300000;
 const REACTION_DURATION=2000;
 const GOLDEN_INTERVAL=45000;
@@ -1805,6 +2045,36 @@ raycaster.setFromCamera(pointer,camera);
 const hits=raycaster.intersectObjects([crystal,shell]);
 if(hits.length>0)handleClick(x,y);
 }
+
+// Управление с клавиатуры на ПК.
+// Space/Enter — удар по кристаллу; 1–4 — основные улучшения.
+const keyboardHelp = document.createElement('div');
+keyboardHelp.className = 'keyboard-help';
+keyboardHelp.innerHTML = '<b>Управление:</b> <kbd>Пробел</kbd> клик · <kbd>1</kbd> сила · <kbd>2</kbd> авто · <kbd>3</kbd> крит · <kbd>4</kbd> мульти';
+document.body.appendChild(keyboardHelp);
+document.addEventListener('keydown', (e) => {
+  if (e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+  const target = e.target;
+  if (target && (target.isContentEditable || /INPUT|TEXTAREA|SELECT|BUTTON|A/.test(target.tagName) || target.closest?.('[role=button]'))) return;
+  if (document.querySelector('.panel.open')) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.panel.open').forEach(p => p.classList.remove('open'));
+      document.getElementById('overlayBg')?.classList.remove('active');
+    }
+    return;
+  }
+  if (e.code === 'Space' || e.key === 'Enter') {
+    e.preventDefault();
+    handleClick(window.innerWidth * 0.5, window.innerHeight * 0.48);
+    return;
+  }
+  const shortcuts = {'1':'power','2':'auto','3':'crit','4':'multi'};
+  if (shortcuts[e.key]) {
+    e.preventDefault();
+    buy(shortcuts[e.key]);
+  }
+});
+
 // Единый Pointer Events обработчик: touchstart + mousedown давали двойной клик на части телефонов.
 canvas.style.touchAction='none';
 canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')e.preventDefault();onPointerDown(e);},{passive:false});
@@ -1831,8 +2101,6 @@ upgOffline:document.getElementById('upgOffline'),
 upgBossDmg:document.getElementById('upgBossDmg'),
 upgGolden:document.getElementById('upgGolden'),
 upgClickBonus:document.getElementById('upgClickBonus'),upgAutoBonus:document.getElementById('upgAutoBonus'),upgArtifact:document.getElementById('upgArtifact'),upgVitality:document.getElementById('upgVitality'),
-bossProgressFill:document.getElementById('bossProgressFill'),
-bossProgressText:document.getElementById('bossProgressText'),
 };
 let uiDirty=true;
 function markUIDirty(){uiDirty=true;}
@@ -1842,7 +2110,7 @@ let nextBossAttackAt=0;
 function startBoss(){
 if(state.bossActive)return;
 const level=state.bossLevel;
-state.bossMaxHp=Math.round(BOSS_BASE_HP*Math.pow(1.5,level-1)*state.prestigeMultiplier);
+state.bossMaxHp=Math.round(BOSS_BASE_HP*Math.pow(1.22,Math.min(18,level-1)));
 state.bossHp=state.bossMaxHp;
 state.bossName=BOSS_NAMES[Math.min(level-1,BOSS_NAMES.length-1)];
 state.bossActive=true;
@@ -1865,7 +2133,7 @@ if(!state.bossActive)return;
 const wasAboveHalf=state.bossHp>state.bossMaxHp*.5;
 state.bossHp-=amount;
 if(wasAboveHalf&&state.bossHp<=state.bossMaxHp*.5&&state.bossHp>0){
-showToast('💀','Босс в ярости!','Урон босса x0.5');
+showToast('💀','Босс ранен!','Продолжай атаковать — урон не снижается');
 document.getElementById('bossBar').style.animation='bossRage .3s 3';
 setTimeout(()=>{document.getElementById('bossBar').style.animation='';},1000);
 if(audioCtx)playBossSound();
@@ -2344,11 +2612,12 @@ if(state.activeEvent&&state.activeEvent.id==='pet_frenzy')gained*=2;
 const comboMult=1+state.combo*0.1*(1+state.comboBonus*0.5);
 gained=Math.round(gained*comboMult*state.prestigeMultiplier);
 state.score+=gained;state.totalClicks++;
+if(!state.bossActive){
 state.clicksSinceBoss++;
-if(!state.bossActive&&state.clicksSinceBoss>=BOSS_CLICKS_TRIGGER)startBoss();
+if(state.clicksSinceBoss>=getBossSpawnRequirement())startBoss();
+}
 if(state.bossActive){
-let bossDmg=gained*(1+state.bossDamageBonus+getArtifactBonuses().boss);
-if(state.bossHp<=state.bossMaxHp*.5)bossDmg=Math.round(bossDmg*.5);
+const bossDmg=gained*(1+state.bossDamageBonus+getArtifactBonuses().boss);
 damageBoss(bossDmg);
 }
 clickFlash=1;shakeAmount=state.meditation?.05:.15;
@@ -2410,16 +2679,6 @@ el.upgGolden.disabled=state.score<applyDiscount(state.costGolden)||state.goldenB
 el.upgClickBonus.disabled=state.score<applyDiscount(state.costClickBonus);el.upgAutoBonus.disabled=state.score<applyDiscount(state.costAutoBonus);el.upgArtifact.disabled=state.score<applyDiscount(state.costArtifact)||(state.artifactDropBonus||0)>=.5;el.upgVitality.disabled=state.score<applyDiscount(state.costVitality)||state.crystalMaxHp>=500;
 if(state.meditation)el.hint.textContent='🧘 Дыши глубоко...';
 else el.hint.textContent=state.combo>0?`Комбо x${getComboMult().toFixed(2)}!`:'Тапай по кристаллу 👆';
-
-// Босс-прогресс
-if(!state.bossActive){
-const prog=Math.min(1,state.clicksSinceBoss/BOSS_CLICKS_TRIGGER);
-el.bossProgressFill.style.width=(prog*100)+'%';
-el.bossProgressText.textContent=`${state.clicksSinceBoss} / ${BOSS_CLICKS_TRIGGER}`;
-} else {
-el.bossProgressFill.style.width='100%';
-el.bossProgressText.textContent='БОСС АКТИВЕН';
-}
 
 }
 function updateCombo(){
@@ -2981,8 +3240,8 @@ if(state.bossActive){
   bossGroup.position.z=mobileBossLayout?.45:-.15;
   bossGroup.scale.setScalar((mobileBossLayout?.72:1)*Math.min(1.25,1+state.bossLevel*.018));
   if(now>=nextBossAttackAt){
-    const attackDamage=Math.max(4,Math.round((5+state.bossLevel*1.7)*(1+state.bossLevel*.035)));
-    damageCrystal(attackDamage);nextBossAttackAt=Date.now()+Math.max(2300,5200-state.bossLevel*90);
+    const attackDamage=Math.max(2,Math.round(3+Math.min(8,state.bossLevel)*.55));
+    damageCrystal(attackDamage);nextBossAttackAt=now+Math.max(4500,7500-state.bossLevel*120);
     const start=bossGroup.position.clone(),end=new THREE.Vector3(0,0,0),mid=start.clone().add(end).multiplyScalar(.5);
     bossBeam.position.copy(mid);bossBeam.scale.set(1,start.distanceTo(end),1);bossBeam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(start).normalize());bossBeam.visible=true;bossBeamMat.opacity=.75;
     setTimeout(()=>{bossBeamMat.opacity=0;bossBeam.visible=false;},260);
@@ -3017,10 +3276,10 @@ const b=burstPool[i];
 if(!b.active)continue;
 const arr=b.mesh.geometry.attributes.position.array;
 const vel=b.vel;
-b.damping=Math.pow(.96,frameScale);
+const damping=Math.pow(.96,frameScale);
 for(let j=0;j<vel.length;j++){
 arr[j*3]+=vel[j][0]*frameScale;arr[j*3+1]+=vel[j][1]*frameScale;arr[j*3+2]+=vel[j][2]*frameScale;
-vel[j][0]*=b.damping;vel[j][1]*=b.damping;vel[j][2]*=b.damping;
+vel[j][0]*=damping;vel[j][1]*=damping;vel[j][2]*=damping;
 }
 b.mesh.geometry.attributes.position.needsUpdate=true;
 b.life-=.03*frameScale;
@@ -3129,6 +3388,7 @@ if(id==='petsPanel')renderPets();
 if(id==='artifactsPanel')renderArtifacts();
 if(id==='trophiesPanel')renderTrophies();
 if(id==='notificationsPanel')renderNotifications();
+if(id==='devlogPanel')document.getElementById('devlogPanel')?.scrollTo({top:0,behavior:'instant'});
 }
 function closePanels(){
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));
