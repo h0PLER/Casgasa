@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>💎 3D Кликер — 2.8.0</title>
+<title>💎 3D Кликер — 2.9.0</title>
 <style>
 :root{
 --bg-deep:#0a0a1a;--bg-mid:#12122a;
@@ -24,8 +24,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Ro
 .score-box{background:var(--glass);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--glass-border);border-radius:var(--radius-lg);padding:12px 28px;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 var(--glass-highlight);pointer-events:none;min-width:160px;cursor:pointer}
 .score-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);margin-bottom:2px}
 .score-value{font-size:38px;font-weight:800;letter-spacing:-1px;color:var(--accent);text-shadow:0 0 24px var(--accent-glow);font-variant-numeric:tabular-nums;line-height:1.1}
-.combo{font-size:14px;font-weight:700;color:var(--gold);opacity:0;transition:opacity .2s ease,transform .2s ease;transform:scale(.9);height:20px;text-shadow:0 0 16px rgba(251,191,36,.4)}
-.combo.active{opacity:1;transform:scale(1)}
+
+
 .bottom{display:flex;flex-direction:column;gap:10px;align-items:center;padding-bottom:4px}
 .hint{font-size:12px;font-weight:500;color:var(--text-dim);text-align:center;min-height:16px;letter-spacing:.3px}
 
@@ -271,11 +271,11 @@ body{
 .score-box{pointer-events:auto;cursor:pointer}
 .score-main-row{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px}
 .score-main-row .score-value{line-height:1}
-.score-main-row .combo{display:none;align-items:center;justify-content:center;white-space:nowrap;height:auto;padding:5px 8px;border-radius:10px;background:rgba(251,191,36,.13);border:1px solid rgba(251,191,36,.28);font-size:12px;font-weight:800;color:#ffdc7b;text-shadow:0 0 12px rgba(255,211,106,.35);transform:scale(.92)}
-.score-main-row .combo.active{display:inline-flex;opacity:1;transform:scale(1)}
-@media(max-width:420px){.score-main-row{gap:7px}.score-main-row .combo{font-size:10px;padding:4px 6px}.score-value{font-size:clamp(30px,8vw,40px)}}
 
-.combo{height:20px;font-size:13px;color:#ffdc7b;text-shadow:0 0 18px rgba(255,211,106,.5)}
+
+@media(max-width:420px){.score-main-row{gap:7px}.score-value{font-size:clamp(30px,8vw,40px)}}
+
+
 .burger-btn{
  top:calc(var(--safe-top) + 8px);right:14px;width:44px;height:44px;
  border-radius:15px;background:linear-gradient(145deg,#172b49,#0c192d);
@@ -450,7 +450,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
 .score-box{position:relative;min-width:190px;padding:10px 24px 12px;border:1px solid rgba(103,232,249,.25);background:linear-gradient(145deg,rgba(17,35,64,.88),rgba(10,18,37,.82));box-shadow:0 12px 34px rgba(0,0,0,.32),0 0 28px rgba(34,211,238,.08),inset 0 1px 0 rgba(255,255,255,.15);border-radius:22px;backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25)}
 .score-label{letter-spacing:2px;color:#a8c9e8;font-size:10px}
 .score-value{color:#8cecff;text-shadow:0 0 22px rgba(34,211,238,.38);font-size:clamp(34px,4vw,43px)}
-.score-main-row .combo{background:linear-gradient(135deg,rgba(255,211,106,.18),rgba(251,146,60,.1));border:1px solid rgba(255,211,106,.34);box-shadow:0 4px 16px rgba(255,190,70,.08)}
+
 .burger-btn{background:linear-gradient(145deg,rgba(24,43,73,.92),rgba(10,20,39,.88));border-color:rgba(148,190,255,.24);box-shadow:0 8px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14)}
 .menu{background:rgba(9,17,34,.97);border-color:rgba(103,232,249,.2);box-shadow:0 24px 70px rgba(0,0,0,.62)}
 .menu-item{border-radius:13px}.menu-item:active{background:rgba(103,232,249,.12)}
@@ -502,7 +502,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
   .score-box { padding:8px 18px; min-width:140px; border-radius:16px; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; box-shadow:0 4px 14px rgba(0,0,0,.24); background:rgba(13,20,42,.94); }
   .score-value { font-size:clamp(25px,7vw,34px); }
   .score-label { font-size:10px; }
-  .combo { font-size:12px; height:17px; }
+  
   .panel, .main-menu, .modal, .menu-panel { max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px); overflow-y:auto; overscroll-behavior:contain; }
   button, .toggle, [data-panel], .menu-item { touch-action:manipulation; }
   * { -webkit-tap-highlight-color:transparent; }
@@ -882,7 +882,7 @@ body{background-color:#070b16}
 .score-label{font-size:10px;letter-spacing:2px;color:#91a9c1;margin-bottom:4px}
 .score-value{font-size:clamp(30px,5vw,42px);line-height:1;font-weight:850;color:#8cecff;text-shadow:0 0 16px rgba(98,230,255,.2)}
 .score-main-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.combo{height:auto;min-height:20px;font-size:13px}
+
 .bottom{width:min(720px,100%);align-self:center;gap:8px;padding:10px 12px 12px;
  background:linear-gradient(160deg,rgba(7,15,28,.94),rgba(12,25,43,.94));
  border:1px solid rgba(137,184,218,.24);border-radius:20px;
@@ -940,7 +940,7 @@ body{background-color:#070b16}
 :root{--bg-deep:#090512;--bg-mid:#160b27;--glass:rgba(22,10,39,.88);--glass-border:rgba(226,112,255,.28);--glass-highlight:rgba(255,255,255,.1);--accent:#f0a7ff;--accent-glow:rgba(225,91,255,.42);--gold:#ffd36e;--text:#fff4ff;--text-dim:rgba(239,211,255,.68);--radius-lg:20px;--radius-md:16px;--radius-sm:12px}
 body{background:radial-gradient(ellipse at 50% 0%,#32104c 0%,#10091d 52%,#070510 100%);color:#fff4ff}
 .score-box{background:linear-gradient(135deg,rgba(42,15,62,.94),rgba(17,10,34,.94));border:1px solid rgba(232,121,255,.48);box-shadow:0 0 24px rgba(190,57,255,.15),inset 0 1px 0 rgba(255,255,255,.13)}
-.score-value{color:#ffb4fa;text-shadow:0 0 18px rgba(244,111,255,.48)}.score-label{color:#d8b8ea}.combo{color:#ffe28a;text-shadow:0 0 14px rgba(255,185,87,.48)}
+.score-value{color:#ffb4fa;text-shadow:0 0 18px rgba(244,111,255,.48)}.score-label{color:#d8b8ea}
 .bottom{background:linear-gradient(145deg,rgba(22,9,38,.96),rgba(12,8,25,.96));border:1px solid rgba(222,108,255,.3);box-shadow:0 0 28px rgba(162,43,222,.14),0 12px 30px rgba(0,0,0,.3)}
 .upg-btn{background:linear-gradient(150deg,rgba(54,22,77,.98),rgba(23,12,43,.98));border:1px solid rgba(215,105,255,.27);box-shadow:0 4px 14px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);color:#fff2ff}
 .upg-btn:active{background:linear-gradient(150deg,rgba(93,34,120,.98),rgba(38,15,62,.98))}.upg-btn .cost{color:#ffe18a}.upg-btn .upg-bonus{color:#ffadf4}
@@ -1004,10 +1004,20 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 .crystal-repair-btn:focus-visible{outline:2px solid #86efac;outline-offset:2px}
 @media(max-width:520px){.crystal-repair-btn{min-height:32px;margin-top:6px;padding:6px 8px;font-size:8px}.crystal-repair-btn span{font-size:9px}}
 
+
+/* 2.9.0: стабильная компоновка нижнего табло и счётчик производительности */
+.score-main-row{display:flex;align-items:center;justify-content:center;gap:0;min-height:clamp(36px,6vh,48px);width:100%;min-width:0}
+.score-box{width:max-content;max-width:min(92vw,360px);min-width:0;padding:10px clamp(16px,4vw,28px);overflow:hidden}
+.score-value{display:block;max-width:100%;font-size:clamp(27px,7vw,42px);line-height:1.12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.bottom{width:100%;max-width:100%;gap:clamp(6px,1.2vh,10px);padding-bottom:max(4px,env(safe-area-inset-bottom));isolation:isolate}
+.hint{width:min(100%,440px);min-height:18px;line-height:1.35;padding:2px 8px;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;text-shadow:0 2px 8px rgba(0,0,0,.9)}
+.upgrades{max-height:min(34vh,230px);overflow-y:auto;overscroll-behavior:contain;align-content:flex-end;padding:2px 2px 4px;scrollbar-width:thin}
+#fpsCounter{position:fixed;left:10px;top:calc(var(--safe-top) + 8px);z-index:8;pointer-events:none;padding:5px 8px;border:1px solid rgba(125,211,252,.25);border-radius:9px;background:rgba(5,12,25,.62);color:#bdeaff;font:700 10px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.2px;backdrop-filter:blur(8px);text-shadow:0 0 8px rgba(56,189,248,.35)}
+@media(max-height:700px){.bottom{gap:4px}.upgrades{max-height:28vh}.upg-btn{padding:6px 4px}.hint{min-height:14px}}
 </style>
 </head>
 <body>
-<canvas id="canvas3d"></canvas>
+<canvas id="canvas3d"></canvas><div id="fpsCounter" aria-live="off">FPS: --</div>
 <div class="meditation-overlay" id="meditationOverlay"></div>
 <div class="time-indicator" id="timeIndicator">🌙</div>
 
@@ -1041,7 +1051,7 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 
 <div class="ui">
 <div class="top">
-<div class="score-box"><div class="score-label">Кристаллы</div><div class="score-main-row"><div class="score-value" id="score">0</div><div class="combo" id="combo"></div></div></div>
+<div class="score-box"><div class="score-label">Кристаллы</div><div class="score-main-row"><div class="score-value" id="score">0</div></div></div>
 </div>
 <div class="bottom">
 <div class="crystal-integrity" id="crystalIntegrity" role="group" aria-label="Здоровье кристалла">
@@ -1088,7 +1098,8 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 <article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 08 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.5</div><h4>Скрытые улучшения и удобная панель</h4><ul><li>Все модули улучшений теперь скрыты по умолчанию, чтобы освободить место на игровом экране.</li><li>Добавлена заметная кнопка «Показать все улучшения» для раскрытия полного списка.</li><li>Повторное нажатие на кнопку сворачивает список обратно.</li><li>На небольших экранах список ограничен по высоте и прокручивается внутри панели.</li></ul></article>
 <article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 09 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.6</div><h4>Глубокая оптимизация игрового ядра</h4><ul><li>Убрана полная перерисовка содержимого сундуков при каждом обновлении интерфейса: теперь обновляется только доступность кнопок.</li><li>Удалена дублирующая периодическая проверка мини-квестов.</li><li>Снижена нагрузка на GPU за счёт адаптивного ограничения плотности пикселей на мобильных и настольных устройствах.</li><li>Уменьшено количество повторных вычислений в цикле частиц и обновлении положения босса.</li><li>Сохранены игровые механики и формат сохранений версии 16.</li></ul></article>
 <article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 10 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.7</div><h4>Ремонт кристалла и уникальные боссы</h4><ul><li>Добавлена кнопка восстановления здоровья кристалла: за кристаллы можно вернуть 35% максимального здоровья.</li><li>Стоимость ремонта рассчитывается от максимального здоровья; кнопка показывает цену и блокируется при полном здоровье или нехватке средств.</li><li>Боссы получили отдельные имена и узнаваемые 3D-силуэты: Тёмный кристалл, Хаос, Пожиратель, Дракон, Змея, Повелитель грозы, Демон пламени и Ледяной голем.</li><li>Внешность босса соответствует его названию и меняется при появлении следующего противника.</li><li>Сохранения версии 16 остаются совместимыми.</li></ul></article>
-<article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 11 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.8</div><h4>Прогрессивная стоимость ремонта</h4><ul><li>Цена восстановления здоровья кристалла теперь растёт вместе с игровым прогрессом.</li><li>За каждого побеждённого босса стоимость увеличивается на 15% от базовой цены.</li><li>Каждое перерождение дополнительно повышает стоимость ремонта на 50% от базовой цены.</li><li>Текущая цена автоматически обновляется на кнопке и проверяется при покупке.</li><li>Формат сохранений не изменён.</li></ul></article>
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 11 · ВЕРСИЯ 2.8</div><h4>Прогрессивная стоимость ремонта</h4><ul><li>Цена восстановления здоровья кристалла теперь растёт вместе с игровым прогрессом.</li><li>За каждого побеждённого босса стоимость увеличивается на 15% от базовой цены.</li><li>Каждое перерождение дополнительно повышает стоимость ремонта на 50% от базовой цены.</li><li>Текущая цена автоматически обновляется на кнопке и проверяется при покупке.</li><li>Формат сохранений не изменён.</li></ul></article>
+<article class="devlog-entry devlog-current"><div class="devlog-date">ЭТАП 12 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.9</div><h4>Глобальный фикс и оптимизация</h4><ul><li>Показатель комбо убран из табло, игровая механика комбо сохранена.</li><li>Исправлена адаптивная компоновка счётчика и нижней панели, чтобы подписи не накладывались.</li><li>Исправлен момент появления босса: первый удар больше не может мгновенно уничтожить только что появившегося противника.</li><li>Максимальное разрешение рендера ограничено 150%; улучшены графические профили без чрезмерного роста нагрузки.</li><li>Добавлен счётчик фактически отрисованных кадров в секунду.</li><li>Убраны повторные дорогие вычисления бонусов в обработчике каждого клика.</li></ul></article>
 </div>
 <div class="devlog-foot">История составлена по изменениям, описанным в текущем чате. Даты календарных релизов не указаны, поэтому записи сгруппированы по этапам.</div>
 </div>
@@ -1115,8 +1126,8 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 </div>
 <div class="setting-group">
 <div class="setting-label">🖥️ Разрешение рендера <span id="renderScaleValue">100%</span></div>
-<input type="range" id="renderScaleSlider" min="50" max="200" step="5" value="100">
-<small class="graphics-help">До 200%. Чем выше значение, тем чётче изображение и выше нагрузка на телефон.</small>
+<input type="range" id="renderScaleSlider" min="50" max="150" step="5" value="100">
+<small class="graphics-help">До 150%. Значение ограничено для защиты FPS и нагрева устройства.</small>
 </div>
 <div class="setting-group">
 <div class="setting-label">💎 Детализация кристалла <span id="crystalDetailValue">Средняя</span></div>
@@ -1217,7 +1228,7 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 // ===== КОНФИГ =====
 const SAVE_KEY='3dclicker_v9';
 const SAVE_VERSION=16;
-const GAME_VERSION='2.8.0';
+const GAME_VERSION='2.9.0';
 document.querySelectorAll('#gameVersion,.start-version span').forEach(node=>node.textContent=GAME_VERSION);
 const COMBO_WINDOW=800;
 const COMBO_MAX=10;
@@ -1787,10 +1798,11 @@ const canvas=document.getElementById('canvas3d');
 const isLowPowerDevice = window.matchMedia('(max-width: 800px), (pointer: coarse)').matches;
 if(!state.graphics||typeof state.graphics!=='object')state.graphics={quality:'medium',renderScale:1,fps:isLowPowerDevice?30:60,particles:true,stars:true,glow:true,crystalSize:100};
 const renderScale=Math.min(1.5,Math.max(.5,Number(state.graphics.renderScale)||1));
+state.graphics.renderScale=renderScale;
 function getEffectivePixelRatio(scale){
  const deviceRatio=window.devicePixelRatio||1;
- const deviceCap=isLowPowerDevice?1.25:1.75;
- return Math.min(deviceCap,deviceRatio*Math.min(1.5,Math.max(.5,Number(scale)||1)));
+ const deviceCap=isLowPowerDevice?1.25:1.5;
+ return Math.min(1.5,deviceCap,deviceRatio*Math.min(1.5,Math.max(.5,Number(scale)||1)));
 }
 const renderer=new THREE.WebGLRenderer({
  canvas, antialias:state.graphics.antialias!==false, alpha:false,
@@ -1928,7 +1940,7 @@ function makeBossVisual(level){
   add(new THREE.SphereGeometry(1.18,12,10),new THREE.MeshBasicMaterial({color:palette[1],wireframe:true,transparent:true,opacity:.09}));
   const mobileBossLayout=window.innerWidth<=800;
   bossGroup.scale.setScalar((mobileBossLayout?.72:1)*Math.min(1.25,1+level*.018));
-  bossGroup.position.set(mobileBossLayout?0:2.65,mobileBossLayout?1.8:.15,mobileBossLayout?.45:-.15);
+  bossGroup.position.set(mobileBossLayout?0:2.35,mobileBossLayout?1.05:.15,mobileBossLayout?.45:-.15);
   bossGroup.visible=true;
 }
 function getCrystalRepairCost(){
@@ -2003,6 +2015,7 @@ const stars=new THREE.Points(starsGeo,starsMat);scene.add(stars);
 function applyGraphicsSettings(){
  const g=state.graphics||(state.graphics={});
  const scale=Math.min(1.5,Math.max(.5,Number(g.renderScale)||1));
+ g.renderScale=scale;
  renderer.setPixelRatio(getEffectivePixelRatio(scale));
  renderer.setSize(window.innerWidth,window.innerHeight,false);
  FRAME_INTERVAL=1000/Math.max(30,Math.min(60,Number(g.fps)||30));
@@ -2036,9 +2049,9 @@ function applyGraphicsSettings(){
 }
 function setGraphicsQuality(level){
  const presets={
-  low:{renderScale:.75,fps:30,particles:false,stars:false,glow:false,crystalDetail:0,particleCount:0,starCount:0,glowStrength:0,antialias:false},
-  medium:{renderScale:1,fps:45,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:60,starCount:100,glowStrength:.6,antialias:true},
-  high:{renderScale:Math.min(2,Math.max(1.25,window.devicePixelRatio||1)),fps:60,particles:true,stars:true,glow:true,crystalDetail:2,particleCount:180,starCount:250,glowStrength:.9,antialias:true}
+  low:{renderScale:.85,fps:45,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:45,starCount:80,glowStrength:.5,antialias:false},
+  medium:{renderScale:1,fps:60,particles:true,stars:true,glow:true,crystalDetail:2,particleCount:90,starCount:140,glowStrength:.78,antialias:true},
+  high:{renderScale:Math.min(1.5,Math.max(1.2,window.devicePixelRatio||1)),fps:60,particles:true,stars:true,glow:true,crystalDetail:2,particleCount:140,starCount:200,glowStrength:.85,antialias:true}
  };
  const p=presets[level]||presets.medium;
  state.graphics={...state.graphics,...p,quality:level};
@@ -2176,7 +2189,6 @@ canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')e.preventDe
 
 const el={
 score:document.getElementById('score'),
-combo:document.getElementById('combo'),
 hint:document.getElementById('hint'),
 costPower:document.getElementById('costPower'),
 costAuto:document.getElementById('costAuto'),
@@ -2695,10 +2707,11 @@ state.lastClick=now2;
 if(state.combo>state.maxCombo)state.maxCombo=state.combo;
 clearTimeout(state.comboTimer);
 state.comboTimer=setTimeout(()=>{state.combo=0;updateCombo();},900);
+const bossWasActive=state.bossActive; // Не наносим урон боссу в тот же клик, которым он появился.
 let gained=state.power+state.multiClick;
 let isCrit=false;
 if(state.activeEvent&&state.activeEvent.id==='crit_storm'){isCrit=true;state.totalCrits++;}
-else if((state.critChance+getArtifactBonuses().crit)>0&&Math.random()*100<(state.critChance+getArtifactBonuses().crit)){isCrit=true;state.totalCrits++;}
+else if((state.critChance+(runtimeArtifactBonuses.crit||0))>0&&Math.random()*100<(state.critChance+(runtimeArtifactBonuses.crit||0))){isCrit=true;state.totalCrits++;}
 if(isCrit)gained*=5;
 if(state.activeEvent&&state.activeEvent.id==='gold_rush')gained*=3;
 if(state.activeEvent&&state.activeEvent.id==='silence')gained*=2;
@@ -2708,11 +2721,11 @@ const comboMult=1+state.combo*0.1*(1+state.comboBonus*0.5);
 gained=Math.round(gained*comboMult*state.prestigeMultiplier);
 state.score+=gained;state.totalClicks++;
 if(!state.bossActive){
-state.clicksSinceBoss++;
+state.clicksSinceBoss=Math.max(0,Number(state.clicksSinceBoss)||0)+1;
 if(state.clicksSinceBoss>=getBossSpawnRequirement())startBoss();
 }
-if(state.bossActive){
-const bossDmg=gained*(1+state.bossDamageBonus+getArtifactBonuses().boss);
+if(bossWasActive&&state.bossActive){
+const bossDmg=gained*(1+state.bossDamageBonus+(runtimeArtifactBonuses.boss||0));
 damageBoss(bossDmg);
 }
 clickFlash=1;shakeAmount=state.meditation?.05:.15;
@@ -2778,15 +2791,10 @@ el.upgBossDmg.disabled=state.score<applyDiscount(state.costBossDmg);
 el.upgGolden.disabled=state.score<applyDiscount(state.costGolden)||state.goldenBonus>=5;
 el.upgClickBonus.disabled=state.score<applyDiscount(state.costClickBonus);el.upgAutoBonus.disabled=state.score<applyDiscount(state.costAutoBonus);el.upgArtifact.disabled=state.score<applyDiscount(state.costArtifact)||(state.artifactDropBonus||0)>=.5;el.upgVitality.disabled=state.score<applyDiscount(state.costVitality)||state.crystalMaxHp>=500;
 if(state.meditation)el.hint.textContent='🧘 Дыши глубоко...';
-else el.hint.textContent=state.combo>0?`Комбо x${getComboMult().toFixed(2)}!`:'Тапай по кристаллу 👆';
+else el.hint.textContent='Тапай по кристаллу 👆';
 
 }
-function updateCombo(){
-if(state.combo>0){
-el.combo.textContent=`⚡ x${getComboMult().toFixed(2)}`;
-el.combo.classList.add('active');
-} else el.combo.classList.remove('active');
-}
+function updateCombo(){ /* Комбо влияет на игровой расчёт, но больше не занимает место в интерфейсе. */ }
 function animateButton(btn){
 if(btn.animate){
 btn.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:300});
@@ -3321,6 +3329,8 @@ let FRAME_INTERVAL=1000/(Number(state.graphics.fps)||30);
 const UI_REFRESH_INTERVAL=100;
 let lastUIRefresh=0;
 let lastSpawnCheck=0;
+let fpsWindowStart=0,fpsFrameCount=0,displayedFps=0;
+const fpsCounterEl=document.getElementById('fpsCounter');
 let mobileBossLayout=window.innerWidth<=800;
 function loop(ts){
 rafId=requestAnimationFrame(loop);
@@ -3335,8 +3345,8 @@ const speedMul=state.meditation?.3:1;
 
 if(state.bossActive){
   bossGroup.rotation.y+=.012*frameScale;
-  bossGroup.position.y=(mobileBossLayout?1.8:.15)+Math.sin(ts*.0022)*.12;
-  bossGroup.position.x=(mobileBossLayout?0:2.65)+Math.sin(ts*.0009)*.12;
+  bossGroup.position.y=(mobileBossLayout?1.05:.15)+Math.sin(ts*.0022)*.12;
+  bossGroup.position.x=(mobileBossLayout?0:2.35)+Math.sin(ts*.0009)*.12;
   bossGroup.position.z=mobileBossLayout?.45:-.15;
   bossGroup.scale.setScalar((mobileBossLayout?.72:1)*Math.min(1.25,1+state.bossLevel*.018));
   if(now>=nextBossAttackAt){
@@ -3404,6 +3414,8 @@ state.score+=gain;
 // Периодические проверки
 if(now-lastQuestCheck>QUEST_CHECK_INTERVAL){lastQuestCheck=now;generateQuests();checkQuests();checkMiniQuests();}
 if(now-lastMiniCheck>30000){lastMiniCheck=now;generateMiniQuests();checkMiniQuests();}
+// Страховочная проверка босса: восстанавливает появление при старом/повреждённом счётчике сохранения.
+if(!state.bossActive&&Number(state.clicksSinceBoss)>=getBossSpawnRequirement())startBoss();
 // Проверяем случайные появления по таймеру, а не на каждом кадре.
 if(now-lastSpawnCheck>=250){
  lastSpawnCheck=now;
@@ -3418,6 +3430,14 @@ lastUIRefresh=now;
 updateUI();
 }
 renderer.render(scene,camera);
+// Считаем именно отрисованные кадры, а не вызовы requestAnimationFrame.
+if(!fpsWindowStart)fpsWindowStart=ts;
+fpsFrameCount++;
+if(ts-fpsWindowStart>=500){
+ displayedFps=Math.round(fpsFrameCount*1000/(ts-fpsWindowStart));
+ if(fpsCounterEl)fpsCounterEl.textContent=`FPS: ${displayedFps} · рендер ${Math.round((state.graphics.renderScale||1)*100)}%`;
+ fpsFrameCount=0;fpsWindowStart=ts;
+}
 }
 function startLoop(){
 if(rafId)return;
