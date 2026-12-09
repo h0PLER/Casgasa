@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
-<meta name="description" content="3D Кликер для Telegram. Прогресс сохраняется локально на устройстве игрока.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>💎 3D Кликер</title>
 <style>
@@ -418,6 +417,29 @@ body{
 }
 
 </style>
+
+/* ===== МОБИЛЬНАЯ ОПТИМИЗАЦИЯ ===== */
+@media (max-width: 800px), (pointer: coarse) {
+  html, body { width:100%; min-height:100%; overscroll-behavior:none; }
+  #canvas3d { touch-action:manipulation; }
+  .ui { padding-left:10px; padding-right:10px; padding-top:max(8px,env(safe-area-inset-top)); padding-bottom:max(8px,env(safe-area-inset-bottom)); }
+  .score-box { padding:8px 18px; min-width:140px; border-radius:16px; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; box-shadow:0 4px 14px rgba(0,0,0,.24); background:rgba(13,20,42,.94); }
+  .score-value { font-size:clamp(25px,7vw,34px); }
+  .score-label { font-size:10px; }
+  .combo { font-size:12px; height:17px; }
+  .panel, .main-menu, .modal, .menu-panel { max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px); overflow-y:auto; overscroll-behavior:contain; }
+  button, .toggle, [data-panel], .menu-item { touch-action:manipulation; }
+  * { -webkit-tap-highlight-color:transparent; }
+}
+@media (max-width: 420px) {
+  .ui { padding-left:8px; padding-right:8px; }
+  .score-box { padding:7px 14px; min-width:126px; }
+  .score-value { font-size:27px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
+
 </head>
 <body>
 <canvas id="canvas3d"></canvas>
@@ -566,82 +588,11 @@ body{
 <button class="start-btn" id="startBtn">Играть</button>
 </div>
 
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script type="module">
-
+<script>
 'use strict';
-
-// Telegram Mini App bridge + local-only save storage (no backend/database).
-const tgApp = window.Telegram?.WebApp || null;
-if (tgApp) {
-  tgApp.ready();
-  tgApp.expand();
-  try {
-    tgApp.setHeaderColor('#080d1b');
-    tgApp.setBackgroundColor('#080d1b');
-  } catch (_) {}
-}
-
-const SAVE_KEY = '3dclicker_v9';
-const LOCAL_DB_NAME = '3d-clicker-device-storage';
-const LOCAL_STORE_NAME = 'saves';
-
-function openLocalSaveDB() {
-  return new Promise((resolve, reject) => {
-    if (!('indexedDB' in window)) {
-      reject(new Error('IndexedDB недоступна'));
-      return;
-    }
-    const request = indexedDB.open(LOCAL_DB_NAME, 1);
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains(LOCAL_STORE_NAME)) {
-        db.createObjectStore(LOCAL_STORE_NAME);
-      }
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error('Не удалось открыть IndexedDB'));
-  });
-}
-
-let localSaveDB = null;
-let localSaveReady = false;
-try {
-  localSaveDB = await openLocalSaveDB();
-  const storedSave = await new Promise((resolve, reject) => {
-    const tx = localSaveDB.transaction(LOCAL_STORE_NAME, 'readonly');
-    const req = tx.objectStore(LOCAL_STORE_NAME).get(SAVE_KEY);
-    req.onsuccess = () => resolve(req.result || null);
-    req.onerror = () => reject(req.error);
-  });
-  // IndexedDB is the primary storage. Keep localStorage as a compatibility fallback.
-  if (storedSave) {
-    localStorage.setItem(SAVE_KEY, storedSave);
-  } else {
-    const oldSave = localStorage.getItem(SAVE_KEY);
-    if (oldSave) writeLocalSave(oldSave);
-  }
-  localSaveReady = true;
-  if (navigator.storage?.persist) {
-    try { await navigator.storage.persist(); } catch (_) {}
-  }
-} catch (error) {
-  console.warn('Локальная IndexedDB недоступна; используется резервное сохранение.', error);
-}
-
-function writeLocalSave(value) {
-  if (!localSaveDB) return;
-  try {
-    const tx = localSaveDB.transaction(LOCAL_STORE_NAME, 'readwrite');
-    tx.objectStore(LOCAL_STORE_NAME).put(value, SAVE_KEY);
-  } catch (error) {
-    console.warn('Не удалось записать сохранение в IndexedDB.', error);
-  }
-}
-
 // ===== КОНФИГ =====
-// SAVE_KEY объявлен в локальном модуле хранения выше.
+const SAVE_KEY='3dclicker_v9';
 const SAVE_VERSION=10;
 const COMBO_WINDOW=800;
 const COMBO_MAX=10;
@@ -904,9 +855,7 @@ if(k==='activeEvent'&&state.activeEvent){toSave.activeEvent={id:state.activeEven
 toSave[k]=state[k];
 });
 toSave.incomeHistory=state.incomeHistory.slice(-288);
-const serializedSave=JSON.stringify(toSave);
-localStorage.setItem(SAVE_KEY,serializedSave);
-writeLocalSave(serializedSave);
+localStorage.setItem(SAVE_KEY,JSON.stringify(toSave));
 if(manual)showToast('💾','Сохранено!','Прогресс записан');
 }catch(e){}
 }
@@ -1165,7 +1114,9 @@ const canvas=document.getElementById('canvas3d');
 const isLowPowerDevice = window.matchMedia('(max-width: 800px), (pointer: coarse)').matches;
 if(!state.graphics||typeof state.graphics!=='object')state.graphics={quality:'medium',renderScale:1,fps:isLowPowerDevice?30:60,particles:true,stars:true,glow:true};
 const deviceMaxScale=Math.min(window.devicePixelRatio||1,1.5);
-const renderScale=Math.min(1.5,Math.max(.5,Number(state.graphics.renderScale)||1));
+// Mobile WebViews are often GPU-limited: render fewer pixels for a much smoother game.
+const mobileRenderCap=isLowPowerDevice?0.75:1.25;
+const renderScale=Math.min(mobileRenderCap,Math.max(.5,Number(state.graphics.renderScale)||1));
 const renderer=new THREE.WebGLRenderer({
  canvas, antialias:!isLowPowerDevice, alpha:false,
  powerPreference:'high-performance', stencil:false, depth:true
@@ -1179,8 +1130,8 @@ const camera=new THREE.PerspectiveCamera(50,window.innerWidth/window.innerHeight
 camera.position.set(0,1.2,6);camera.lookAt(0,0,0);
 const ambientLight=new THREE.AmbientLight(0x4040ff,.6);scene.add(ambientLight);
 const light1=new THREE.PointLight(0x7dd3fc,2,30);light1.position.set(4,5,5);scene.add(light1);
-const light2=new THREE.PointLight(0xf472b6,1.5,30);light2.position.set(-5,-2,4);scene.add(light2);
-const light3=new THREE.PointLight(0xfbbf24,1.2,30);light3.position.set(0,-5,3);scene.add(light3);
+const light2=new THREE.PointLight(0xf472b6,isLowPowerDevice?0:1.5,30);light2.position.set(-5,-2,4);scene.add(light2);
+const light3=new THREE.PointLight(0xfbbf24,isLowPowerDevice?0:1.2,30);light3.position.set(0,-5,3);scene.add(light3);
 const crystalMat=new THREE.MeshStandardMaterial({color:0x7dd3fc,emissive:0x1e3a8a,emissiveIntensity:.5,metalness:.8,roughness:.15,flatShading:true});
 crystalMat.userData.baseEmissiveIntensity=.5;
 const crystal=new THREE.Mesh(new THREE.IcosahedronGeometry(1.6,0),crystalMat);scene.add(crystal);
@@ -1195,7 +1146,7 @@ const glowTex=new THREE.CanvasTexture(glowCanvas);
 const glowSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));
 glowSprite.scale.set(7,7,1);scene.add(glowSprite);
 const particlesGeo=new THREE.BufferGeometry();
-const PARTICLE_COUNT = isLowPowerDevice ? 70 : 140;
+const PARTICLE_COUNT = isLowPowerDevice ? 28 : 110;
 const ppositions=new Float32Array(PARTICLE_COUNT*3);
 for(let i=0;i<PARTICLE_COUNT;i++){
 const r=4+Math.random()*6,theta=Math.random()*Math.PI*2,phi=Math.acos(2*Math.random()-1);
@@ -1207,7 +1158,7 @@ particlesGeo.setAttribute('position',new THREE.BufferAttribute(ppositions,3));
 const particlesMat=new THREE.PointsMaterial({color:0x7dd3fc,size:.06,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false});
 const particles=new THREE.Points(particlesGeo,particlesMat);scene.add(particles);
 const starsGeo=new THREE.BufferGeometry();
-const STAR_COUNT = isLowPowerDevice ? 120 : 260;
+const STAR_COUNT = isLowPowerDevice ? 55 : 220;
 const starsPos=new Float32Array(STAR_COUNT*3);
 for(let i=0;i<STAR_COUNT;i++){
 starsPos[i*3]=(Math.random()-.5)*60;
@@ -1219,10 +1170,11 @@ const starsMat=new THREE.PointsMaterial({color:0xffffff,size:.08,transparent:tru
 const stars=new THREE.Points(starsGeo,starsMat);scene.add(stars);
 function applyGraphicsSettings(){
  const g=state.graphics||(state.graphics={});
- const scale=Math.min(1.5,Math.max(.5,Number(g.renderScale)||1));
+ const requestedScale=Math.min(1.5,Math.max(.5,Number(g.renderScale)||1));
+ const scale=Math.min(isLowPowerDevice?0.75:1.25,requestedScale);
  renderer.setPixelRatio(scale);
  renderer.setSize(window.innerWidth,window.innerHeight);
- FRAME_INTERVAL=1000/(Number(g.fps)===60?60:30);
+ FRAME_INTERVAL=1000/((!isLowPowerDevice&&Number(g.fps)===60)?60:30);
  particles.visible=g.particles!==false;
  stars.visible=g.stars!==false;
  glowSprite.visible=g.glow!==false;
@@ -2371,7 +2323,6 @@ if(!data){showToast('⚠️','Пусто','Вставьте код сохран�
 try{
 JSON.parse(data);
 localStorage.setItem(SAVE_KEY,data);
-writeLocalSave(data);
 showToast('📥','Загружено!','Перезагрузка...');
 setTimeout(()=>location.reload(),1000);
 }catch(e){showToast('⚠️','Ошибка','Неверный код сохранения');}
@@ -2751,7 +2702,6 @@ setInterval(()=>{state.totalPlayTime++;},1000);
 setInterval(()=>{generateMiniQuests();checkMiniQuests();},60000);
 }
 init();
-setTimeout(() => { try { save(); } catch (_) {} }, 1800);
 </script>
 </body>
 </html>
