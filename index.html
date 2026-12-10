@@ -1,11 +1,13 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
+
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#080d1b">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>💎 3D Кликер — 2.9.6</title>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="#080d1b" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<title>💎 3D Кликер — 3.0.3</title>
 <style>
 :root{
 --bg-deep:#0a0a1a;--bg-mid:#12122a;
@@ -1187,26 +1189,173 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 @media(max-width:390px){.top{gap:6px!important}.burger-btn{flex-basis:54px!important;width:54px!important}.score-box{padding-left:10px!important;padding-right:10px!important}.menu-item{font-size:9px!important;gap:5px!important}.menu-item .mi-icon{width:16px!important;flex-basis:16px!important}}
 @media(max-height:650px) and (max-width:800px){.top .score-box,.top .burger-btn{min-height:49px!important}.menu{max-height:calc(100dvh - var(--safe-top) - 70px)!important}.bottom{max-height:48dvh!important}}
 
+
+.task-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px;padding:4px;border:1px solid var(--glass-border);border-radius:13px;background:rgba(4,10,24,.45)}
+.task-tab{min-width:0;padding:10px 8px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text-dim);font:inherit;font-size:12px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.task-tab.active{color:var(--text);border-color:rgba(125,211,252,.28);background:linear-gradient(135deg,rgba(56,189,248,.18),rgba(168,85,247,.16));box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.task-tab-badge{display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;margin-left:4px;padding:0 5px;border-radius:9px;background:rgba(125,211,252,.16);color:#bae6fd;font-size:10px}
+.task-tab-content[hidden]{display:none!important}
+
+/* ===== 3.0.1: REBUILT BOTTOM CONTROL DECK ===== */
+.bottom{
+  width:min(760px,calc(100vw - 24px))!important;
+  max-width:760px!important;
+  max-height:min(48dvh,470px)!important;
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:9px!important;
+  margin:0 auto!important;
+  padding:12px 13px max(11px,env(safe-area-inset-bottom))!important;
+  border:1px solid rgba(115,210,255,.25)!important;
+  border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(34,211,238,.12),transparent 42%),
+    linear-gradient(155deg,rgba(10,25,48,.97),rgba(6,13,28,.98))!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.48),0 0 32px rgba(34,211,238,.08),inset 0 1px 0 rgba(255,255,255,.09)!important;
+  backdrop-filter:blur(20px) saturate(1.35);
+  -webkit-backdrop-filter:blur(20px) saturate(1.35);
+}
+.crystal-integrity{
+  width:100%;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:7px 12px!important;
+  margin:0!important;
+  padding:10px 12px!important;
+  border:1px solid rgba(103,232,249,.22)!important;
+  border-radius:17px!important;
+  background:linear-gradient(110deg,rgba(8,38,57,.8),rgba(13,28,49,.86))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 7px 18px rgba(0,0,0,.18);
+}
+.crystal-integrity-head{grid-column:1/-1;margin:0!important;align-items:center}
+.crystal-integrity-title{gap:9px!important}
+.crystal-health-icon{width:29px!important;height:29px!important;flex-basis:29px!important;font-size:15px!important}
+.crystal-integrity-title strong{font-size:9px!important;letter-spacing:1.2px!important}
+.crystal-integrity-title small{font-size:9px!important;opacity:.72}
+.crystal-integrity-bg{grid-column:1/-1;height:8px!important;margin:0!important;background:rgba(1,8,19,.8)!important}
+.crystal-repair-btn{
+  grid-column:2;grid-row:2;
+  width:auto!important;min-width:106px;min-height:31px!important;
+  margin:0!important;padding:6px 10px!important;
+  border-radius:10px!important;
+  font-size:9px!important;letter-spacing:.7px!important;
+  background:linear-gradient(105deg,rgba(22,163,74,.28),rgba(8,145,178,.3))!important;
+  white-space:nowrap;
+}
+.crystal-repair-btn span{font-size:10px!important}
+.crystal-integrity-bg{grid-row:3}
+.hint{
+  min-height:13px!important;
+  margin:0!important;
+  text-align:center;
+  font-size:9px!important;
+  letter-spacing:1.5px!important;
+  color:#9bbbdc!important;
+}
+.game-version{
+  position:absolute;
+  right:18px;
+  bottom:calc(100% + 5px);
+  margin:0!important;
+  font-size:8px!important;
+  opacity:.65;
+}
+.upgrades{
+  width:100%!important;
+  max-width:none!important;
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:7px!important;
+  margin:0!important;
+}
+.upgrades::before{
+  content:"МОДУЛИ КРИСТАЛЛА  /  УЛУЧШЕНИЯ";
+  grid-column:1/-1;
+  padding:2px 3px 1px!important;
+  color:#8db6dc!important;
+  font-size:8px!important;
+  letter-spacing:1.7px!important;
+  text-align:left!important;
+}
+.upg-btn{
+  min-height:54px!important;
+  height:auto!important;
+  padding:7px 4px!important;
+  border-radius:13px!important;
+  border:1px solid rgba(120,174,226,.2)!important;
+  background:linear-gradient(150deg,rgba(28,52,81,.94),rgba(12,27,48,.98))!important;
+  box-shadow:0 5px 13px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  font-size:9px!important;
+  line-height:1.18!important;
+  text-align:center;
+}
+.upg-btn::before{font-size:14px!important;margin-bottom:3px!important}
+.upg-btn .cost{margin-top:4px!important;font-size:9px!important;color:#ffd98b!important}
+.upg-btn:disabled{opacity:.36!important;filter:saturate(.5)}
+.more-upgrades-btn{
+  min-height:31px!important;
+  margin:0!important;
+  border-radius:11px!important;
+  border:1px solid rgba(103,232,249,.2)!important;
+  background:rgba(23,54,78,.52)!important;
+  color:#b9eaff!important;
+  font-size:9px!important;
+  letter-spacing:.8px;
+}
+@media(max-width:600px){
+  .bottom{
+    width:calc(100vw - 16px)!important;
+    max-height:min(48dvh,430px)!important;
+    gap:7px!important;
+    padding:9px 9px max(8px,env(safe-area-inset-bottom))!important;
+    border-radius:19px!important;
+  }
+  .crystal-integrity{padding:8px 9px!important;gap:6px 8px!important;border-radius:14px!important}
+  .crystal-integrity-title strong{font-size:8px!important}
+  .crystal-integrity-title small{font-size:8px!important}
+  .crystal-health-values b{font-size:10px!important}
+  .crystal-health-values em{font-size:8px!important}
+  .crystal-repair-btn{min-width:92px!important;min-height:29px!important;padding:5px 7px!important;font-size:8px!important}
+  .crystal-repair-btn span{font-size:9px!important}
+  .upgrades{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+  .upg-btn{min-height:49px!important;padding:5px 2px!important;font-size:8px!important;border-radius:10px!important}
+  .upg-btn::before{font-size:12px!important;margin-bottom:2px!important}
+  .upg-btn .cost{font-size:8px!important}
+  .game-version{right:12px;font-size:7px!important}
+}
+@media(max-width:380px){
+  .upgrades{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .bottom{max-height:50dvh!important}
+  .crystal-integrity-title small{display:none}
+}
+@media(max-height:700px){
+  .bottom{max-height:43dvh!important;gap:5px!important;padding-top:7px!important}
+  .upg-btn{min-height:43px!important}
+}
+
 </style>
 </head>
 <body>
-<canvas id="canvas3d"></canvas><div id="fpsCounter" aria-live="off">FPS: --</div>
+<canvas id="canvas3d"></canvas><div aria-live="off" id="fpsCounter">FPS: --</div>
 <div class="meditation-overlay" id="meditationOverlay"></div>
 <div class="time-indicator" id="timeIndicator">🌙</div>
-
 <div class="boss-bar" id="bossBar">
 <div class="boss-header"><span id="bossName">💀 БОСС</span><span id="bossHpText">0 / 0</span></div>
 <div class="boss-hp-bg"><div class="boss-hp-fill" id="bossHpFill" style="width:100%"></div></div>
 </div>
-<div class="menu" id="mainMenu" aria-label="Главное меню">
+<div aria-label="Главное меню" class="menu" id="mainMenu">
 <div class="menu-wallet"><span class="menu-wallet-icon">💎</span><span><small>ВАШ БАЛАНС</small><strong id="menuCrystalCount">0</strong></span><span class="menu-wallet-label">КРИСТАЛЛЫ</span></div>
 <button class="menu-item" data-panel="notificationsPanel"><span class="mi-icon">🔔</span>Журнал уведомлений<span class="mi-badge hidden" id="notificationBadge">0</span></button>
-<button class="menu-item" data-panel="questsPanel"><span class="mi-icon">📋</span>Квесты<span class="mi-badge hidden" id="questBadge">0</span></button>
-<button class="menu-item" data-panel="miniQuestsPanel"><span class="mi-icon">⚡</span>Мини-задания<span class="mi-badge hidden" id="miniQuestBadge">0</span></button>
+<button class="menu-item" data-panel="questsPanel"><span class="mi-icon">📋</span>Задания<span class="mi-badge hidden" id="questBadge">0</span></button>
 <button class="menu-item" data-panel="achievementsPanel"><span class="mi-icon">🏆</span>Достижения<span class="mi-badge hidden" id="achBadgeMenu">0</span></button>
 <button class="menu-item" data-panel="chestsPanel"><span class="mi-icon">🧰</span>Сундуки</button>
 <button class="menu-item" data-panel="petsPanel"><span class="mi-icon">🐾</span>Питомцы</button>
 <button class="menu-item" data-panel="artifactsPanel"><span class="mi-icon">🧿</span>Артефакты</button>
+<button class="menu-item" data-panel="crystalPathPanel"><span class="mi-icon">🧭</span>Путь кристалла<span class="mi-badge hidden" id="crystalPathBadge">0</span></button>
 <button class="menu-item" data-panel="trophiesPanel"><span class="mi-icon">🏅</span>Трофеи боссов</button>
 <button class="menu-item" data-panel="talentsPanel"><span class="mi-icon">✨</span>Таланты<span class="mi-badge hidden" id="talentBadge">0</span></button>
 <button class="menu-item" data-panel="dailyPanel"><span class="mi-icon">🎁</span>Награда<span class="mi-badge hidden" id="dailyBadgeMenu">!</span></button>
@@ -1218,27 +1367,25 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 <button class="menu-item" data-panel="statsPanel"><span class="mi-icon">📊</span>Статистика</button>
 <button class="menu-item" data-panel="exportPanel"><span class="mi-icon">💾</span>Сохранение</button>
 <button class="menu-item" id="soundMenuItem"><span class="mi-icon">🔊</span><span id="soundMenuText">Звук вкл</span></button>
-<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#06b6d4">2.9.6</span></button>
+<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#06b6d4">2.9.9</span></button>
 <button class="menu-item" data-panel="settingsPanel"><span class="mi-icon">⚙️</span>Настройки</button>
 </div>
-
 <div class="ui">
 <div class="top">
 <div class="score-box"><div class="score-label"><span class="score-gem">✦</span> КРИСТАЛЛЫ <span class="score-live">● LIVE</span></div><div class="score-main-row"><div class="score-value" id="score">0</div><span class="score-unit">💎</span></div></div>
-<button class="burger-btn" id="burgerBtn" type="button" aria-label="Открыть меню" aria-controls="mainMenu" aria-expanded="false"><span class="burger-lines"><i></i><i></i><i></i></span><span class="burger-caption">МЕНЮ</span><span class="badge hidden" id="burgerBadge">0</span></button>
+<button aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню" class="burger-btn" id="burgerBtn" type="button"><span class="burger-lines"><i></i><i></i><i></i></span><span class="burger-caption">МЕНЮ</span><span class="badge hidden" id="burgerBadge">0</span></button>
 </div>
 <div class="bottom">
-<div class="crystal-integrity" id="crystalIntegrity" role="group" aria-label="Здоровье кристалла">
-  <div class="crystal-integrity-head">
-    <span class="crystal-integrity-title"><span class="crystal-health-icon">💎</span><span><strong>ЗДОРОВЬЕ КРИСТАЛЛА</strong><small>Защитный барьер ядра</small></span></span>
-    <span class="crystal-health-values"><b id="crystalHpText">100 / 100</b><em id="crystalHpPercent">100%</em></span>
-  </div>
-  <div class="crystal-integrity-bg"><div class="crystal-integrity-fill" id="crystalHpFill"></div></div>
-  <button class="crystal-repair-btn" id="crystalRepairBtn" type="button" onclick="repairCrystal()" aria-label="Восстановить здоровье кристалла">✚ ВОССТАНОВИТЬ ЗДОРОВЬЕ <span id="crystalRepairCost">25 💎</span></button>
+<div aria-label="Здоровье кристалла" class="crystal-integrity" id="crystalIntegrity" role="group">
+<div class="crystal-integrity-head">
+<span class="crystal-integrity-title"><span class="crystal-health-icon">💎</span><span><strong>ЗДОРОВЬЕ КРИСТАЛЛА</strong><small>Защитный барьер ядра</small></span></span>
+<span class="crystal-health-values"><b id="crystalHpText">100 / 100</b><em id="crystalHpPercent">100%</em></span>
 </div>
-
+<div class="crystal-integrity-bg"><div class="crystal-integrity-fill" id="crystalHpFill"></div></div>
+<button aria-label="Восстановить здоровье кристалла" class="crystal-repair-btn" id="crystalRepairBtn" onclick="repairCrystal()" type="button">✚ РЕМОНТ <span id="crystalRepairCost">25 💎</span></button>
+</div>
 <div class="hint" id="hint">Тапай по кристаллу 👆</div>
-<div class="game-version" aria-label="Версия игры">💠 КЛИКЕР <span id="gameVersion">v2.9.6</span></div>
+<div aria-label="Версия игры" class="game-version">💠 КЛИКЕР <span id="gameVersion">v2.9.7</span></div>
 <div class="upgrades">
 <button class="upg-btn" id="upgPower">Сила +1<span class="cost" id="costPower">10</span></button>
 <button class="upg-btn" id="upgAuto">Авто +1/с<span class="cost" id="costAuto">50</span></button>
@@ -1253,13 +1400,11 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 <button class="upg-btn extra-upgrade" id="upgArtifact">Шанс артефакта +5%<span class="cost" id="costArtifact">5K</span></button>
 <button class="upg-btn extra-upgrade" id="upgVitality">Здоровье +25<span class="cost" id="costVitality">3K</span></button>
 </div>
-<button class="more-upgrades-btn" id="moreUpgradesBtn" type="button" aria-expanded="false">Показать все улучшения <span id="moreUpgradesArrow">⌄</span></button>
+<button aria-expanded="false" class="more-upgrades-btn" id="moreUpgradesBtn" type="button">Показать все улучшения <span id="moreUpgradesArrow">⌄</span></button>
 </div>
 </div>
-
-
 <div class="panel devlog-panel" id="devlogPanel">
-<h3>📜 Блог разработки <button class="close-btn" data-close>✕</button></h3>
+<h3>📜 Блог разработки <button class="close-btn" data-close="">✕</button></h3>
 <div class="devlog-intro"><div class="devlog-kicker">ИСТОРИЯ ПРОЕКТА</div><div class="devlog-headline">От первого клика до Neon Arcade</div><p>Все основные изменения, которые мы обсуждали и вносили в этой переписке, собраны по порядку.</p></div>
 <div class="devlog-timeline">
 <article class="devlog-entry"><div class="devlog-date">ЭТАП 01 · ОСНОВА</div><h4>Первый апгрейд игрового цикла</h4><ul><li>Удалены звук, шкала, плашка и множитель Овердрайва ×3.</li><li>Исправлено наложение элементов интерфейса на телефонах.</li><li>Обновлён интерфейс, добавлено управление видимостью нижней панели улучшений.</li></ul></article>
@@ -1273,76 +1418,130 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 <article class="devlog-entry"><div class="devlog-date">ЭТАП 09 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.6</div><h4>Глубокая оптимизация игрового ядра</h4><ul><li>Убрана полная перерисовка содержимого сундуков при каждом обновлении интерфейса: теперь обновляется только доступность кнопок.</li><li>Удалена дублирующая периодическая проверка мини-квестов.</li><li>Снижена нагрузка на GPU за счёт адаптивного ограничения плотности пикселей на мобильных и настольных устройствах.</li><li>Уменьшено количество повторных вычислений в цикле частиц и обновлении положения босса.</li><li>Сохранены игровые механики и формат сохранений версии 16.</li></ul></article>
 <article class="devlog-entry"><div class="devlog-date">ЭТАП 10 · ТЕКУЩЕЕ ОБНОВЛЕНИЕ 2.7</div><h4>Ремонт кристалла и уникальные боссы</h4><ul><li>Добавлена кнопка восстановления здоровья кристалла: за кристаллы можно вернуть 35% максимального здоровья.</li><li>Стоимость ремонта рассчитывается от максимального здоровья; кнопка показывает цену и блокируется при полном здоровье или нехватке средств.</li><li>Боссы получили отдельные имена и узнаваемые 3D-силуэты: Тёмный кристалл, Хаос, Пожиратель, Дракон, Змея, Повелитель грозы, Демон пламени и Ледяной голем.</li><li>Внешность босса соответствует его названию и меняется при появлении следующего противника.</li><li>Сохранения версии 16 остаются совместимыми.</li></ul></article>
 <article class="devlog-entry"><div class="devlog-date">ЭТАП 11 · ВЕРСИЯ 2.8</div><h4>Прогрессивная стоимость ремонта</h4><ul><li>Цена восстановления здоровья кристалла теперь растёт вместе с игровым прогрессом.</li><li>За каждого побеждённого босса стоимость увеличивается на 15% от базовой цены.</li><li>Каждое перерождение дополнительно повышает стоимость ремонта на 50% от базовой цены.</li><li>Текущая цена автоматически обновляется на кнопке и проверяется при покупке.</li><li>Формат сохранений не изменён.</li></ul></article>
-<article class="devlog-entry"><div class="devlog-date">ЭТАП 12 · ВЕРСИЯ 2.9 · 09.12.2026</div><h4>Глобальный фикс и оптимизация</h4><ul><li>Показатель комбо убран из табло, игровая механика комбо сохранена.</li><li>Исправлена адаптивная компоновка счётчика и нижней панели, чтобы подписи не накладывались.</li><li>Исправлен момент появления босса: первый удар больше не может мгновенно уничтожить только что появившегося противника.</li><li>Максимальное разрешение рендера ограничено 150%; улучшены графические профили без чрезмерного роста нагрузки.</li><li>Добавлен счётчик фактически отрисованных кадров в секунду.</li><li>Убраны повторные дорогие вычисления бонусов в обработчике каждого клика.</li></ul></article>
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 12 · ВЕРСИЯ 2.9</div><h4>Глобальный фикс и оптимизация</h4><ul><li>Показатель комбо убран из табло, игровая механика комбо сохранена.</li><li>Исправлена адаптивная компоновка счётчика и нижней панели, чтобы подписи не накладывались.</li><li>Исправлен момент появления босса: первый удар больше не может мгновенно уничтожить только что появившегося противника.</li><li>Максимальное разрешение рендера ограничено 150%; улучшены графические профили без чрезмерного роста нагрузки.</li><li>Добавлен счётчик фактически отрисованных кадров в секунду.</li><li>Убраны повторные дорогие вычисления бонусов в обработчике каждого клика.</li></ul></article>
 
- <article class="devlog-entry">
-  <div class="devlog-date">ЭТАП 13 · ВЕРСИЯ 2.9.1 · 09.12.2026</div>
-  <h4>Мобильный HUD и качество кристалла</h4>
-  <ul>
-   <li>Переставлены мобильные индикаторы FPS и здоровья кристалла, скорректированы подсказка и номер версии.</li>
-   <li>Уплотнено бургер-меню; добавлен переключатель отображения FPS.</li>
-   <li>Расширен диапазон настройки рендера до 200% с безопасным ограничением эффективной плотности на мобильных устройствах.</li>
-   <li>Уточнена геометрия кристалла и уменьшена непрозрачность внешней оболочки.</li>
-  </ul>
- </article>
- <article class="devlog-entry">
-  <div class="devlog-date">ЭТАП 14 · ВЕРСИЯ 2.9.2 · 10.12.2026</div>
-  <h4>Выравнивание нижнего табло</h4>
-  <ul>
-   <li>Исправлено расположение блока здоровья кристалла, который мог попадать внутрь кнопки «Показать все улучшения».</li>
-   <li>Выровнены элементы нижней панели и разграничены области кнопки и индикатора здоровья.</li>
-  </ul>
- </article>
- <article class="devlog-entry">
-  <div class="devlog-date">ДОПОЛНЕНИЕ 2.9.5 · 10.12.2026</div>
-  <h4>Усложнение боссов</h4>
-  <ul>
-   <li>Базовое здоровье босса повышено до 43.</li>
-   <li>Рост здоровья с уровнем ускорен до множителя 1,24.</li>
-   <li>Усилены атаки и сокращены интервалы между ними на высоких уровнях.</li>
-  </ul>
- </article>
- <article class="devlog-entry devlog-current">
-  <div class="devlog-date">ПРОВЕРКА И ИСПРАВЛЕНИЯ · 10.12.2026</div>
-  <h4>Аудит ошибок, меню и боссов</h4>
-  <ul>
-   <li>Исправлено закрытие окон клавишей Esc: теперь корректно снимается класс затемнения фона.</li>
-   <li>Клавиша Esc закрывает открытое меню и панели; меню закрывается также нажатием вне его области.</li>
-   <li>Добавлены доступные состояния главной кнопки меню для экранных дикторов.</li>
-   <li>Звук в главном меню переключается с одновременным закрытием меню.</li>
-   <li>Укреплена обработка здоровья босса: исключён отрицательный остаток HP и игнорируется некорректный урон.</li>
-   <li>При победе над боссом сбрасывается таймер его следующей атаки.</li>
-  </ul>
- </article>
-</div>
-<article class="devlog-entry"><div class="devlog-date">ЭТАП 13 · ВЕРСИЯ 2.9.1 · 09.12.2026</div><h4>Адаптация интерфейса и графики</h4><ul><li>Мобильный счётчик FPS перенесён ниже счётчика кристаллов, полоса здоровья опущена для исключения пересечений.</li><li>Нижняя подпись версии возвращена в поток интерфейса и больше не перекрывает текст.</li><li>Бургер-меню стало компактнее: две колонки, меньшие отступы и сохранён доступ ко всем разделам.</li><li>В настройках добавлено включение и отключение счётчика FPS с сохранением выбора.</li><li>Предел настройки рендера повышен до 200%; фактическая плотность пикселей ограничивается отдельно на телефонах.</li><li>Улучшена огранка кристалла: уровни детализации теперь действительно меняют геометрию, а мутный внешний контур ослаблен.</li></ul></article>
-<article class="devlog-entry"><div class="devlog-date">ДОПОЛНЕНИЕ К ВЕРСИИ 2.9.1 · 10.12.2026</div><h4>Даты релизов и баланс боссов</h4><ul><li>В блог добавлены календарные даты для последних обновлений 2.9 и 2.9.1.</li><li>Здоровье боссов увеличено примерно на 8,6%: базовое значение выросло с 35 до 38.</li><li>Рост здоровья с уровнем босса и остальные параметры боя сохранены, чтобы усиление оставалось умеренным.</li></ul></article>
-<article class="devlog-entry"><div class="devlog-date">ЭТАП 14 · ВЕРСИЯ 2.9.2 · 10.12.2026</div><h4>Выравнивание нижнего табло</h4><ul><li>Здоровье кристалла возвращено в нормальный поток нижней панели: блок больше не позиционируется поверх кнопки «Показать все улучшения».</li><li>Элементы нижнего табло выровнены по общей ширине и центральной оси, устранены конфликтующие смещения на мобильных экранах.</li><li>Кнопка раскрытия улучшений получила стабильную высоту и отдельное место в компоновке.</li></ul></article>
-<article class="devlog-entry"><div class="devlog-date">ЭТАП 15 · ВЕРСИЯ 2.9.5 · 10.12.2026</div><h4>Полная переработка интерфейса телефона</h4><ul><li>Переработана мобильная компоновка игрового экрана: верхняя и нижняя зоны получили более чёткое разделение и адаптацию под безопасные области экрана.</li><li>Заново выстроены позиции здоровья кристалла, подсказки, версии игры, панели улучшений и кнопки «Показать все улучшения» — элементы не должны перекрывать друг друга.</li><li>Панель улучшений на телефонах получила компактную сетку и отдельную прокрутку, чтобы длинный список не вытеснял остальные элементы HUD.</li><li>Упрощены мобильные CSS-эффекты и переходы: уменьшено использование размытия, теней и лишних визуальных перерасчётов для более лёгкой отрисовки интерфейса.</li><li>Сохранены механики игры, баланс и совместимость сохранений версии 16.</li></ul></article>
-<article class="devlog-entry"><div class="devlog-date">ДОПОЛНЕНИЕ К ВЕРСИИ 2.9.5 · 10.12.2026</div><h4>Усложнение боссов</h4><ul><li>Базовое здоровье боссов увеличено с 38 до 43.</li><li>Здоровье последующих боссов теперь растёт немного быстрее: коэффициент за уровень повышен с 1,22 до 1,24.</li><li>Атаки боссов стали сильнее, а интервалы между ними немного короче.</li><li>Награда за победу продолжает рассчитываться от максимального здоровья босса; остальные механики и совместимость сохранений версии 16 сохранены.</li></ul></article>
- <article class="devlog-entry">
-  <div class="devlog-date">ЭТАП 16 · ВЕРСИЯ 2.9.6 · 10.12.2026</div><h4>Оптимизация и исправления</h4><ul><li>Снижена нагрузка на графический рендер: оптимизирован масштаб изображения и частота кадров по умолчанию для новых сохранений.</li><li>Уменьшена частота обновления интерфейса без изменения скорости игровой симуляции.</li><li>Изменение размера окна теперь обрабатывается через один отложенный кадр, без повторного пересоздания модели босса.</li><li>Исправлено отображение версии игры: стартовый экран, HUD и заголовок используют единый номер 2.9.6.</li></ul>
-  <h4>Переработка мобильного интерфейса</h4>
-  <ul>
-   <li>Переработаны позиции элементов игрового экрана для телефонной версии.</li>
-   <li>Оптимизированы стили и компоновка интерфейса для узких и коротких экранов.</li>
-   <li>Улучшено разделение нижнего табло, индикаторов и кнопок управления.</li>
-  </ul>
- </article>
-<div class="devlog-foot">Для ранних этапов точные календарные даты в истории проекта не сохранились; они не подменены предположительными датами. Даты 2.9, 2.9.1 и дополнения указаны по доступной истории файлов и текущему обновлению.</div>
-</div>
 
+
+<article class="devlog-entry">
+<div class="devlog-date">ПРОВЕРКА И ИСПРАВЛЕНИЯ</div>
+<h4>Аудит ошибок, меню и боссов</h4>
+<ul>
+<li>Исправлено закрытие окон клавишей Esc: теперь корректно снимается класс затемнения фона.</li>
+<li>Клавиша Esc закрывает открытое меню и панели; меню закрывается также нажатием вне его области.</li>
+<li>Добавлены доступные состояния главной кнопки меню для экранных дикторов.</li>
+<li>Звук в главном меню переключается с одновременным закрытием меню.</li>
+<li>Укреплена обработка здоровья босса: исключён отрицательный остаток HP и игнорируется некорректный урон.</li>
+<li>При победе над боссом сбрасывается таймер его следующей атаки.</li>
+</ul>
+</article>
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 13 · ВЕРСИЯ 2.9.1</div><h4>Адаптация интерфейса и графики</h4><ul><li>Мобильный счётчик FPS перенесён ниже счётчика кристаллов, полоса здоровья опущена для исключения пересечений.</li><li>Нижняя подпись версии возвращена в поток интерфейса и больше не перекрывает текст.</li><li>Бургер-меню стало компактнее: две колонки, меньшие отступы и сохранён доступ ко всем разделам.</li><li>В настройках добавлено включение и отключение счётчика FPS с сохранением выбора.</li><li>Предел настройки рендера повышен до 200%; фактическая плотность пикселей ограничивается отдельно на телефонах.</li><li>Улучшена огранка кристалла: уровни детализации теперь действительно меняют геометрию, а мутный внешний контур ослаблен.</li></ul></article><article class="devlog-entry"><div class="devlog-date">ДОПОЛНЕНИЕ К ВЕРСИИ 2.9.1</div><h4>Даты релизов и баланс боссов</h4><ul><li>В блог добавлены календарные даты для последних обновлений 2.9 и 2.9.1.</li><li>Здоровье боссов увеличено примерно на 8,6%: базовое значение выросло с 35 до 38.</li><li>Рост здоровья с уровнем босса и остальные параметры боя сохранены, чтобы усиление оставалось умеренным.</li></ul></article><article class="devlog-entry"><div class="devlog-date">ЭТАП 14 · ВЕРСИЯ 2.9.2</div><h4>Выравнивание нижнего табло</h4><ul><li>Здоровье кристалла возвращено в нормальный поток нижней панели: блок больше не позиционируется поверх кнопки «Показать все улучшения».</li><li>Элементы нижнего табло выровнены по общей ширине и центральной оси, устранены конфликтующие смещения на мобильных экранах.</li><li>Кнопка раскрытия улучшений получила стабильную высоту и отдельное место в компоновке.</li></ul></article><article class="devlog-entry"><div class="devlog-date">ЭТАП 15 · ВЕРСИЯ 2.9.5</div><h4>Полная переработка интерфейса телефона</h4><ul><li>Переработана мобильная компоновка игрового экрана: верхняя и нижняя зоны получили более чёткое разделение и адаптацию под безопасные области экрана.</li><li>Заново выстроены позиции здоровья кристалла, подсказки, версии игры, панели улучшений и кнопки «Показать все улучшения» — элементы не должны перекрывать друг друга.</li><li>Панель улучшений на телефонах получила компактную сетку и отдельную прокрутку, чтобы длинный список не вытеснял остальные элементы HUD.</li><li>Упрощены мобильные CSS-эффекты и переходы: уменьшено использование размытия, теней и лишних визуальных перерасчётов для более лёгкой отрисовки интерфейса.</li><li>Сохранены механики игры, баланс и совместимость сохранений версии 16.</li></ul></article><article class="devlog-entry"><div class="devlog-date">ДОПОЛНЕНИЕ К ВЕРСИИ 2.9.5</div><h4>Усложнение боссов</h4><ul><li>Базовое здоровье боссов увеличено с 38 до 43.</li><li>Здоровье последующих боссов теперь растёт немного быстрее: коэффициент за уровень повышен с 1,22 до 1,24.</li><li>Атаки боссов стали сильнее, а интервалы между ними немного короче.</li><li>Награда за победу продолжает рассчитываться от максимального здоровья босса; остальные механики и совместимость сохранений версии 16 сохранены.</li></ul></article><article class="devlog-entry">
+<div class="devlog-date">ЭТАП 16 · ВЕРСИЯ 2.9.6</div><h4>Оптимизация и исправления</h4><ul><li>Снижена нагрузка на графический рендер: оптимизирован масштаб изображения и частота кадров по умолчанию для новых сохранений.</li><li>Уменьшена частота обновления интерфейса без изменения скорости игровой симуляции.</li><li>Изменение размера окна теперь обрабатывается через один отложенный кадр, без повторного пересоздания модели босса.</li><li>Исправлено отображение версии игры: стартовый экран, HUD и заголовок используют единый номер 2.9.6.</li></ul>
+<h4>Переработка мобильного интерфейса</h4>
+<ul>
+<li>Переработаны позиции элементов игрового экрана для телефонной версии.</li>
+<li>Оптимизированы стили и компоновка интерфейса для узких и коротких экранов.</li>
+<li>Улучшено разделение нижнего табло, индикаторов и кнопок управления.</li>
+</ul>
+</article><article class="devlog-entry">
+<div class="devlog-date">ЭТАП 17 · ВЕРСИЯ 2.9.7</div>
+<h4>Техническая оптимизация и исправления</h4>
+<ul>
+<li>Добавлено более точное определение устройств с ограниченными ресурсами по типу экрана, числу ядер и доступной памяти.</li>
+<li>Для слабых устройств снижен предел плотности пикселей рендера и выбран энергосберегающий режим WebGL.</li>
+<li>Переработаны графические профили: низкий режим уменьшает масштаб рендера и отключает декоративные частицы и звёзды; средний режим снижает нагрузку; высокий сохраняет повышенную детализацию.</li>
+<li>Исправлено применение детализации кристалла при выборе графического профиля; перестроение геометрии при перетаскивании настройки ограничено одним разом на кадр.</li>
+<li>Переключатель сглаживания теперь сразу сохраняет настройку. Поскольку WebGL-сглаживание задаётся при создании контекста, для применения требуется перезапуск игры.</li>
+<li>Улучшено сохранение при скрытии страницы и закрытии игры; отложенное автосохранение не создаёт лишний повторный вызов.</li>
+<li>Ключ и формат сохранения не менялись (версия данных 16): существующий прогресс, покупки и разблокировки остаются совместимыми.</li>
+</ul>
+</article><article class="devlog-entry">
+<div class="devlog-date">ЭТАП 18 · ВЕРСИЯ 2.9.8</div>
+<h4>Единый раздел заданий и баланс прокачки</h4>
+<ul>
+<li>Ежедневные квесты и мини-задания на 4 часа объединены в одном окне с отдельными вкладками; прогресс, таймеры и награды остались независимыми.</li>
+<li>В главном меню вместо двух пунктов добавлен единый раздел «Задания».</li>
+<li>Смягчён рост стоимости следующих уровней улучшений; цены, уже записанные в сохранении, не пересчитываются.</li>
+<li>Исправлена формула престижа: первое очко соответствует порогу в 1 000 000 кристаллов.</li>
+<li>Перерождение сбрасывает обычные улучшения и их цены, после чего постоянные бонусы магазина престижа и таланты применяются заново без повторного накопления эффектов.</li>
+<li>Перед перерождением показывается подтверждение с перечнем сбрасываемого и сохраняемого прогресса.</li>
+<li>Ключ сохранения и формат данных не менялись; сохранения версии 2.9.7 совместимы.</li>
+</ul>
+</article><article class="devlog-entry">
+<div class="devlog-date">ЭТАП 19 · ВЕРСИЯ 2.9.9</div>
+<h4>Прокачка питомцев и разные атаки боссов</h4>
+<ul>
+<li>Повторное получение уже открытого питомца теперь повышает его уровень до 5-го; повтор на максимальном уровне даёт компенсацию кристаллами.</li>
+<li>Уровень питомца отображается в коллекции и усиливает бонус выбранного компаньона.</li>
+<li>Добавлена нормализация уровней питомцев в старых сохранениях: значения ограничиваются диапазоном 1–5.</li>
+<li>Атаки боссов разделены на три типа: обычный кристальный луч, усиленный тяжёлый разлом и быстрый импульс; у них разные урон, интервалы и визуальные эффекты.</li>
+<li>Ключ сохранения и версия формата данных сохранены; существующий прогресс остаётся совместимым.</li>
+</ul>
+</article><article class="devlog-entry">
+<div class="devlog-date">ЭТАП 20 · ВЕРСИЯ 3.0.0</div>
+<h4>Путь кристалла — награды за победы над боссами</h4>
+<ul>
+<li>Добавлен новый раздел «Путь кристалла» с цепочкой постоянных достижений за победы над боссами.</li>
+<li>Открыты шесть рубежей: 1, 5, 10, 25, 50 и 100 побеждённых боссов.</li>
+<li>За достижение каждого рубежа можно отдельно забрать награду: от 500 до 125 000 кристаллов.</li>
+<li>Размер наград учитывает множитель престижа.</li>
+<li>Прогресс рубежей и уже полученные награды сохраняются и не сбрасываются при перерождении.</li>
+<li>Добавлен индикатор доступных наград; прогресс раздела обновляется после победы над боссом.</li>
+<li>Сохранения обновлены до версии данных 17; прежний ключ сохранения сохранён, старые данные автоматически дополняются новыми полями.</li>
+</ul>
+</article><article class="devlog-entry">
+<div class="devlog-date">ЭТАП 21 · ВЕРСИЯ 3.0.1</div>
+<h4>Динамическая стоимость ремонта и обновлённое нижнее табло</h4>
+<ul>
+<li>Переработан расчёт стоимости восстановления здоровья: цена растёт вместе с прокачкой максимального здоровья, уровнем босса, числом побед над боссами и уровнем престижа.</li>
+<li>Нижнее табло получило новый компактный интерфейс в стиле панели управления кристаллом.</li>
+<li>Блок здоровья и восстановления отделён от панели улучшений; кнопка ремонта стала компактнее.</li>
+<li>Кнопки улучшений собраны в адаптивную сетку, обновлены фон, рамки, отступы и подсветка.</li>
+<li>Добавлена адаптация нижней панели для небольших экранов и мобильных устройств.</li>
+<li>Сохранены ключ и формат сохранений, чтобы продолжить игру с прежним прогрессом.</li>
+</ul>
+</article><article class="devlog-entry">
+<div class="devlog-date">ЭТАП 22 · ВЕРСИЯ 3.0.2</div>
+<h4>Восемь боссов — восемь уникальных способностей</h4>
+<ul>
+<li>Восемь архетипов боссов закреплены за отдельными 3D-силуэтами: кристальный разрушитель, хаотичный страж, пожиратель энергии, огненный дракон, ядовитый змей, повелитель грозы, демон ярости и ледяной голем.</li>
+<li>Раскалывание кристалла вызывает дополнительный удар осколками, а босс хаоса проводит быструю двойную атаку.</li>
+<li>Пожиратель энергии восстанавливает часть своего здоровья; огненный дракон накладывает горение, а змей — периодический яд.</li>
+<li>Повелитель грозы вызывает цепную молнию, демон ярости ускоряет и усиливает атаки ниже половины здоровья.</li>
+<li>Ледяной голем наносит более тяжёлый удар, но атакует медленнее.</li>
+<li>Сохранены ключ сохранения и версия данных 17: прежний прогресс и награды не сбрасываются.</li>
+</ul>
+</article><article class="devlog-entry devlog-current">
+<div class="devlog-date">ЭТАП 23 · ВЕРСИЯ 3.0.3</div>
+<h4>Исправления мини-заданий и оффлайн-дохода</h4>
+<ul>
+<li>Исправлена проверка мини-заданий в объединённом окне «Задания»: обращение к удалённой панели больше не вызывает ошибку JavaScript при выполнении задания.</li>
+<li>Исправлен повторный расчёт оффлайн-дохода: уже обработанный временной интервал больше не начисляется повторно после переключения вкладки.</li>
+<li>Проведена статическая проверка структуры HTML и синтаксиса JavaScript; устранены найденные ошибки.</li>
+<li>Ключ сохранения, версия данных 17, игровой прогресс, покупки и разблокировки сохранены.</li>
+</ul>
+</article></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
 <div class="overlay-bg" id="overlayBg"></div>
-
-
 <div class="panel" id="notificationsPanel">
-<h3>🔔 Журнал уведомлений <button class="close-btn" data-close>✕</button></h3>
+<h3>🔔 Журнал уведомлений <button class="close-btn" data-close="">✕</button></h3>
 <div class="notification-actions"><button class="notification-clear" id="clearNotificationsBtn">Очистить журнал</button></div>
 <div id="notificationsContent"></div>
 </div>
-
 <div class="panel" id="settingsPanel">
-<h3>⚙️ Настройки <button class="close-btn" data-close>✕</button></h3>
+<h3>⚙️ Настройки <button class="close-btn" data-close="">✕</button></h3>
 <div class="setting-group">
 <div class="setting-label">🎮 Качество графики</div>
 <div class="preset-row" id="graphicsQualityRow">
@@ -1354,31 +1553,31 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 </div>
 <div class="setting-group">
 <div class="setting-label">🖥️ Разрешение рендера <span id="renderScaleValue">100%</span></div>
-<input type="range" id="renderScaleSlider" min="50" max="200" step="5" value="100">
+<input id="renderScaleSlider" max="200" min="50" step="5" type="range" value="100"/>
 <small class="graphics-help">До 200%. На телефонах фактическая плотность автоматически ограничивается для защиты FPS и температуры.</small>
 </div>
-<div class="toggle-row"><div><span>📊 Счётчик FPS</span><small>Показывать текущую частоту кадров</small></div><div class="toggle on" id="showFpsToggle" role="switch" aria-checked="true" tabindex="0"></div></div>
+<div class="toggle-row"><div><span>📊 Счётчик FPS</span><small>Показывать текущую частоту кадров</small></div><div aria-checked="true" class="toggle on" id="showFpsToggle" role="switch" tabindex="0"></div></div>
 <div class="setting-group">
 <div class="setting-label">💎 Детализация кристалла <span id="crystalDetailValue">Средняя</span></div>
-<input type="range" id="crystalDetailSlider" min="0" max="2" step="1" value="1">
+<input id="crystalDetailSlider" max="2" min="0" step="1" type="range" value="1"/>
 <small class="graphics-help">Больше граней и более гладкая поверхность.</small>
 </div>
 <div class="setting-group">
 <div class="setting-label">🔍 Размер кристалла <span id="crystalSizeValue">100%</span></div>
-<input type="range" id="crystalSizeSlider" min="60" max="160" step="5" value="100">
+<input id="crystalSizeSlider" max="160" min="60" step="5" type="range" value="100"/>
 <small class="graphics-help">Настрой размер главного кристалла: от 60% до 160%. Изменение применяется сразу.</small>
 </div>
 <div class="setting-group">
 <div class="setting-label">✨ Количество частиц <span id="particleCountValue">60</span></div>
-<input type="range" id="particleCountSlider" min="0" max="220" step="10" value="60">
+<input id="particleCountSlider" max="220" min="0" step="10" type="range" value="60"/>
 </div>
 <div class="setting-group">
 <div class="setting-label">🌟 Количество звёзд <span id="starCountValue">100</span></div>
-<input type="range" id="starCountSlider" min="0" max="300" step="10" value="100">
+<input id="starCountSlider" max="300" min="0" step="10" type="range" value="100"/>
 </div>
 <div class="setting-group">
 <div class="setting-label">🌌 Сила свечения <span id="glowStrengthValue">60%</span></div>
-<input type="range" id="glowStrengthSlider" min="0" max="150" step="5" value="60">
+<input id="glowStrengthSlider" max="150" min="0" step="5" type="range" value="60"/>
 </div>
 <div class="setting-group">
 <div class="setting-label">🎞️ Частота кадров</div>
@@ -1399,8 +1598,8 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 <button class="preset-btn" data-preset="water"><span class="emoji">💧</span>Вода</button>
 <button class="preset-btn" data-preset="space"><span class="emoji">🌌</span>Космос</button>
 </div></div>
-<div class="setting-group"><div class="setting-label">Громкость эффектов</div><input type="range" id="fxVolume" min="0" max="100" value="60"></div>
-<div class="setting-group"><div class="setting-label">Фоновая музыка</div><input type="range" id="musicVolume" min="0" max="100" value="30"></div>
+<div class="setting-group"><div class="setting-label">Громкость эффектов</div><input id="fxVolume" max="100" min="0" type="range" value="60"/></div>
+<div class="setting-group"><div class="setting-label">Фоновая музыка</div><input id="musicVolume" max="100" min="0" type="range" value="30"/></div>
 <div class="toggle-row"><div><span>🧘 Медитация</span><small>Без спешки, тише</small></div><div class="toggle" id="meditationToggle"></div></div>
 <div class="setting-group"><div class="setting-label">⏱️ Таймер медитации</div>
 <div class="preset-row">
@@ -1418,46 +1617,53 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 <button class="preset-btn active" data-vib="medium"><span class="emoji">📳</span>Средняя</button>
 <button class="preset-btn" data-vib="strong"><span class="emoji">📳</span>Сильная</button>
 </div></div>
-<button class="upg-btn" style="width:100%;padding:14px;font-size:14px;margin-top:10px;min-width:auto" id="manualSaveBtn">💾 Сохранить прогресс</button>
+<button class="upg-btn" id="manualSaveBtn" style="width:100%;padding:14px;font-size:14px;margin-top:10px;min-width:auto">💾 Сохранить прогресс</button>
 </div>
-
-<div class="panel" id="questsPanel"><h3>📋 Квесты на день <button class="close-btn" data-close>✕</button></h3><div id="questsContent"></div></div>
-<div class="panel" id="miniQuestsPanel"><h3>⚡ Мини-задания <button class="close-btn" data-close>✕</button></h3><div id="miniQuestsContent"></div></div>
-<div class="panel" id="achievementsPanel"><h3>🏆 Достижения <button class="close-btn" data-close>✕</button></h3><div class="achievements-grid" id="achievementsGrid"></div></div>
-<div class="panel" id="talentsPanel"><h3>✨ Таланты <button class="close-btn" data-close>✕</button></h3><div id="talentsContent"></div></div>
-<div class="panel" id="chestsPanel"><h3>🧰 Сундуки <button class="close-btn" data-close>✕</button></h3><p class="system-note">Открывай сундуки за кристаллы и получай питомцев. Чем дороже сундук, тем выше шанс редкого компаньона.</p><div id="chestsContent"></div></div>
-<div class="panel" id="petsPanel"><h3>🐾 Питомцы <button class="close-btn" data-close>✕</button></h3><div id="petsContent"></div></div>
-<div class="panel" id="artifactsPanel"><h3>🧿 Артефакты <button class="close-btn" data-close>✕</button></h3><div id="artifactsContent"></div></div>
-<div class="panel" id="trophiesPanel"><h3>🏅 Трофеи боссов <button class="close-btn" data-close>✕</button></h3><div id="trophiesContent"></div></div>
-<div class="panel" id="skinsPanel"><h3>💎 Скины <button class="close-btn" data-close>✕</button></h3><div class="skins-grid" id="skinsGrid"></div></div>
-<div class="panel" id="dailyPanel"><h3>🎁 Награда <button class="close-btn" data-close>✕</button></h3><div id="dailyContent"></div></div>
-<div class="panel" id="statsPanel"><h3>📊 Статистика <button class="close-btn" data-close>✕</button></h3><div id="statsContent"></div></div>
-<div class="panel" id="prestigePanel"><h3>♻️ Перерождение <button class="close-btn" data-close>✕</button></h3><div id="prestigeContent"></div></div>
-<div class="panel" id="prestigeShopPanel"><h3>🛒 Магазин престижа <button class="close-btn" data-close>✕</button></h3><div id="prestigeShopContent"></div></div>
-<div class="panel" id="collectionPanel"><h3>🖼️ Коллекция <button class="close-btn" data-close>✕</button></h3><div class="collection-grid" id="collectionGrid"></div></div>
-<div class="panel" id="backgroundsPanel"><h3>🌌 Фоны <button class="close-btn" data-close>✕</button></h3><div class="backgrounds-grid" id="backgroundsGrid"></div></div>
-<div class="panel" id="exportPanel"><h3>💾 Сохранение <button class="close-btn" data-close>✕</button></h3>
+<div class="panel" id="questsPanel">
+<h3>📋 Задания <button class="close-btn" data-close="">✕</button></h3>
+<div aria-label="Тип заданий" class="task-tabs" role="tablist">
+<button aria-selected="true" class="task-tab active" data-task-tab="daily" role="tab" type="button">Ежедневные <span class="task-tab-badge" id="questTabBadge">0</span></button>
+<button aria-selected="false" class="task-tab" data-task-tab="mini" role="tab" type="button">Мини-задания <span class="task-tab-badge" id="miniQuestTabBadge">0</span></button>
+</div>
+<div class="task-tab-content" id="questsContent"></div>
+<div class="task-tab-content" hidden="" id="miniQuestsContent"></div>
+</div>
+<div class="panel" id="achievementsPanel"><h3>🏆 Достижения <button class="close-btn" data-close="">✕</button></h3><div class="achievements-grid" id="achievementsGrid"></div></div>
+<div class="panel" id="talentsPanel"><h3>✨ Таланты <button class="close-btn" data-close="">✕</button></h3><div id="talentsContent"></div></div>
+<div class="panel" id="chestsPanel"><h3>🧰 Сундуки <button class="close-btn" data-close="">✕</button></h3><p class="system-note">Открывай сундуки за кристаллы и получай питомцев. Чем дороже сундук, тем выше шанс редкого компаньона.</p><div id="chestsContent"></div></div>
+<div class="panel" id="petsPanel"><h3>🐾 Питомцы <button class="close-btn" data-close="">✕</button></h3><div id="petsContent"></div></div>
+<div class="panel" id="artifactsPanel"><h3>🧿 Артефакты <button class="close-btn" data-close="">✕</button></h3><div id="artifactsContent"></div></div>
+<div class="panel" id="crystalPathPanel">
+<h3>🧭 Путь кристалла <button class="close-btn" data-close="">✕</button></h3>
+<p class="system-note">Большая цель версии 3.0: побеждай боссов, открывай этапы пути и забирай награды. Прогресс и полученные награды сохраняются даже после перерождения.</p>
+<div id="crystalPathContent"></div>
+</div>
+<div class="panel" id="trophiesPanel"><h3>🏅 Трофеи боссов <button class="close-btn" data-close="">✕</button></h3><div id="trophiesContent"></div></div>
+<div class="panel" id="skinsPanel"><h3>💎 Скины <button class="close-btn" data-close="">✕</button></h3><div class="skins-grid" id="skinsGrid"></div></div>
+<div class="panel" id="dailyPanel"><h3>🎁 Награда <button class="close-btn" data-close="">✕</button></h3><div id="dailyContent"></div></div>
+<div class="panel" id="statsPanel"><h3>📊 Статистика <button class="close-btn" data-close="">✕</button></h3><div id="statsContent"></div></div>
+<div class="panel" id="prestigePanel"><h3>♻️ Перерождение <button class="close-btn" data-close="">✕</button></h3><div id="prestigeContent"></div></div>
+<div class="panel" id="prestigeShopPanel"><h3>🛒 Магазин престижа <button class="close-btn" data-close="">✕</button></h3><div id="prestigeShopContent"></div></div>
+<div class="panel" id="collectionPanel"><h3>🖼️ Коллекция <button class="close-btn" data-close="">✕</button></h3><div class="collection-grid" id="collectionGrid"></div></div>
+<div class="panel" id="backgroundsPanel"><h3>🌌 Фоны <button class="close-btn" data-close="">✕</button></h3><div class="backgrounds-grid" id="backgroundsGrid"></div></div>
+<div class="panel" id="exportPanel"><h3>💾 Сохранение <button class="close-btn" data-close="">✕</button></h3>
 <textarea class="export-area" id="exportArea" placeholder="Здесь появится код сохранения..."></textarea>
 <button class="export-btn" id="exportBtn">📤 Скопировать сохранение</button>
 <button class="export-btn secondary" id="importBtn">📥 Вставить сохранение</button>
 </div>
-
-
-
 <div class="start-overlay" id="startOverlay">
 <h2>💎 3D Кликер</h2>
-<div class="start-version">ВЕРСИЯ <span>2.9.6</span></div>
+<div class="start-version">ВЕРСИЯ <span>2.9.8</span></div>
 <p>Расслабься и тапай по кристаллу. Каждый клик — как клавиша iPhone.</p>
 <button class="start-btn" id="startBtn">Играть</button>
 </div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 'use strict';
 // ===== КОНФИГ =====
 const SAVE_KEY='3dclicker_v9';
-const SAVE_VERSION=16;
-const GAME_VERSION='2.9.6';
+const SAVE_VERSION=17;
+const GAME_VERSION='3.0.3';
 document.querySelectorAll('#gameVersion,.start-version span').forEach(node=>node.textContent=GAME_VERSION);
 const COMBO_WINDOW=800;
 const COMBO_MAX=10;
@@ -1680,7 +1886,7 @@ lastIncomeSnapshot:Date.now(),lastIncomeValue:0,
 prestigeShopOwned:[],prestigeShopSpent:0,
 talents:[],lastTalentClick:0,
 ownedPets:[],equippedPet:null,chestsOpened:0,petBonus:0,
-artifactsOwned:[],equippedArtifacts:[],trophies:[],bossesSinceArtifact:0,artifactDropBonus:0,dailyRewardBonus:0,clickBonus:0,autoBonus:0,
+artifactsOwned:[],equippedArtifacts:[],trophies:[],crystalPathClaims:[],bossesSinceArtifact:0,artifactDropBonus:0,dailyRewardBonus:0,clickBonus:0,autoBonus:0,
 miniQuests:null,miniQuestsExpiry:0,miniQuestsCompleted:0,
 version:SAVE_VERSION
 };
@@ -1712,6 +1918,7 @@ delete state.energy;delete state.energyMax;delete state.overdriveUntil;delete st
 if(state.preset==='ios')state.preset='soft';
 }}catch(e){}
 
+if(!Array.isArray(state.crystalPathClaims))state.crystalPathClaims=[];
 // Безопасная инициализация
 if(!state.graphics||typeof state.graphics!=='object')state.graphics={};
 if(state.graphics.showFps===undefined)state.graphics.showFps=true;
@@ -1728,7 +1935,7 @@ if(typeof state.questRewardBonus!=='number')state.questRewardBonus=0;
 if(typeof state.bossDamageBonus!=='number')state.bossDamageBonus=0;
 if(typeof state.goldenBonus!=='number')state.goldenBonus=0;
 if(typeof state.miniQuestsCompleted!=='number')state.miniQuestsCompleted=0;
-if(!Array.isArray(state.ownedPets))state.ownedPets=[];
+if(!Array.isArray(state.ownedPets))state.ownedPets=[];state.ownedPets.forEach(p=>{p.level=Math.max(1,Math.min(5,Math.floor(Number(p.level)||1)));});
 if(typeof state.chestsOpened!=='number')state.chestsOpened=0;
 if(typeof state.petBonus!=='number')state.petBonus=0;
 if(typeof state.crystalMaxHp!=='number')state.crystalMaxHp=100;
@@ -1745,8 +1952,11 @@ let offlineHandled=false;
 function handleOfflineIncome(){
 if(offlineHandled)return;
 offlineHandled=true;
-if(!state.lastSaveTime||state.autoRate<=0)return;
-const offlineSec=Math.min(Math.max(0,(Date.now()-state.lastSaveTime)/1000),OFFLINE_CAP_SECONDS);
+const previousSaveTime=Number(state.lastSaveTime)||0;
+// Сразу закрываем обработанный интервал: visibilitychange не должен начислить его повторно.
+state.lastSaveTime=Date.now();
+if(!previousSaveTime||state.autoRate<=0)return;
+const offlineSec=Math.min(Math.max(0,(Date.now()-previousSaveTime)/1000),OFFLINE_CAP_SECONDS);
 if(!Number.isFinite(offlineSec)||offlineSec<10)return;
 const offlineGain=Math.floor(offlineSec*state.autoRate*(1+state.offlineRate*.1+getArtifactBonuses().offline)*state.prestigeMultiplier*getPetMultiplier());
 if(Number.isFinite(offlineGain)&&offlineGain>0){
@@ -1760,6 +1970,7 @@ handleOfflineIncome();
 let saveTimer=null;
 function scheduleSave(){if(saveTimer)return;saveTimer=setTimeout(()=>{saveTimer=null;save();},5000);}
 function save(manual){
+if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
 try{
 state.lastSaveTime=Date.now();
 state.version=SAVE_VERSION;
@@ -2026,18 +2237,18 @@ scheduleSave();
 
 // ===== THREE.JS =====
 const canvas=document.getElementById('canvas3d');
-const isLowPowerDevice = window.matchMedia('(max-width: 800px), (pointer: coarse)').matches;
+const isLowPowerDevice = window.matchMedia('(max-width: 800px), (pointer: coarse)').matches || (Number(navigator.hardwareConcurrency)>0 && Number(navigator.hardwareConcurrency)<=4) || (Number(navigator.deviceMemory)>0 && Number(navigator.deviceMemory)<=4);
 if(!state.graphics||typeof state.graphics!=='object')state.graphics={quality:'medium',renderScale:1,fps:isLowPowerDevice?30:60,particles:true,stars:true,glow:true,crystalSize:100};
 const renderScale=Math.min(2,Math.max(.5,Number(state.graphics.renderScale)||1));
 state.graphics.renderScale=renderScale;
 function getEffectivePixelRatio(scale){
  const deviceRatio=window.devicePixelRatio||1;
- const deviceCap=isLowPowerDevice?1.15:1.75;
+ const deviceCap=isLowPowerDevice?1.0:1.5;
  return Math.min(deviceCap,2,deviceRatio*Math.min(2,Math.max(.5,Number(scale)||1)));
 }
 const renderer=new THREE.WebGLRenderer({
  canvas, antialias:state.graphics.antialias!==false, alpha:false,
- powerPreference:'high-performance', stencil:false, depth:true
+ powerPreference:isLowPowerDevice?'low-power':'high-performance', stencil:false, depth:true
 });
 renderer.setPixelRatio(getEffectivePixelRatio(renderScale));
 renderer.setSize(window.innerWidth,window.innerHeight);
@@ -2175,11 +2386,18 @@ function makeBossVisual(level){
   bossGroup.visible=true;
 }
 function getCrystalRepairCost(){
-  const maxHp=Math.max(1,state.crystalMaxHp||100);
-  const bossProgress=Math.max(0,Number(state.bossesKilled)||0,((Number(state.bossLevel)||1)-1));
-  const prestigeProgress=Math.max(0,Number(state.prestigeLevel)||0);
-  const progressMultiplier=1+bossProgress*.15+prestigeProgress*.5;
-  return Math.max(25,Math.ceil(maxHp*.5*progressMultiplier));
+  const maxHp=Math.max(1,Number(state.crystalMaxHp)||100);
+  // Прокачка живучести, уровень босса и общий счёт побед повышают цену ремонта.
+  const vitalityRanks=Math.max(0,Math.floor((maxHp-100)/25));
+  const bossLevel=Math.max(1,Number(state.bossLevel)||1);
+  const bossesKilled=Math.max(0,Number(state.bossesKilled)||0);
+  const prestigeLevel=Math.max(0,Number(state.prestigeLevel)||0);
+  const vitalityMultiplier=1+vitalityRanks*.12;
+  const bossLevelMultiplier=1+(bossLevel-1)*.15;
+  const victoryMultiplier=1+bossesKilled*.04;
+  const prestigeMultiplier=1+prestigeLevel*.35;
+  const progressMultiplier=vitalityMultiplier*bossLevelMultiplier*victoryMultiplier*prestigeMultiplier;
+  return Math.max(25,Math.ceil(maxHp*.45*progressMultiplier));
 }
 function updateCrystalHealthUI(){
   const hp=Math.max(0,state.crystalHp),max=Math.max(1,state.crystalMaxHp||100),pct=hp/max*100;
@@ -2283,13 +2501,25 @@ function applyGraphicsSettings(){
 }
 function setGraphicsQuality(level){
  const presets={
-  low:{renderScale:.85,fps:45,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:45,starCount:80,glowStrength:.5,antialias:false},
-  medium:{renderScale:1,fps:60,particles:true,stars:true,glow:true,crystalDetail:2,particleCount:90,starCount:140,glowStrength:.78,antialias:true},
-  high:{renderScale:Math.min(2,Math.max(1.2,window.devicePixelRatio||1)),fps:60,particles:true,stars:true,glow:true,crystalDetail:2,particleCount:140,starCount:200,glowStrength:.85,antialias:true}
+  low:{renderScale:.7,fps:30,particles:false,stars:false,glow:true,crystalDetail:0,particleCount:20,starCount:35,glowStrength:.35,antialias:false},
+  medium:{renderScale:.85,fps:45,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:60,starCount:90,glowStrength:.55,antialias:false},
+  high:{renderScale:Math.min(1.5,Math.max(1.1,window.devicePixelRatio||1)),fps:60,particles:true,stars:true,glow:true,crystalDetail:2,particleCount:140,starCount:200,glowStrength:.85,antialias:true}
  };
  const p=presets[level]||presets.medium;
+ const previousDetail=Math.max(0,Math.min(2,Number(state.graphics.crystalDetail??1)));
  state.graphics={...state.graphics,...p,quality:level};
- applyGraphicsSettings();scheduleSave();
+ const nextDetail=Math.max(0,Math.min(2,Number(p.crystalDetail)));
+ if(nextDetail!==previousDetail){
+  const oldCrystal=crystal.geometry,oldShell=shell.geometry;
+  crystal.geometry=createCrystalGeometry(1.6,nextDetail);
+  shell.geometry=createCrystalGeometry(1.95,nextDetail);
+  oldCrystal.dispose();oldShell.dispose();
+ }
+ applyGraphicsSettings();
+ if(state.graphics.antialias!==renderer.getContext().getContextAttributes()?.antialias){
+  save();
+  showToast('🪞','Сглаживание сохранено','Перезапусти игру, чтобы применить новое сглаживание.');
+ }else{scheduleSave();}
 }
 document.querySelectorAll('[data-quality]').forEach(b=>b.addEventListener('click',()=>setGraphicsQuality(b.dataset.quality)));
 document.querySelectorAll('[data-fps]').forEach(b=>b.addEventListener('click',()=>{
@@ -2311,19 +2541,33 @@ document.getElementById('showFpsToggle').addEventListener('keydown',e=>{if(e.key
 bindGraphicsRange('particleCountSlider','particleCount');
 bindGraphicsRange('starCountSlider','starCount');
 bindGraphicsRange('glowStrengthSlider','glowStrength',v=>Number(v)/100);
-document.getElementById('crystalDetailSlider').addEventListener('input',e=>{
- const d=Number(e.target.value);state.graphics.crystalDetail=d;state.graphics.quality='custom';
+let crystalDetailRaf=0;
+let pendingCrystalDetail=null;
+function applyCrystalDetail(detail){
+ const d=Math.max(0,Math.min(2,Number(detail)||0));
  const oldCrystal=crystal.geometry,oldShell=shell.geometry;
  crystal.geometry=createCrystalGeometry(1.6,d);
  shell.geometry=createCrystalGeometry(1.95,d);
- oldCrystal.dispose();oldShell.dispose();applyGraphicsSettings();scheduleSave();
+ oldCrystal.dispose();oldShell.dispose();
+ state.graphics.crystalDetail=d;applyGraphicsSettings();
+}
+document.getElementById('crystalDetailSlider').addEventListener('input',e=>{
+ pendingCrystalDetail=Number(e.target.value);state.graphics.quality='custom';
+ if(crystalDetailRaf)return;
+ crystalDetailRaf=requestAnimationFrame(()=>{
+  crystalDetailRaf=0;
+  if(pendingCrystalDetail!==null){applyCrystalDetail(pendingCrystalDetail);pendingCrystalDetail=null;}
+  scheduleSave();
+ });
 });
 [['graphicsParticlesToggle','particles'],['graphicsStarsToggle','stars'],['graphicsGlowToggle','glow'],['graphicsAaToggle','antialias']].forEach(([id,key])=>{
  document.getElementById(id).addEventListener('click',()=>{
   state.graphics[key]=state.graphics[key]===false;
   if(key==='antialias'){
-   // WebGL antialiasing is fixed at renderer creation; explain that a reload is needed.
-   showToast('🪞','Сглаживание','Перезагрузи игру, чтобы применить изменение.');
+   // WebGL antialiasing is fixed when the renderer is created.
+   state.graphics.quality='custom';applyGraphicsSettings();save();
+   showToast('🪞','Сглаживание сохранено','Перезапусти игру, чтобы применить новое сглаживание.');
+   return;
   }
   state.graphics.quality='custom';applyGraphicsSettings();scheduleSave();
  });
@@ -2448,7 +2692,7 @@ upgClickBonus:document.getElementById('upgClickBonus'),upgAutoBonus:document.get
 let uiDirty=true;
 function markUIDirty(){uiDirty=true;}
 
-let nextBossAttackAt=0;
+let nextBossAttackAt=0;let bossAttackSequence=0;
 // ===== БОСС =====
 function startBoss(){
 if(state.bossActive)return;
@@ -2498,6 +2742,7 @@ document.getElementById('bossBar').classList.remove('active');
 bossGroup.visible=false;bossBeam.visible=false;
 state.bossesKilled++;
 processBossRewards();
+if(document.getElementById('crystalPathPanel')?.classList.contains('open'))renderCrystalPath();
 const artifactBonus=getArtifactBonuses();
 const reward=Math.round(state.bossMaxHp*20*state.prestigeMultiplier*(1+artifactBonus.bossReward));
 state.score+=reward;
@@ -2616,16 +2861,22 @@ state.score-=chest.cost;
 const rarity=choosePetRarity(chest.weights);
 const pool=PETS.filter(p=>p.rarity===rarity);
 const pet=pool[Math.floor(Math.random()*pool.length)];
-const duplicate=state.ownedPets.some(p=>p.id===pet.id);
+const ownedPet=state.ownedPets.find(p=>p.id===pet.id);
 state.chestsOpened++;
-if(duplicate){
-const refund=Math.round(chest.cost*(pet.rarity==='legendary'?.75:pet.rarity==='epic'?.5:.25));
-state.score+=refund;
-showToast(pet.icon,'Повторный питомец!',`${pet.name}: компенсация +${formatNum(refund)} кристаллов`);
+if(ownedPet){
+ownedPet.level=Math.min(5,Math.max(1,Number(ownedPet.level)||1));
+if(ownedPet.level<5){
+ownedPet.level++;
+showToast(pet.icon,'Питомец вырос!',`${pet.name} · уровень ${ownedPet.level}/5 · бонус усилен`);
 }else{
-state.ownedPets.push({id:pet.id,obtainedAt:Date.now()});
+const refund=Math.round(chest.cost*.35);
+state.score+=refund;
+showToast(pet.icon,'Максимальный уровень!',`${pet.name} уже достиг 5 уровня: +${formatNum(refund)} кристаллов`);
+}
+}else{
+state.ownedPets.push({id:pet.id,obtainedAt:Date.now(),level:1});
 if(!state.equippedPet)state.equippedPet=pet.id;
-showToast(pet.icon,'Новый питомец!',`${pet.name} — бонус к доходу +${Math.round(pet.bonus*100)}%`);
+showToast(pet.icon,'Новый питомец!',`${pet.name} — уровень 1/5 · базовый бонус +${Math.round(pet.bonus*100)}%`);
 }
 playReactionSound();vibrate([35,25,55]);renderChests();renderPets();markUIDirty();save();
 }
@@ -2639,7 +2890,12 @@ function getArtifactBonuses(){
 const equipped=ARTIFACTS.filter(a=>state.equippedArtifacts.includes(a.id));
 return equipped.reduce((b,a)=>({click:b.click+(a.click||0),auto:b.auto+(a.auto||0),crit:b.crit+(a.crit||0),boss:b.boss+(a.boss||0),offline:b.offline+(a.offline||0),all:b.all+(a.all||0),bossReward:b.bossReward+(a.bossReward||0)}),{click:0,auto:0,crit:0,boss:0,offline:0,all:0,bossReward:0});
 }
-function getPetMultiplier(){return 1+(PET_BONUS_BY_ID[state.equippedPet]||0);}
+function getPetMultiplier(){
+const base=PET_BONUS_BY_ID[state.equippedPet]||0;
+const owned=state.ownedPets.find(p=>p.id===state.equippedPet);
+const level=Math.max(1,Math.min(5,Number(owned?.level)||1));
+return 1+base*(1+(level-1)*.12);
+}
 let runtimeArtifactBonuses=getArtifactBonuses();
 let lastRuntimeBonusRefresh=0;
 function getIncomeMultiplier(){const a=getArtifactBonuses();return getPetMultiplier()*(1+a.all+a.click+(state.clickBonus||0)+state.trophies.length*.03);}
@@ -2651,6 +2907,50 @@ html+=ARTIFACTS.map(a=>{const owned=state.artifactsOwned.includes(a.id),equipped
 html+='</div>';el.innerHTML=html;
 el.querySelectorAll('[data-artifact]').forEach(btn=>btn.addEventListener('click',()=>{const id=btn.dataset.artifact;if(state.equippedArtifacts.includes(id))state.equippedArtifacts=state.equippedArtifacts.filter(x=>x!==id);else if(state.equippedArtifacts.length<3)state.equippedArtifacts.push(id);else{showToast('🧿','Все слоты заняты','Сними один артефакт перед заменой.');return;}renderArtifacts();markUIDirty();save();}));
 }
+
+// ===== ПУТЬ КРИСТАЛЛА · ВЕРСИЯ 3.0 =====
+const CRYSTAL_PATH_STEPS=[
+{id:'awakening',name:'Пробуждение',need:1,reward:500,icon:'✨',desc:'Победи первого босса'},
+{id:'hunter',name:'Охотник',need:5,reward:2500,icon:'⚔️',desc:'Победи 5 боссов'},
+{id:'guardian',name:'Страж',need:10,reward:6000,icon:'🛡️',desc:'Победи 10 боссов'},
+{id:'champion',name:'Чемпион',need:25,reward:18000,icon:'🏆',desc:'Победи 25 боссов'},
+{id:'legend',name:'Легенда',need:50,reward:50000,icon:'👑',desc:'Победи 50 боссов'},
+{id:'eternal',name:'Вечный путь',need:100,reward:125000,icon:'🌌',desc:'Победи 100 боссов'}
+];
+function renderCrystalPath(){
+ const host=document.getElementById('crystalPathContent');
+ if(!host)return;
+ const claims=Array.isArray(state.crystalPathClaims)?state.crystalPathClaims:[];
+ const completed=CRYSTAL_PATH_STEPS.filter(step=>claims.includes(step.id)).length;
+ const progress=Math.min(100,Math.round(completed/CRYSTAL_PATH_STEPS.length*100));
+ host.innerHTML=`<div class="system-card"><h4>Победы над боссами: ${state.bossesKilled}</h4><p>Получено этапов: ${completed}/${CRYSTAL_PATH_STEPS.length}</p><div class="quest-progress"><div class="quest-progress-fill" style="width:${progress}%"></div></div></div>`+
+ CRYSTAL_PATH_STEPS.map(step=>{
+  const claimed=claims.includes(step.id);
+  const ready=state.bossesKilled>=step.need&&!claimed;
+  const pct=Math.min(100,Math.floor(state.bossesKilled/step.need*100));
+  return `<div class="quest-card ${claimed?'claimed':ready?'done':''}">
+   <div class="quest-icon">${claimed?'✅':step.icon}</div>
+   <div class="quest-info"><div class="quest-name">${step.name}</div>
+   <div class="quest-desc">${step.desc} · ${Math.min(state.bossesKilled,step.need)}/${step.need}</div>
+   <div class="quest-progress"><div class="quest-progress-fill" style="width:${pct}%"></div></div>
+   <div class="quest-reward">💎 ${formatNum(Math.round(step.reward*state.prestigeMultiplier))}</div></div>
+   ${claimed?'<span class="quest-claimed-label">Получено</span>':ready?`<button class="export-btn" style="width:auto;padding:8px 14px;font-size:12px" data-path-claim="${step.id}">Забрать</button>`:'<span class="quest-claimed-label">Не открыто</span>'}
+  </div>`;
+ }).join('');
+ const badge=document.getElementById('crystalPathBadge');
+ const readyCount=CRYSTAL_PATH_STEPS.filter(step=>state.bossesKilled>=step.need&&!claims.includes(step.id)).length;
+ if(badge){badge.textContent=String(readyCount);badge.classList.toggle('hidden',readyCount===0);}
+}
+function claimCrystalPathReward(id){
+ const step=CRYSTAL_PATH_STEPS.find(item=>item.id===id);
+ if(!step||state.bossesKilled<step.need||state.crystalPathClaims.includes(id))return;
+ state.crystalPathClaims.push(id);
+ const reward=Math.round(step.reward*state.prestigeMultiplier);
+ state.score+=reward;
+ showToast(step.icon,'Этап пройден!',`${step.name}: +${formatNum(reward)} кристаллов`);
+ markUIDirty();updateUI();renderCrystalPath();scheduleSave();
+}
+
 function renderTrophies(){
 const el=document.getElementById('trophiesContent');if(!el)return;
 el.innerHTML=`<div class="system-card"><h4>Победы над боссами: ${state.bossesKilled}</h4><p>Каждый трофей открывает постоянный бонус +3% к общему доходу.</p><p>Бонус от трофеев: +${state.trophies.length*3}%</p></div><div class="trophy-list">${BOSS_TROPHIES.map(t=>{const got=state.trophies.includes(t.id);return `<div class="trophy-card ${got?'':'locked'}"><div class="trophy-icon">${got?t.icon:'🔒'}</div><div><b>${t.name}</b><small>${t.desc} · ${t.need} побед</small></div><strong style="margin-left:auto">${got?'✓':'+'+Math.max(0,t.need-state.bossesKilled)}</strong></div>`;}).join('')}</div>`;
@@ -2676,7 +2976,7 @@ const owned=state.ownedPets.map(p=>PETS.find(x=>x.id===p.id)).filter(Boolean);
 const equipped=PETS.find(p=>p.id===state.equippedPet);
 let html=`<div class="system-card"><h4>Активный компаньон</h4><p>${equipped?`${equipped.icon} ${equipped.name} · +${Math.round(equipped.bonus*100)}% к кликам и авто-доходу`:'Питомец пока не выбран'}</p><p>Открыто сундуков: ${state.chestsOpened} · Собрано: ${owned.length}/${PETS.length}</p></div>`;
 if(!owned.length){html+='<div class="notification-empty">Питомцев пока нет. Открой первый сундук!</div>';}
-else{html+='<div class="pet-grid">'+owned.map(p=>`<div class="pet-card ${state.equippedPet===p.id?'equipped':''}"><div class="pet-icon">${p.icon}</div><div class="pet-name">${p.name}</div><div class="pet-meta rarity-${p.rarity}">${({common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный'})[p.rarity]} · +${Math.round(p.bonus*100)}%</div><button class="system-btn" data-equip-pet="${p.id}" ${state.equippedPet===p.id?'disabled':''}>${state.equippedPet===p.id?'Выбран':'Выбрать'}</button></div>`).join('')+'</div>';}
+else{html+='<div class="pet-grid">'+owned.map(p=>`<div class="pet-card ${state.equippedPet===p.id?'equipped':''}"><div class="pet-icon">${p.icon}</div><div class="pet-name">${p.name}</div><div class="pet-meta rarity-${p.rarity}">${({common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный'})[p.rarity]} · ур. ${Math.max(1,Number(state.ownedPets.find(x=>x.id===p.id)?.level)||1)}/5 · +${Math.round(p.bonus*(1+(Math.max(1,Number(state.ownedPets.find(x=>x.id===p.id)?.level)||1)-1)*.12)*100)}%</div><button class="system-btn" data-equip-pet="${p.id}" ${state.equippedPet===p.id?'disabled':''}>${state.equippedPet===p.id?'Выбран':'Выбрать'}</button></div>`).join('')+'</div>';}
 el.innerHTML=html;el.querySelectorAll('[data-equip-pet]').forEach(b=>b.addEventListener('click',()=>equipPet(b.dataset.equipPet)));
 }
 
@@ -2800,9 +3100,11 @@ renderQuests();updateQuestBadge();
 function updateQuestBadge(){
 if(!state.quests)return;
 const ready=state.quests.filter(q=>q.done&&!q.claimed).length;
+const miniReady=(state.miniQuests||[]).filter(q=>q.done&&!q.claimed).length;
 const badge=document.getElementById('questBadge');
-badge.textContent=ready;
-badge.classList.toggle('hidden',ready===0);
+if(badge){badge.textContent=ready+miniReady;badge.classList.toggle('hidden',ready+miniReady===0);}
+const tabBadge=document.getElementById('questTabBadge');
+if(tabBadge)tabBadge.textContent=ready;
 }
 
 // ===== МИНИ-ЗАДАНИЯ (4 часа) =====
@@ -2832,7 +3134,7 @@ const prog=cur-q.startValue;
 if(prog>=q.target){q.done=true;changed=true;showToast('⚡','Мини-задание готово!',q.name);}
 });
 if(changed)scheduleSave();
-if(document.getElementById('miniQuestsPanel').classList.contains('open'))renderMiniQuests();
+if(document.getElementById('questsPanel')?.classList.contains('open')&&activeTaskTab==='mini')renderMiniQuests();
 updateMiniQuestBadge();
 }
 function renderMiniQuests(){
@@ -2877,9 +3179,35 @@ renderMiniQuests();updateMiniQuestBadge();
 function updateMiniQuestBadge(){
 if(!state.miniQuests)return;
 const ready=state.miniQuests.filter(q=>q.done&&!q.claimed).length;
-const badge=document.getElementById('miniQuestBadge');
-badge.textContent=ready;
-badge.classList.toggle('hidden',ready===0);
+const tabBadge=document.getElementById('miniQuestTabBadge');
+if(tabBadge)tabBadge.textContent=ready;
+updateQuestBadge();
+}
+
+let activeTaskTab='daily';
+function setTaskTab(tab){
+ activeTaskTab=tab==='mini'?'mini':'daily';
+ const daily=document.getElementById('questsContent');
+ const mini=document.getElementById('miniQuestsContent');
+ if(daily)daily.hidden=activeTaskTab!=='daily';
+ if(mini)mini.hidden=activeTaskTab!=='mini';
+ document.querySelectorAll('[data-task-tab]').forEach(btn=>{
+  const active=btn.dataset.taskTab===activeTaskTab;
+  btn.classList.toggle('active',active);
+  btn.setAttribute('aria-selected',active?'true':'false');
+ });
+}
+document.querySelectorAll('[data-task-tab]').forEach(btn=>btn.addEventListener('click',()=>{
+ setTaskTab(btn.dataset.taskTab);
+ if(btn.dataset.taskTab==='daily')renderQuests();else renderMiniQuests();
+}));
+function updateTaskTabBadges(){
+ const q=(state.quests||[]).filter(x=>x.done&&!x.claimed).length;
+ const m=(state.miniQuests||[]).filter(x=>x.done&&!x.claimed).length;
+ const qb=document.getElementById('questTabBadge');
+ const mb=document.getElementById('miniQuestTabBadge');
+ if(qb)qb.textContent=q;
+ if(mb)mb.textContent=m;
 }
 
 // ===== ТАЛАНТЫ =====
@@ -3057,18 +3385,19 @@ if(type==='golden'&&state.goldenBonus>=5)return;
 if(type==='artifact'&&(state.artifactDropBonus||0)>=.5)return;
 if(type==='vitality'&&state.crystalMaxHp>=500)return;
 state.score-=realCost;state.totalUpgrades++;
-if(type==='power'){state.power+=1;state.costPower=Math.floor(state.costPower*1.6);}
-if(type==='auto'){state.autoRate+=1;state.costAuto=Math.floor(state.costAuto*1.8);}
-if(type==='crit'){state.critChance+=5;state.costCrit=Math.floor(state.costCrit*2);}
-if(type==='multi'){state.multiClick+=1;state.costMulti=Math.floor(state.costMulti*2.5);}
-if(type==='combo'){state.comboBonus+=1;state.costCombo=Math.floor(state.costCombo*2.2);}
-if(type==='offline'){state.offlineRate+=1;state.costOffline=Math.floor(state.costOffline*2);}
-if(type==='bossDmg'){state.bossDamageBonus+=.1;state.costBossDmg=Math.floor(state.costBossDmg*1.8);}
-if(type==='golden'){state.goldenBonus+=.1;state.costGolden=Math.floor(state.costGolden*1.9);}
-if(type==='clickBonus'){state.clickBonus=(state.clickBonus||0)+.1;state.costClickBonus=Math.floor(state.costClickBonus*1.85);}
-if(type==='autoBonus'){state.autoBonus=(state.autoBonus||0)+.1;state.costAutoBonus=Math.floor(state.costAutoBonus*1.9);}
-if(type==='artifact'){state.artifactDropBonus=(state.artifactDropBonus||0)+.05;state.costArtifact=Math.floor(state.costArtifact*2);}
-if(type==='vitality'){state.crystalMaxHp=Math.min(500,state.crystalMaxHp+25);state.crystalHp=Math.min(state.crystalMaxHp,state.crystalHp+25);state.costVitality=Math.floor(state.costVitality*1.8);updateCrystalHealthUI();}
+// Более плавный рост стоимости: ранняя прокачка остаётся доступной дольше.
+if(type==='power'){state.power+=1;state.costPower=Math.floor(state.costPower*1.55);}
+if(type==='auto'){state.autoRate+=1;state.costAuto=Math.floor(state.costAuto*1.7);}
+if(type==='crit'){state.critChance+=5;state.costCrit=Math.floor(state.costCrit*1.9);}
+if(type==='multi'){state.multiClick+=1;state.costMulti=Math.floor(state.costMulti*2.3);}
+if(type==='combo'){state.comboBonus+=1;state.costCombo=Math.floor(state.costCombo*2.05);}
+if(type==='offline'){state.offlineRate+=1;state.costOffline=Math.floor(state.costOffline*1.85);}
+if(type==='bossDmg'){state.bossDamageBonus+=.1;state.costBossDmg=Math.floor(state.costBossDmg*1.7);}
+if(type==='golden'){state.goldenBonus+=.1;state.costGolden=Math.floor(state.costGolden*1.8);}
+if(type==='clickBonus'){state.clickBonus=(state.clickBonus||0)+.1;state.costClickBonus=Math.floor(state.costClickBonus*1.75);}
+if(type==='autoBonus'){state.autoBonus=(state.autoBonus||0)+.1;state.costAutoBonus=Math.floor(state.costAutoBonus*1.8);}
+if(type==='artifact'){state.artifactDropBonus=(state.artifactDropBonus||0)+.05;state.costArtifact=Math.floor(state.costArtifact*1.85);}
+if(type==='vitality'){state.crystalMaxHp=Math.min(500,state.crystalMaxHp+25);state.crystalHp=Math.min(state.crystalMaxHp,state.crystalHp+25);state.costVitality=Math.floor(state.costVitality*1.7);updateCrystalHealthUI();}
 markUIDirty();updateUI();
 playUpgradeSound(type);
 if(!state.meditation)vibrate([15,10,25]);
@@ -3377,7 +3706,7 @@ ctx.fillText(formatNum(maxV),4,12);
 function getPrestigePoints(){
 const threshold=1000000;
 if(state.score<threshold)return 0;
-return Math.floor(Math.sqrt(state.score/threshold)*10);
+return Math.floor(Math.sqrt(state.score/threshold));
 }
 function renderPrestige(){
 const content=document.getElementById('prestigeContent');
@@ -3387,11 +3716,11 @@ content.innerHTML=`
 <div class="prestige-card">
 <h4>♻️ Перерождение ${state.prestigeLevel}</h4>
 <div class="prestige-mult">×${state.prestigeMultiplier.toFixed(1)}</div>
-<p style="font-size:13px;color:var(--text-dim);line-height:1.5">Сбросьте прогресс (кристаллы, улучшения), чтобы получить постоянный множитель к доходу.</p>
+<p style="font-size:13px;color:var(--text-dim);line-height:1.5">Сбросятся кристаллы и обычные улучшения текущего забега. Питомцы, артефакты, таланты, достижения и магазин престижа сохранятся.</p>
 <p style="font-size:14px;margin-top:12px">Доступно очков: <strong style="color:#e879f9">${points}</strong></p>
 <p style="font-size:12px;color:var(--text-dim);margin-top:4px">Новый множитель: ×${newMult.toFixed(1)}</p>
 <button class="prestige-btn" id="doPrestigeBtn" ${points<1?'disabled':''}>Переродиться</button>
-<p style="font-size:11px;color:var(--text-dim);margin-top:10px">Нужно ≥ 1M кристаллов для первого очка</p>
+<p style="font-size:11px;color:var(--text-dim);margin-top:10px">Первое очко доступно при 1M кристаллов</p>
 </div>`;
 if(points>=1){
 document.getElementById('doPrestigeBtn').addEventListener('click',doPrestige);
@@ -3400,30 +3729,41 @@ document.getElementById('doPrestigeBtn').addEventListener('click',doPrestige);
 function doPrestige(){
 const points=getPrestigePoints();
 if(points<1)return;
+if(!window.confirm(`Перерождение даст ${points} очк. престижа и множитель +${(points*.1).toFixed(1)}.
+
+Сбросятся кристаллы и обычные улучшения. Питомцы, артефакты, таланты, достижения и покупки магазина престижа сохранятся. Продолжить?`))return;
 state.prestigeLevel++;
 state.prestigeMultiplier+=points*0.1;
 state.totalPrestigePoints+=points;
+// Сбрасывается только прогресс текущего забега.
 state.score=0;state.power=1;state.autoRate=0;state.critChance=0;
 state.multiClick=0;state.comboBonus=0;state.offlineRate=0;
+state.priceDiscount=0;state.questRewardBonus=0;
+state.bossDamageBonus=0;state.goldenBonus=0;
+state.clickBonus=0;state.autoBonus=0;state.artifactDropBonus=0;
+state.crystalMaxHp=100;state.crystalHp=100;
 state.costPower=10;state.costAuto=50;state.costCrit=100;
 state.costMulti=200;state.costCombo=500;state.costOffline=300;
 state.costBossDmg=1000;state.costGolden=800;
-state.bossDamageBonus=0;state.goldenBonus=0;
-state.bossActive=false;state.bossHp=0;state.clicksSinceBoss=0;state.bossLevel=1;
+state.costClickBonus=1500;state.costAutoBonus=2000;
+state.costArtifact=5000;state.costVitality=3000;
+state.bossActive=false;state.bossHp=0;state.bossMaxHp=0;state.bossName='';state.clicksSinceBoss=0;state.bossLevel=1;nextBossAttackAt=0;
 document.getElementById('bossBar').classList.remove('active');
-// Применяем купленные бонусы магазина престижа заново
-state.prestigeShopOwned.forEach(applyPrestigeBonus);
-// Таланты тоже заново
-state.talents.forEach(t=>{
-const talent=TALENTS.find(x=>x.id===t.id);
-if(talent)talent.apply(state);
+// Постоянные покупки магазина престижа и таланты восстанавливаются ровно один раз.
+(state.prestigeShopOwned||[]).forEach(applyPrestigeBonus);
+(state.talents||[]).forEach(t=>{
+ // Космический талант уже включён в prestigeMultiplier; повторно его применять нельзя.
+ if(t.id==='cosmic')return;
+ const talent=TALENTS.find(x=>x.id===t.id);
+ if(talent)talent.apply(state);
 });
-statsDirty=true;
-markUIDirty();updateUI();checkAchievements(true);save();
+updateCrystalHealthUI();
+statsDirty=true;markUIDirty();updateUI();checkAchievements(true);save();
 showToast('♻️','Перерождение!',`Множитель ×${state.prestigeMultiplier.toFixed(1)}`);
 if(audioCtx)playBossKillSound();
 renderPrestige();
 }
+
 function renderPrestigeShop(){
 const content=document.getElementById('prestigeShopContent');
 if(!content)return;
@@ -3598,13 +3938,67 @@ if(state.bossActive){
   bossGroup.scale.setScalar((mobileBossLayout?.72:1)*Math.min(1.25,1+state.bossLevel*.018));
   if(now>=nextBossAttackAt){
     const bossHpRatio=state.bossHp/Math.max(1,state.bossMaxHp);
-    const rageMultiplier=bossHpRatio<=.25?1.75:(bossHpRatio<=.5?1.3:1);
-    const attackDamage=Math.max(3,Math.round((4.5+Math.min(16,state.bossLevel)*.9)*rageMultiplier));
-    const attackInterval=Math.max(3000,6500-state.bossLevel*110);
-    damageCrystal(attackDamage);nextBossAttackAt=now+attackInterval;
+    const bossType=(Math.max(1,state.bossLevel)-1)%8;
+    const attackKind=bossAttackSequence%3;
+    const attackProfiles=[
+      {name:'Кристальный луч',damage:1,interval:1,color:0xff536b},
+      {name:'Тяжёлый разлом',damage:1.55,interval:1.22,color:0xff9a45},
+      {name:'Быстрый импульс',damage:.72,interval:.78,color:0x60d9ff}
+    ];
+    const attack=attackProfiles[attackKind];
+    const bossAbilities=[
+      {name:'Раскалывание кристалла',icon:'💎',color:0x7dd3fc},
+      {name:'Двойная атака',icon:'⚔️',color:0xa78bfa},
+      {name:'Поглощение энергии',icon:'🌀',color:0x4ade80},
+      {name:'Огненное клеймо',icon:'🔥',color:0xef4444},
+      {name:'Ядовитая метка',icon:'☠️',color:0x22d3ee},
+      {name:'Цепная молния',icon:'⚡',color:0xfacc15},
+      {name:'Бешенство',icon:'😈',color:0xe879f9},
+      {name:'Ледяной удар',icon:'❄️',color:0x93c5fd}
+    ];
+    const ability=bossAbilities[bossType];
+    const rageMultiplier=bossType===6?(bossHpRatio<=.5?1.9:1):(bossHpRatio<=.25?1.75:(bossHpRatio<=.5?1.3:1));
+    const specialDamageMultiplier=bossType===7?1.65:1;
+    const attackDamage=Math.max(3,Math.round((4.5+Math.min(16,state.bossLevel)*.9)*attack.damage*rageMultiplier*specialDamageMultiplier));
+    const intervalMultiplier=bossType===6&&bossHpRatio<=.5?.72:(bossType===7?1.38:attack.interval);
+    const attackInterval=Math.max(2600,(6500-state.bossLevel*110)*intervalMultiplier);
+    damageCrystal(attackDamage);
+    nextBossAttackAt=now+attackInterval;
+    bossAttackSequence++;
+    showToast(ability.icon,ability.name,`${attack.name}: ${attackDamage} урона кристаллу.`);
+
+    // У каждого из восьми типов своя механика, привязанная к его модели.
+    const delayedHit=(delay,multiplier,label)=>setTimeout(()=>{
+      if(!state.bossActive)return;
+      const extra=Math.max(2,Math.round(attackDamage*multiplier));
+      damageCrystal(extra);
+      showToast(ability.icon,label,`Дополнительный урон: ${extra}.`);
+    },delay);
+    if(bossType===0){ // Осколки расколотого кристалла
+      delayedHit(520,.58,'Осколки кристалла');
+    }else if(bossType===1){ // Быстрый повторный удар
+      delayedHit(240,.52,'Второй удар');
+    }else if(bossType===2){ // Поглощает энергию и восстанавливает здоровье
+      const restored=Math.max(1,Math.round(state.bossMaxHp*.075));
+      state.bossHp=Math.min(state.bossMaxHp,state.bossHp+restored);
+      updateBossUI();
+      showToast('🌀','Энергия поглощена',`Босс восстановил ${restored} здоровья.`);
+    }else if(bossType===3){ // Горение: три периодических всплеска
+      [0,1,2].forEach(t=>setTimeout(()=>{if(state.bossActive)damageCrystal(Math.max(2,Math.round(attackDamage*.22)));},1100+t*1050));
+      showToast('🔥','Огненное клеймо','Пламя продолжит обжигать кристалл.');
+    }else if(bossType===4){ // Яд: четыре слабых, но частых тика
+      [0,1,2,3].forEach(t=>setTimeout(()=>{if(state.bossActive)damageCrystal(Math.max(1,Math.round(attackDamage*.14)));},900+t*900));
+      showToast('☠️','Ядовитая метка','Яд наносит периодический урон.');
+    }else if(bossType===5){ // Цепная молния — два дополнительных разряда
+      delayedHit(220,.34,'Разряд молнии');
+      setTimeout(()=>{if(state.bossActive){const extra=Math.max(2,Math.round(attackDamage*.26));damageCrystal(extra);}},560);
+    }else if(bossType===6&&bossHpRatio<=.5){ // Ярость усиливается на половине здоровья
+      showToast('😈','БОСС В ЯРОСТИ','Ниже 50% здоровья атаки стали быстрее и сильнее!');
+    }
     const start=bossGroup.position.clone(),end=new THREE.Vector3(0,0,0),mid=start.clone().add(end).multiplyScalar(.5);
-    bossBeam.position.copy(mid);bossBeam.scale.set(1,start.distanceTo(end),1);bossBeam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(start).normalize());bossBeam.visible=true;bossBeamMat.opacity=.75;
-    setTimeout(()=>{bossBeamMat.opacity=0;bossBeam.visible=false;},260);
+    bossBeam.position.copy(mid);bossBeam.scale.set(attackKind===1?1.35:1,start.distanceTo(end),attackKind===1?1.35:1);bossBeam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(start).normalize());bossBeam.visible=true;bossBeamMat.opacity=.85;
+    if(bossBeamMat.color&&bossBeamMat.color.set)bossBeamMat.color.set(ability.color||attack.color);
+    setTimeout(()=>{bossBeamMat.opacity=0;bossBeam.visible=false;},attackKind===1?360:260);
   }
 }else{bossGroup.visible=false;bossBeam.visible=false;}
 
@@ -3757,6 +4151,7 @@ document.addEventListener('pointerdown',e=>{
 if(mainMenu.classList.contains('open')&&!e.target.closest('#mainMenu, #burgerBtn'))closeMainMenu();
 },{passive:true});
 function openPanel(id){
+if(id==='miniQuestsPanel')id='questsPanel';
 closeMainMenu();
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('open'));
 const panel=document.getElementById(id);
@@ -3771,13 +4166,13 @@ if(id==='prestigePanel')renderPrestige();
 if(id==='prestigeShopPanel')renderPrestigeShop();
 if(id==='collectionPanel')renderCollection();
 if(id==='backgroundsPanel')renderBackgrounds();
-if(id==='questsPanel')renderQuests();
-if(id==='miniQuestsPanel')renderMiniQuests();
+if(id==='questsPanel'){renderQuests();renderMiniQuests();setTaskTab(activeTaskTab||'daily');}
 if(id==='talentsPanel')renderTalents();
 if(id==='chestsPanel')renderChests();
 if(id==='petsPanel')renderPets();
 if(id==='artifactsPanel')renderArtifacts();
 if(id==='trophiesPanel')renderTrophies();
+if(id==='crystalPathPanel')renderCrystalPath();
 if(id==='notificationsPanel')renderNotifications();
 if(id==='devlogPanel')document.getElementById('devlogPanel')?.scrollTo({top:0,behavior:'instant'});
 }
@@ -3787,6 +4182,7 @@ document.getElementById('overlayBg').classList.remove('show');
 }
 document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>{closePanels();playMenuClick();}));
 document.getElementById('overlayBg').addEventListener('click',()=>{closePanels();playMenuClick();});
+document.addEventListener('click',e=>{const claim=e.target.closest('[data-path-claim]');if(claim){claimCrystalPathReward(claim.dataset.pathClaim);playMenuClick();}});
 document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>openPanel(b.dataset.panel)));
 document.getElementById('soundMenuItem').addEventListener('click',()=>{
 initAudio();
