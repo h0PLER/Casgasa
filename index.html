@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>💎 3D Кликер — 2.9.5</title>
+<title>💎 3D Кликер — 2.9.6</title>
 <style>
 :root{
 --bg-deep:#0a0a1a;--bg-mid:#12122a;
@@ -1218,7 +1218,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 <button class="menu-item" data-panel="statsPanel"><span class="mi-icon">📊</span>Статистика</button>
 <button class="menu-item" data-panel="exportPanel"><span class="mi-icon">💾</span>Сохранение</button>
 <button class="menu-item" id="soundMenuItem"><span class="mi-icon">🔊</span><span id="soundMenuText">Звук вкл</span></button>
-<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#06b6d4">2.9.5</span></button>
+<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#06b6d4">2.9.6</span></button>
 <button class="menu-item" data-panel="settingsPanel"><span class="mi-icon">⚙️</span>Настройки</button>
 </div>
 
@@ -1238,7 +1238,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 </div>
 
 <div class="hint" id="hint">Тапай по кристаллу 👆</div>
-<div class="game-version" aria-label="Версия игры">💠 КЛИКЕР <span id="gameVersion">v2.9.5</span></div>
+<div class="game-version" aria-label="Версия игры">💠 КЛИКЕР <span id="gameVersion">v2.9.6</span></div>
 <div class="upgrades">
 <button class="upg-btn" id="upgPower">Сила +1<span class="cost" id="costPower">10</span></button>
 <button class="upg-btn" id="upgAuto">Авто +1/с<span class="cost" id="costAuto">50</span></button>
@@ -1294,7 +1294,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
   </ul>
  </article>
  <article class="devlog-entry">
-  <div class="devlog-date">ЭТАП 15 · ВЕРСИЯ 2.9.5 · 10.12.2026</div>
+  <div class="devlog-date">ЭТАП 16 · ВЕРСИЯ 2.9.6 · 10.12.2026</div><h4>Оптимизация и исправления</h4><ul><li>Снижена нагрузка на графический рендер: оптимизирован масштаб изображения и частота кадров по умолчанию для новых сохранений.</li><li>Уменьшена частота обновления интерфейса без изменения скорости игровой симуляции.</li><li>Изменение размера окна теперь обрабатывается через один отложенный кадр, без повторного пересоздания модели босса.</li><li>Исправлено отображение версии игры: стартовый экран, HUD и заголовок используют единый номер 2.9.6.</li></ul>
   <h4>Переработка мобильного интерфейса</h4>
   <ul>
    <li>Переработаны позиции элементов игрового экрана для телефонной версии.</li>
@@ -1457,7 +1457,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 // ===== КОНФИГ =====
 const SAVE_KEY='3dclicker_v9';
 const SAVE_VERSION=16;
-const GAME_VERSION='2.9.4';
+const GAME_VERSION='2.9.6';
 document.querySelectorAll('#gameVersion,.start-version span').forEach(node=>node.textContent=GAME_VERSION);
 const COMBO_WINDOW=800;
 const COMBO_MAX=10;
@@ -1657,7 +1657,7 @@ costGolden:800,goldenBonus:0,
 costClickBonus:1500,costAutoBonus:2000,costArtifact:5000,costVitality:3000,
 priceDiscount:0,questRewardBonus:0,
 soundOn:true,preset:'soft',fxVolume:.6,musicVolume:.3,
-graphics:{quality:'medium',renderScale:1,fps:60,showFps:true,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:60,starCount:100,glowStrength:.6,antialias:true},
+graphics:{quality:'medium',renderScale:.85,fps:45,showFps:true,particles:true,stars:true,glow:true,crystalDetail:1,particleCount:45,starCount:70,glowStrength:.5,antialias:false},
 ambientOn:true,meditation:false,dayNightOn:true,vibrationLevel:'medium',
 meditationTimer:0,
 totalClicks:0,maxCombo:0,totalCrits:0,totalUpgrades:0,
@@ -2032,7 +2032,7 @@ const renderScale=Math.min(2,Math.max(.5,Number(state.graphics.renderScale)||1))
 state.graphics.renderScale=renderScale;
 function getEffectivePixelRatio(scale){
  const deviceRatio=window.devicePixelRatio||1;
- const deviceCap=isLowPowerDevice?1.5:2;
+ const deviceCap=isLowPowerDevice?1.15:1.75;
  return Math.min(deviceCap,2,deviceRatio*Math.min(2,Math.max(.5,Number(scale)||1)));
 }
 const renderer=new THREE.WebGLRenderer({
@@ -3573,7 +3573,7 @@ updateNotificationBadge();
 // ===== ГЛАВНЫЙ ЦИКЛ =====
 let rafId=null,lastFrame=0,lastQuestCheck=0,lastMiniCheck=0,lastIncomeSnapshot=0;
 let FRAME_INTERVAL=1000/(Number(state.graphics.fps)||30);
-const UI_REFRESH_INTERVAL=100;
+const UI_REFRESH_INTERVAL=150;
 let lastUIRefresh=0;
 let lastSpawnCheck=0;
 let fpsWindowStart=0,fpsFrameCount=0,displayedFps=0;
@@ -3714,14 +3714,21 @@ startLoop();
 });
 window.addEventListener('pagehide',()=>save());
 window.addEventListener('beforeunload',()=>save());
+let resizeRaf=0;
 window.addEventListener('resize',()=>{
-mobileBossLayout=window.innerWidth<=800;
-camera.aspect=window.innerWidth/window.innerHeight;
-camera.updateProjectionMatrix();
-applyGraphicsSettings();
- if(state.bossActive)makeBossVisual(state.bossLevel);
- lastRenderTime=0;
-});
+ if(resizeRaf)cancelAnimationFrame(resizeRaf);
+ resizeRaf=requestAnimationFrame(()=>{
+  resizeRaf=0;
+  mobileBossLayout=window.innerWidth<=800;
+  camera.aspect=window.innerWidth/Math.max(1,window.innerHeight);
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight,false);
+  if(state.bossActive){
+   bossGroup.position.x=mobileBossLayout?0:2.35;
+   bossGroup.position.z=mobileBossLayout?.45:-.15;
+  }
+ });
+},{passive:true});
 
 // ===== UI ОБРАБОТЧИКИ =====
 const moreUpgradesBtn=document.getElementById('moreUpgradesBtn');
