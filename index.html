@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 
 <html lang="ru">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
 <meta content="#080d1b" name="theme-color"/>
 <meta content="yes" name="apple-mobile-web-app-capable"/>
 <title>💎 3D Кликер — 3.0.3</title>
@@ -19,6 +18,9 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
+@supports (height: 100dvh){html,body{height:100%;min-height:100dvh}}
+button,[role="button"],input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;background:radial-gradient(ellipse at 50% 0%,#1a1a3e 0%,var(--bg-deep) 70%);color:var(--text);user-select:none;touch-action:manipulation;-webkit-font-smoothing:antialiased}
 #canvas3d{position:fixed;inset:0;display:block;z-index:1;will-change:transform}
 .ui{position:fixed;inset:0;z-index:2;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:var(--safe-top) 16px var(--safe-bottom)}
@@ -588,7 +590,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
   .score-box { max-width:100%; }
   .bottom { max-height:59dvh; padding-left:7px; padding-right:7px; }
   .upgrades { gap:5px; }
-  .upg-btn { min-height:42px; padding:5px 2px; }
+  .upg-btn { min-height:44px; padding:5px 2px; }
   .upg-btn::before { font-size:12px; }
 }
 @media (max-height: 700px) and (max-width: 800px) {
@@ -599,7 +601,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#1b3864 0%,#101a32 38%,#070b
   .score-main-row { min-height:29px; }
   .score-value { font-size:clamp(23px, 6vw, 30px); }
   .bottom { max-height:61dvh; padding-top:6px; padding-bottom:6px; gap:5px; }
-  .upg-btn { min-height:38px; }
+  .upg-btn { min-height:44px; }
   .upg-btn::before { margin-bottom:2px; }
   .hint { min-height:12px; font-size:9px; }
   .more-upgrades-btn { min-height:27px; padding:5px 8px; }
@@ -1367,7 +1369,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 <button class="menu-item" data-panel="statsPanel"><span class="mi-icon">📊</span>Статистика</button>
 <button class="menu-item" data-panel="exportPanel"><span class="mi-icon">💾</span>Сохранение</button>
 <button class="menu-item" id="soundMenuItem"><span class="mi-icon">🔊</span><span id="soundMenuText">Звук вкл</span></button>
-<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#06b6d4">2.9.9</span></button>
+<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#06b6d4">3.0.3</span></button>
 <button class="menu-item" data-panel="settingsPanel"><span class="mi-icon">⚙️</span>Настройки</button>
 </div>
 <div class="ui">
@@ -1510,7 +1512,7 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 <li>Ледяной голем наносит более тяжёлый удар, но атакует медленнее.</li>
 <li>Сохранены ключ сохранения и версия данных 17: прежний прогресс и награды не сбрасываются.</li>
 </ul>
-</article><article class="devlog-entry devlog-current">
+</article><article class="devlog-entry">
 <div class="devlog-date">ЭТАП 23 · ВЕРСИЯ 3.0.3</div>
 <h4>Исправления мини-заданий и оффлайн-дохода</h4>
 <ul>
@@ -1518,6 +1520,17 @@ body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#0509
 <li>Исправлен повторный расчёт оффлайн-дохода: уже обработанный временной интервал больше не начисляется повторно после переключения вкладки.</li>
 <li>Проведена статическая проверка структуры HTML и синтаксиса JavaScript; устранены найденные ошибки.</li>
 <li>Ключ сохранения, версия данных 17, игровой прогресс, покупки и разблокировки сохранены.</li>
+</ul>
+</article><article class="devlog-entry devlog-current">
+<div class="devlog-date">ЭТАП 24 · ДОПОЛНЕНИЕ К ВЕРСИИ 3.0.3</div>
+<h4>Защита сохранений и улучшение мобильной совместимости</h4>
+<ul>
+<li>Усилена проверка импортируемых и загружаемых сохранений: некорректные данные, опасные ключи и неподдерживаемые версии отсекаются до записи в хранилище.</li>
+<li>Добавлены ограничения размера и глубины структуры сохранения, проверка типов и числовых значений — это снижает риск повреждения прогресса из-за некорректного файла.</li>
+<li>На мобильных устройствах разрешено масштабирование страницы жестом, а область просмотра адаптирована под безопасные зоны экрана.</li>
+<li>Улучшено поведение интерфейса на экранах разной высоты: добавлена поддержка динамической высоты окна, а интерактивные кнопки улучшений получили удобную минимальную высоту.</li>
+<li>Добавлена заметная клавиатурная подсветка фокуса; удалён лишний doctype.</li>
+<li>Ключ сохранения <code>3dclicker_v9</code>, версия данных 17, игровой прогресс, покупки и разблокировки сохранены.</li>
 </ul>
 </article></div>
 
@@ -1890,8 +1903,40 @@ artifactsOwned:[],equippedArtifacts:[],trophies:[],crystalPathClaims:[],bossesSi
 miniQuests:null,miniQuestsExpiry:0,miniQuestsCompleted:0,
 version:SAVE_VERSION
 };
-try{const saved=localStorage.getItem(SAVE_KEY);if(saved){
-const parsed=JSON.parse(saved);
+function sanitizeSavePayload(raw){
+ if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
+ const allowed=new Set([...Object.keys(state),"energy","energyMax","overdriveUntil","energyGainBonus","costEnergy"]);
+ const dangerous=new Set(["__proto__","prototype","constructor"]);
+ let visited=0;
+ function clean(value,depth){
+  if(++visited>20000||depth>12)return {ok:false};
+  if(value===null||typeof value==="boolean")return {ok:true,value};
+  if(typeof value==="number")return Number.isFinite(value)?{ok:true,value}:{ok:false};
+  if(typeof value==="string")return value.length<=512&&!/[<>"\'\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)?{ok:true,value}:{ok:false};
+  if(Array.isArray(value)){
+   if(value.length>2000)return {ok:false};
+   const out=[];for(const item of value){const result=clean(item,depth+1);if(!result.ok)return {ok:false};out.push(result.value);}
+   return {ok:true,value:out};
+  }
+  if(typeof value!=="object")return {ok:false};
+  const keys=Object.keys(value);if(keys.length>500)return {ok:false};
+  const out=Object.create(null);
+  for(const key of keys){
+   if(dangerous.has(key)||key.length>80)return {ok:false};
+   const result=clean(value[key],depth+1);if(!result.ok)return {ok:false};out[key]=result.value;
+  }
+  return {ok:true,value:out};
+ }
+ const safe=Object.create(null);
+ for(const key of Object.keys(raw)){
+  if(!allowed.has(key))continue;
+  const result=clean(raw[key],0);if(!result.ok)return null;safe[key]=result.value;
+ }
+ if(safe.version!==undefined&&(!Number.isInteger(safe.version)||safe.version<1||safe.version>SAVE_VERSION))return null;
+ return safe;
+}
+try{const saved=localStorage.getItem(SAVE_KEY);if(saved&&saved.length<=524288){
+const parsed=sanitizeSavePayload(JSON.parse(saved));if(parsed){
 if(parsed.version!==SAVE_VERSION){
 // Миграция старых сохранений: новые системы добавляются без сброса прогресса.
 if(!parsed.version||parsed.version<10){
@@ -1916,7 +1961,7 @@ parsed.version=SAVE_VERSION;
 Object.assign(state,parsed);
 delete state.energy;delete state.energyMax;delete state.overdriveUntil;delete state.energyGainBonus;delete state.costEnergy;
 if(state.preset==='ios')state.preset='soft';
-}}catch(e){}
+}}}catch(e){}
 
 if(!Array.isArray(state.crystalPathClaims))state.crystalPathClaims=[];
 // Безопасная инициализация
@@ -3826,11 +3871,13 @@ const area=document.getElementById('exportArea');
 const data=area.value.trim();
 if(!data){showToast('⚠️','Пусто','Вставьте код сохранения');return;}
 try{
-JSON.parse(data);
-localStorage.setItem(SAVE_KEY,data);
+if(data.length>524288)throw new Error('save too large');
+const parsed=sanitizeSavePayload(JSON.parse(data));
+if(!parsed)throw new Error('invalid save');
+localStorage.setItem(SAVE_KEY,JSON.stringify(parsed));
 showToast('📥','Загружено!','Перезагрузка...');
 setTimeout(()=>location.reload(),1000);
-}catch(e){showToast('⚠️','Ошибка','Неверный код сохранения');}
+}catch(e){showToast('⚠️','Ошибка','Неверный или повреждённый код сохранения');}
 }
 
 // ===== ДЕНЬ/НОЧЬ =====
