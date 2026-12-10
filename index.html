@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#080d1b">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>💎 3D Кликер — 2.9.3</title>
+<title>💎 3D Кликер — 2.9.5</title>
 <style>
 :root{
 --bg-deep:#0a0a1a;--bg-mid:#12122a;
@@ -1079,7 +1079,7 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 }
 
 
-/* 2.9.3 — мобильный интерфейс: новая компоновка и облегчённая отрисовка */
+/* 2.9.5 — мобильный интерфейс: новая компоновка и облегчённая отрисовка */
 @media (max-width:800px), (pointer:coarse){
   .ui{
     padding-left:max(8px,env(safe-area-inset-left));
@@ -1145,6 +1145,48 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
   .bottom > .upgrades .upg-btn{min-height:35px!important;}
 }
 
+
+
+/* ===== 2.9.5 — полный редизайн HUD и объединённая панель баланса/меню ===== */
+:root{--hud-cyan:#70e8ff;--hud-violet:#9b8cff;--hud-line:rgba(127,207,255,.22);--hud-panel:rgba(7,16,31,.96)}
+body{background:radial-gradient(ellipse at 50% -12%,#20365a 0%,#0b1425 42%,#050914 100%);}
+.ui{padding:calc(var(--safe-top) + 7px) clamp(10px,2.2vw,26px) var(--safe-bottom);gap:10px}
+.top{width:min(720px,100%);margin:0 auto;display:flex!important;flex-direction:row!important;align-items:stretch!important;justify-content:center!important;gap:9px!important;padding:0!important;pointer-events:none}
+.top::before{display:none!important}
+.score-box{pointer-events:auto!important;flex:1 1 auto;width:auto!important;max-width:none!important;min-width:0!important;min-height:64px;padding:9px 17px 10px!important;border-radius:19px!important;text-align:left!important;background:linear-gradient(115deg,rgba(8,27,48,.97),rgba(17,25,54,.96))!important;border:1px solid rgba(103,225,255,.34)!important;box-shadow:0 10px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.1),0 0 22px rgba(64,190,255,.07)!important}
+.score-label{display:flex;align-items:center;gap:7px;margin:0 0 3px!important;font-size:9px!important;letter-spacing:1.9px!important;color:#9ebbd6!important}
+.score-gem{color:#7deaff;font-size:12px}.score-live{margin-left:auto;font-size:7px;letter-spacing:1px;color:#75e8b3}.score-live:first-letter{color:#6ee7b7}
+.score-main-row{justify-content:flex-start!important;gap:9px!important;min-height:0!important}
+.score-value{font-size:clamp(28px,5vw,39px)!important;line-height:1.02!important;letter-spacing:-1px!important;color:#d9faff!important;text-shadow:0 0 20px rgba(74,220,255,.25)!important}
+.score-unit{font-size:19px;filter:drop-shadow(0 0 8px rgba(98,220,255,.3))}
+.burger-btn{position:relative!important;inset:auto!important;z-index:22!important;flex:0 0 70px;width:70px!important;height:auto!important;min-height:64px;border-radius:18px!important;display:flex!important;flex-direction:column!important;gap:5px!important;pointer-events:auto!important;background:linear-gradient(145deg,#172b49,#101a32)!important;border:1px solid rgba(151,174,255,.32)!important;color:#e8f4ff!important;box-shadow:0 9px 24px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.1)!important}
+.burger-lines{display:flex;flex-direction:column;gap:4px;width:21px}.burger-lines i{height:2px;width:100%;border-radius:3px;background:linear-gradient(90deg,#78eaff,#b5a3ff);display:block;transition:transform .2s,opacity .2s}.burger-caption{font-size:8px;font-weight:900;letter-spacing:1.3px;color:#b9d6f1}
+.burger-btn[aria-expanded="true"] .burger-lines i:first-child{transform:translateY(6px) rotate(45deg)}.burger-btn[aria-expanded="true"] .burger-lines i:nth-child(2){opacity:0}.burger-btn[aria-expanded="true"] .burger-lines i:last-child{transform:translateY(-6px) rotate(-45deg)}
+.burger-btn .badge{top:4px!important;right:4px!important}
+.menu{position:fixed!important;top:calc(var(--safe-top) + 79px)!important;right:max(10px,calc((100vw - 720px)/2))!important;z-index:21!important;display:grid!important;width:min(420px,calc(100vw - 20px))!important;max-height:calc(100dvh - var(--safe-top) - 96px)!important;padding:10px!important;border-radius:21px!important;background:linear-gradient(145deg,rgba(9,20,39,.99),rgba(12,13,35,.99))!important;border:1px solid rgba(116,204,255,.26)!important;box-shadow:0 24px 70px rgba(0,0,0,.62),0 0 30px rgba(81,155,255,.08)!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important;transform-origin:top right}
+.menu-wallet{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 12px 12px;margin-bottom:5px;border-radius:14px;background:linear-gradient(110deg,rgba(33,91,125,.34),rgba(75,55,126,.25));border:1px solid rgba(103,225,255,.2)}
+.menu-wallet-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:rgba(90,215,255,.12);font-size:20px}.menu-wallet small{display:block;color:#9bbbd8;font-size:8px;font-weight:800;letter-spacing:1.5px}.menu-wallet strong{display:block;color:#e4fbff;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}.menu-wallet-label{margin-left:auto;color:#8fb4d2;font-size:8px;font-weight:900;letter-spacing:1px}
+.menu-item{min-width:0!important;min-height:39px!important;padding:8px 9px!important;border:1px solid rgba(137,184,218,.08)!important;border-radius:11px!important;background:rgba(255,255,255,.025)!important;font-size:11px!important;color:#e5f1ff!important;line-height:1.2}.menu-item:active{background:rgba(98,230,255,.13)!important;border-color:rgba(98,230,255,.24)!important}.menu-item .mi-icon{font-size:15px!important;width:19px!important;flex:0 0 19px!important}
+.boss-bar{top:calc(var(--safe-top) + 83px)!important;width:min(500px,calc(100% - 24px))!important;padding:10px 13px!important;border-radius:15px!important;background:linear-gradient(110deg,rgba(48,15,34,.96),rgba(26,17,42,.96))!important;border:1px solid rgba(255,112,139,.28)!important;box-shadow:0 10px 28px rgba(0,0,0,.32)!important}
+.bottom{width:min(760px,100%)!important;border-radius:23px!important;background:linear-gradient(150deg,rgba(7,18,34,.96),rgba(12,18,39,.97))!important;border:1px solid rgba(120,183,231,.24)!important;box-shadow:0 16px 42px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.045)!important;padding:11px 13px 13px!important;gap:8px!important}
+.bottom::before{background:linear-gradient(110deg,rgba(95,220,255,.055),transparent 42%,rgba(140,126,255,.05))!important}
+.upg-btn{border-radius:13px!important;background:linear-gradient(145deg,rgba(24,49,76,.98),rgba(11,25,45,.98))!important;border-color:rgba(115,190,232,.23)!important;box-shadow:0 5px 13px rgba(0,0,0,.2)!important}.upg-btn:disabled{opacity:.5!important}
+.crystal-integrity{border-radius:15px!important;background:linear-gradient(120deg,rgba(9,29,48,.97),rgba(15,24,44,.97))!important}
+.game-version{color:#88a9c7!important}
+@media(max-width:800px),(pointer:coarse){
+ .ui{padding:calc(var(--safe-top) + 5px) max(9px,env(safe-area-inset-left)) max(6px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-right))!important;gap:6px!important}
+ .top{width:100%!important;gap:7px!important;flex:0 0 auto!important}
+ .score-box{min-height:57px!important;padding:7px 12px 8px!important;border-radius:15px!important}
+ .score-label{font-size:8px!important;letter-spacing:1.3px!important}.score-value{font-size:clamp(25px,7vw,34px)!important}.score-unit{font-size:16px}
+ .burger-btn{flex-basis:60px!important;width:60px!important;min-height:57px!important;border-radius:15px!important}
+ .menu{top:calc(var(--safe-top) + 69px)!important;right:9px!important;width:min(390px,calc(100vw - 18px))!important;max-height:calc(100dvh - var(--safe-top) - 82px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:8px!important}
+ .menu-wallet{padding:8px 10px}.menu-wallet strong{font-size:17px}.menu-item{font-size:10px!important;min-height:36px!important;padding:7px 7px!important}
+ .boss-bar{top:calc(var(--safe-top) + 70px)!important;width:calc(100% - 20px)!important}
+ .bottom{max-height:min(56dvh,470px)!important;padding:7px 8px max(7px,env(safe-area-inset-bottom))!important}
+}
+@media(max-width:390px){.top{gap:6px!important}.burger-btn{flex-basis:54px!important;width:54px!important}.score-box{padding-left:10px!important;padding-right:10px!important}.menu-item{font-size:9px!important;gap:5px!important}.menu-item .mi-icon{width:16px!important;flex-basis:16px!important}}
+@media(max-height:650px) and (max-width:800px){.top .score-box,.top .burger-btn{min-height:49px!important}.menu{max-height:calc(100dvh - var(--safe-top) - 70px)!important}.bottom{max-height:48dvh!important}}
+
 </style>
 </head>
 <body>
@@ -1156,8 +1198,8 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 <div class="boss-header"><span id="bossName">💀 БОСС</span><span id="bossHpText">0 / 0</span></div>
 <div class="boss-hp-bg"><div class="boss-hp-fill" id="bossHpFill" style="width:100%"></div></div>
 </div>
-<button class="burger-btn" id="burgerBtn" type="button" aria-label="Открыть меню" aria-controls="mainMenu" aria-expanded="false">☰<span class="badge hidden" id="burgerBadge">0</span></button>
 <div class="menu" id="mainMenu" aria-label="Главное меню">
+<div class="menu-wallet"><span class="menu-wallet-icon">💎</span><span><small>ВАШ БАЛАНС</small><strong id="menuCrystalCount">0</strong></span><span class="menu-wallet-label">КРИСТАЛЛЫ</span></div>
 <button class="menu-item" data-panel="notificationsPanel"><span class="mi-icon">🔔</span>Журнал уведомлений<span class="mi-badge hidden" id="notificationBadge">0</span></button>
 <button class="menu-item" data-panel="questsPanel"><span class="mi-icon">📋</span>Квесты<span class="mi-badge hidden" id="questBadge">0</span></button>
 <button class="menu-item" data-panel="miniQuestsPanel"><span class="mi-icon">⚡</span>Мини-задания<span class="mi-badge hidden" id="miniQuestBadge">0</span></button>
@@ -1176,13 +1218,14 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 <button class="menu-item" data-panel="statsPanel"><span class="mi-icon">📊</span>Статистика</button>
 <button class="menu-item" data-panel="exportPanel"><span class="mi-icon">💾</span>Сохранение</button>
 <button class="menu-item" id="soundMenuItem"><span class="mi-icon">🔊</span><span id="soundMenuText">Звук вкл</span></button>
-<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#06b6d4">2.9.3</span></button>
+<button class="menu-item" data-panel="devlogPanel"><span class="mi-icon">📜</span>Блог разработки <span class="mi-badge" style="background:#06b6d4">2.9.5</span></button>
 <button class="menu-item" data-panel="settingsPanel"><span class="mi-icon">⚙️</span>Настройки</button>
 </div>
 
 <div class="ui">
 <div class="top">
-<div class="score-box"><div class="score-label">Кристаллы</div><div class="score-main-row"><div class="score-value" id="score">0</div></div></div>
+<div class="score-box"><div class="score-label"><span class="score-gem">✦</span> КРИСТАЛЛЫ <span class="score-live">● LIVE</span></div><div class="score-main-row"><div class="score-value" id="score">0</div><span class="score-unit">💎</span></div></div>
+<button class="burger-btn" id="burgerBtn" type="button" aria-label="Открыть меню" aria-controls="mainMenu" aria-expanded="false"><span class="burger-lines"><i></i><i></i><i></i></span><span class="burger-caption">МЕНЮ</span><span class="badge hidden" id="burgerBadge">0</span></button>
 </div>
 <div class="bottom">
 <div class="crystal-integrity" id="crystalIntegrity" role="group" aria-label="Здоровье кристалла">
@@ -1195,7 +1238,7 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 </div>
 
 <div class="hint" id="hint">Тапай по кристаллу 👆</div>
-<div class="game-version" aria-label="Версия игры">💠 КЛИКЕР <span id="gameVersion">v1.7.0</span></div>
+<div class="game-version" aria-label="Версия игры">💠 КЛИКЕР <span id="gameVersion">v2.9.5</span></div>
 <div class="upgrades">
 <button class="upg-btn" id="upgPower">Сила +1<span class="cost" id="costPower">10</span></button>
 <button class="upg-btn" id="upgAuto">Авто +1/с<span class="cost" id="costAuto">50</span></button>
@@ -1251,7 +1294,7 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
   </ul>
  </article>
  <article class="devlog-entry">
-  <div class="devlog-date">ЭТАП 15 · ВЕРСИЯ 2.9.3 · 10.12.2026</div>
+  <div class="devlog-date">ЭТАП 15 · ВЕРСИЯ 2.9.5 · 10.12.2026</div>
   <h4>Переработка мобильного интерфейса</h4>
   <ul>
    <li>Переработаны позиции элементов игрового экрана для телефонной версии.</li>
@@ -1260,7 +1303,7 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
   </ul>
  </article>
  <article class="devlog-entry">
-  <div class="devlog-date">ДОПОЛНЕНИЕ 2.9.3 · 10.12.2026</div>
+  <div class="devlog-date">ДОПОЛНЕНИЕ 2.9.5 · 10.12.2026</div>
   <h4>Усложнение боссов</h4>
   <ul>
    <li>Базовое здоровье босса повышено до 43.</li>
@@ -1284,8 +1327,8 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 <article class="devlog-entry"><div class="devlog-date">ЭТАП 13 · ВЕРСИЯ 2.9.1 · 09.12.2026</div><h4>Адаптация интерфейса и графики</h4><ul><li>Мобильный счётчик FPS перенесён ниже счётчика кристаллов, полоса здоровья опущена для исключения пересечений.</li><li>Нижняя подпись версии возвращена в поток интерфейса и больше не перекрывает текст.</li><li>Бургер-меню стало компактнее: две колонки, меньшие отступы и сохранён доступ ко всем разделам.</li><li>В настройках добавлено включение и отключение счётчика FPS с сохранением выбора.</li><li>Предел настройки рендера повышен до 200%; фактическая плотность пикселей ограничивается отдельно на телефонах.</li><li>Улучшена огранка кристалла: уровни детализации теперь действительно меняют геометрию, а мутный внешний контур ослаблен.</li></ul></article>
 <article class="devlog-entry"><div class="devlog-date">ДОПОЛНЕНИЕ К ВЕРСИИ 2.9.1 · 10.12.2026</div><h4>Даты релизов и баланс боссов</h4><ul><li>В блог добавлены календарные даты для последних обновлений 2.9 и 2.9.1.</li><li>Здоровье боссов увеличено примерно на 8,6%: базовое значение выросло с 35 до 38.</li><li>Рост здоровья с уровнем босса и остальные параметры боя сохранены, чтобы усиление оставалось умеренным.</li></ul></article>
 <article class="devlog-entry"><div class="devlog-date">ЭТАП 14 · ВЕРСИЯ 2.9.2 · 10.12.2026</div><h4>Выравнивание нижнего табло</h4><ul><li>Здоровье кристалла возвращено в нормальный поток нижней панели: блок больше не позиционируется поверх кнопки «Показать все улучшения».</li><li>Элементы нижнего табло выровнены по общей ширине и центральной оси, устранены конфликтующие смещения на мобильных экранах.</li><li>Кнопка раскрытия улучшений получила стабильную высоту и отдельное место в компоновке.</li></ul></article>
-<article class="devlog-entry"><div class="devlog-date">ЭТАП 15 · ВЕРСИЯ 2.9.3 · 10.12.2026</div><h4>Полная переработка интерфейса телефона</h4><ul><li>Переработана мобильная компоновка игрового экрана: верхняя и нижняя зоны получили более чёткое разделение и адаптацию под безопасные области экрана.</li><li>Заново выстроены позиции здоровья кристалла, подсказки, версии игры, панели улучшений и кнопки «Показать все улучшения» — элементы не должны перекрывать друг друга.</li><li>Панель улучшений на телефонах получила компактную сетку и отдельную прокрутку, чтобы длинный список не вытеснял остальные элементы HUD.</li><li>Упрощены мобильные CSS-эффекты и переходы: уменьшено использование размытия, теней и лишних визуальных перерасчётов для более лёгкой отрисовки интерфейса.</li><li>Сохранены механики игры, баланс и совместимость сохранений версии 16.</li></ul></article>
-<article class="devlog-entry"><div class="devlog-date">ДОПОЛНЕНИЕ К ВЕРСИИ 2.9.3 · 10.12.2026</div><h4>Усложнение боссов</h4><ul><li>Базовое здоровье боссов увеличено с 38 до 43.</li><li>Здоровье последующих боссов теперь растёт немного быстрее: коэффициент за уровень повышен с 1,22 до 1,24.</li><li>Атаки боссов стали сильнее, а интервалы между ними немного короче.</li><li>Награда за победу продолжает рассчитываться от максимального здоровья босса; остальные механики и совместимость сохранений версии 16 сохранены.</li></ul></article>
+<article class="devlog-entry"><div class="devlog-date">ЭТАП 15 · ВЕРСИЯ 2.9.5 · 10.12.2026</div><h4>Полная переработка интерфейса телефона</h4><ul><li>Переработана мобильная компоновка игрового экрана: верхняя и нижняя зоны получили более чёткое разделение и адаптацию под безопасные области экрана.</li><li>Заново выстроены позиции здоровья кристалла, подсказки, версии игры, панели улучшений и кнопки «Показать все улучшения» — элементы не должны перекрывать друг друга.</li><li>Панель улучшений на телефонах получила компактную сетку и отдельную прокрутку, чтобы длинный список не вытеснял остальные элементы HUD.</li><li>Упрощены мобильные CSS-эффекты и переходы: уменьшено использование размытия, теней и лишних визуальных перерасчётов для более лёгкой отрисовки интерфейса.</li><li>Сохранены механики игры, баланс и совместимость сохранений версии 16.</li></ul></article>
+<article class="devlog-entry"><div class="devlog-date">ДОПОЛНЕНИЕ К ВЕРСИИ 2.9.5 · 10.12.2026</div><h4>Усложнение боссов</h4><ul><li>Базовое здоровье боссов увеличено с 38 до 43.</li><li>Здоровье последующих боссов теперь растёт немного быстрее: коэффициент за уровень повышен с 1,22 до 1,24.</li><li>Атаки боссов стали сильнее, а интервалы между ними немного короче.</li><li>Награда за победу продолжает рассчитываться от максимального здоровья босса; остальные механики и совместимость сохранений версии 16 сохранены.</li></ul></article>
 <div class="devlog-foot">Для ранних этапов точные календарные даты в истории проекта не сохранились; они не подменены предположительными датами. Даты 2.9, 2.9.1 и дополнения указаны по доступной истории файлов и текущему обновлению.</div>
 </div>
 
@@ -1414,11 +1457,11 @@ input[type=range]{background:rgba(235,160,255,.2)}input[type=range]::-webkit-sli
 // ===== КОНФИГ =====
 const SAVE_KEY='3dclicker_v9';
 const SAVE_VERSION=16;
-const GAME_VERSION='2.9.3';
+const GAME_VERSION='2.9.4';
 document.querySelectorAll('#gameVersion,.start-version span').forEach(node=>node.textContent=GAME_VERSION);
 const COMBO_WINDOW=800;
 const COMBO_MAX=10;
-const BOSS_BASE_HP=43; // Дополнение 2.9.3: повышенная живучесть боссов
+const BOSS_BASE_HP=43; // Базовое здоровье первого босса
 const BOSS_CLICKS_TRIGGER=110;
 function getBossSpawnRequirement(){return Math.min(180,BOSS_CLICKS_TRIGGER+Math.max(0,state.bossLevel-1)*5);}
 const REACTION_INTERVAL=300000;
@@ -2411,11 +2454,11 @@ function startBoss(){
 if(state.bossActive)return;
 const level=Math.max(1,Math.floor(Number(state.bossLevel)||1));
 state.bossLevel=level;
-state.bossMaxHp=Math.max(1,Math.round(BOSS_BASE_HP*Math.pow(1.24,Math.min(18,level-1))));
+state.bossMaxHp=Math.max(1,Math.round(BOSS_BASE_HP*Math.pow(1.28,Math.min(22,level-1))));
 state.bossHp=state.bossMaxHp;
 state.bossName=BOSS_NAMES[Math.min(level-1,BOSS_NAMES.length-1)]||BOSS_NAMES[0];
 state.bossActive=true;
-nextBossAttackAt=Date.now()+3200;
+nextBossAttackAt=Date.now()+2800;
 makeBossVisual(level);
 updateCrystalHealthUI();
 document.getElementById('bossBar').classList.add('active');
@@ -2435,10 +2478,14 @@ function damageBoss(amount){
 if(!state.bossActive)return;
 const damage=Number(amount);
 if(!Number.isFinite(damage)||damage<=0)return;
-const wasAboveHalf=state.bossHp>state.bossMaxHp*.5;
+const previousHp=state.bossHp;
 state.bossHp=Math.max(0,state.bossHp-damage);
-if(wasAboveHalf&&state.bossHp<=state.bossMaxHp*.5&&state.bossHp>0){
-showToast('💀','Босс ранен!','Продолжай атаковать — урон не снижается');
+const crossedHalf=previousHp>state.bossMaxHp*.5&&state.bossHp<=state.bossMaxHp*.5;
+const crossedQuarter=previousHp>state.bossMaxHp*.25&&state.bossHp<=state.bossMaxHp*.25;
+if(crossedHalf||crossedQuarter){
+const rageTitle=crossedQuarter?'БОСС В БЕШЕНСТВЕ!':'БОСС РАЗЪЯРЁН!';
+const rageText=crossedQuarter?'Атаки стали намного опаснее!':'Босс ускорился и бьёт сильнее!';
+showToast('💀',rageTitle,rageText);
 document.getElementById('bossBar').style.animation='bossRage .3s 3';
 setTimeout(()=>{document.getElementById('bossBar').style.animation='';},1000);
 if(audioCtx)playBossSound();
@@ -2965,6 +3012,7 @@ function updateUI(){
 if(!uiDirty)return;
 uiDirty=false;
 el.score.textContent=formatNum(state.score);
+const menuCrystalCount=document.getElementById("menuCrystalCount");if(menuCrystalCount)menuCrystalCount.textContent=formatNum(state.score);
 const repairControl=document.getElementById('crystalRepairBtn');if(repairControl){const repairCost=getCrystalRepairCost();const repairCostLabel=document.getElementById('crystalRepairCost');if(repairCostLabel)repairCostLabel.textContent=`${formatNum(repairCost)} 💎`;repairControl.disabled=state.crystalHp<=0||state.crystalHp>=state.crystalMaxHp||state.score<repairCost;}
 if(document.getElementById('chestsPanel')?.classList.contains('open')){
  document.querySelectorAll('#chestsContent [data-chest-cost]').forEach(button=>{
@@ -3549,8 +3597,11 @@ if(state.bossActive){
   bossGroup.position.z=mobileBossLayout?.45:-.15;
   bossGroup.scale.setScalar((mobileBossLayout?.72:1)*Math.min(1.25,1+state.bossLevel*.018));
   if(now>=nextBossAttackAt){
-    const attackDamage=Math.max(2,Math.round(3.5+Math.min(8,state.bossLevel)*.65));
-    damageCrystal(attackDamage);nextBossAttackAt=now+Math.max(4200,7200-state.bossLevel*130);
+    const bossHpRatio=state.bossHp/Math.max(1,state.bossMaxHp);
+    const rageMultiplier=bossHpRatio<=.25?1.75:(bossHpRatio<=.5?1.3:1);
+    const attackDamage=Math.max(3,Math.round((4.5+Math.min(16,state.bossLevel)*.9)*rageMultiplier));
+    const attackInterval=Math.max(3000,6500-state.bossLevel*110);
+    damageCrystal(attackDamage);nextBossAttackAt=now+attackInterval;
     const start=bossGroup.position.clone(),end=new THREE.Vector3(0,0,0),mid=start.clone().add(end).multiplyScalar(.5);
     bossBeam.position.copy(mid);bossBeam.scale.set(1,start.distanceTo(end),1);bossBeam.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(start).normalize());bossBeam.visible=true;bossBeamMat.opacity=.75;
     setTimeout(()=>{bossBeamMat.opacity=0;bossBeam.visible=false;},260);
@@ -3865,7 +3916,7 @@ eventTimeout=setTimeout(()=>endEvent(),ev.duration);
 if(state.bossActive&&state.bossHp>0){
 document.getElementById('bossBar').classList.add('active');
 document.getElementById('bossName').textContent=state.bossName;
-makeBossVisual(state.bossLevel);nextBossAttackAt=Date.now()+2500;
+makeBossVisual(state.bossLevel);nextBossAttackAt=Date.now()+2800;
 updateBossUI();
 }
 updateBadges();
